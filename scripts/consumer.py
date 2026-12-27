@@ -60,7 +60,8 @@ def git(repository, *arguments):
 def path_error(path):
     """Accept only plain relative paths that work on every system."""
     parts = path.split("/")
-    return (not SAFE_PATH.match(path) or "" in parts or "." in parts or ".." in parts
+    return (not SAFE_PATH.match(path) or "" in parts
+            or any(part.endswith(".") for part in parts)  # also "." and ".."; Windows removes a final dot
             or ".git" in [part.lower() for part in parts]
             or windows_reserved_component(path) is not None)
 

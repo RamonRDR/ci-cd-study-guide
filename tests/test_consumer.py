@@ -137,7 +137,8 @@ class ConsumerTests(unittest.TestCase):
     def test_unsafe_paths_are_refused(self):
         blob = git(self.repository, "hash-object", "-w", "--stdin", text="x")
         for path, message in (("modules/con.md", "unsafe path"), ("modules/a b.md", "unsafe path"),
-                              ("modules/a:b.md", "unsafe path"),
+                              ("modules/a:b.md", "unsafe path"), ("modules/extra.", "unsafe path"),
+                              ("modules/m99./README.md", "unsafe path"),
                               ("Modules/M00/ANSWERS/readme.md", None),
                               ("modules/M00/answers/README.md", "capital letters")):
             with self.subTest(path=path):
