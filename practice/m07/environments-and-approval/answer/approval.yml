@@ -1,0 +1,30 @@
+name: Approval
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: staging
+    steps:
+      - name: Show the value of this environment
+        env:
+          WAREHOUSE: ${{ vars.WAREHOUSE }}
+        run: echo "This job works with the $WAREHOUSE warehouse"
+
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: production
+    concurrency:
+      group: stockline-production
+      cancel-in-progress: false
+    steps:
+      - name: Show the value of this environment
+        env:
+          WAREHOUSE: ${{ vars.WAREHOUSE }}
+        run: echo "This job works with the $WAREHOUSE warehouse"

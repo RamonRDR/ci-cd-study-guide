@@ -1,0 +1,67 @@
+{
+  "file": "approval.yml",
+  "triggers": [
+    "workflow_dispatch"
+  ],
+  "permissions": {},
+  "values": {
+    "jobs.staging.environment": "staging",
+    "jobs.staging.steps.0.env.WAREHOUSE": "${{ vars.WAREHOUSE }}",
+    "jobs.production.needs": "staging",
+    "jobs.production.environment": "production",
+    "jobs.production.concurrency.group": "stockline-production",
+    "jobs.production.concurrency.cancel-in-progress": "false",
+    "jobs.production.steps.0.env.WAREHOUSE": "${{ vars.WAREHOUSE }}"
+  },
+  "expressions": {
+    "vars.WAREHOUSE": "test"
+  },
+  "startErrors": [
+    "jobs.staging.environment: expected staging, found (nothing)",
+    "jobs.production.needs: expected staging, found (nothing)",
+    "jobs.production.environment: expected production, found prod",
+    "jobs.production.concurrency.cancel-in-progress: expected false, found true"
+  ],
+  "defects": [
+    {
+      "name": "a name with an error creates another environment without rules",
+      "find": "environment: production",
+      "replace": "environment: prodution",
+      "errors": [
+        "jobs.production.environment: expected production, found prodution"
+      ]
+    },
+    {
+      "name": "production does not wait for staging",
+      "find": "    needs: staging\n",
+      "replace": "",
+      "errors": [
+        "jobs.production.needs: expected staging, found (nothing)"
+      ]
+    },
+    {
+      "name": "the staging job receives nothing from its environment",
+      "find": "    environment: staging\n",
+      "replace": "",
+      "errors": [
+        "jobs.staging.environment: expected staging, found (nothing)"
+      ]
+    },
+    {
+      "name": "a new deployment cuts the one that is running",
+      "find": "cancel-in-progress: false",
+      "replace": "cancel-in-progress: true",
+      "errors": [
+        "jobs.production.concurrency.cancel-in-progress: expected false, found true"
+      ]
+    },
+    {
+      "name": "each run has its own group, so nobody waits",
+      "find": "group: stockline-production",
+      "replace": "group: production-${{ github.run_id }}",
+      "errors": [
+        "jobs.production.concurrency.group: expected stockline-production, found production-${{ github.run_id }}"
+      ]
+    }
+  ]
+}
