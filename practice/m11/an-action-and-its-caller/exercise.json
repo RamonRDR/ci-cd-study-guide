@@ -1,0 +1,108 @@
+{
+  "file": "action.yml",
+  "commands": [
+    "if [ ! -f \"requirements/$LIST.txt\" ]; then",
+    "exit 1",
+    "python -m pip install --require-hashes -r \"requirements/$LIST.txt\""
+  ],
+  "values": {
+    "runs.steps.0.env.LIST": "${{ inputs.list }}",
+    "runs.steps.1.with.cache-dependency-path": "requirements/${{ inputs.list }}.txt",
+    "runs.steps.2.env.LIST": "${{ inputs.list }}"
+  },
+  "expressions": {
+    "inputs.list": "postgres"
+  },
+  "also": {
+    "quality.yml": {
+      "triggers": [
+        "pull_request"
+      ],
+      "permissions": {
+        "contents": "read"
+      },
+      "commands": [
+        "ruff check"
+      ],
+      "values": {
+        "jobs.lint.steps.1.uses": "./.github/actions/packages",
+        "jobs.lint.steps.1.with": {
+          "list": "dev"
+        },
+        "jobs.driver.steps.1.uses": "./.github/actions/packages",
+        "jobs.driver.steps.1.with": {
+          "list": "postgres"
+        }
+      },
+      "notRun": {
+        "lint": "needs the packages that the action installs",
+        "driver": "needs the packages that the action installs"
+      }
+    }
+  },
+  "startErrors": [
+    "action, step 3: a run of an action needs a shell",
+    "missing command: if [ ! -f \"requirements/$LIST.txt\" ]; then",
+    "missing command: exit 1",
+    "missing command: python -m pip install --require-hashes -r \"requirements/$LIST.txt\"",
+    "runs.steps.0.env.LIST: expected ${{ inputs.list }}, found (nothing)",
+    "runs.steps.1.with.cache-dependency-path: expected requirements/${{ inputs.list }}.txt, found requirements/dev.txt",
+    "runs.steps.2.env.LIST: expected ${{ inputs.list }}, found (nothing)",
+    "quality.yml: jobs.lint.steps.1.uses: expected ./.github/actions/packages, found actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "quality.yml: jobs.lint.steps.1.with: expected {\"list\": \"dev\"}, found {\"persist-credentials\": \"false\"}",
+    "quality.yml: jobs.driver.steps.1.with: expected {\"list\": \"postgres\"}, found {\"packages\": \"postgres\"}"
+  ],
+  "defects": [
+    {
+      "name": "a run without a shell",
+      "find": "      shell: bash\n      env:\n        LIST: ${{ inputs.list }}\n      run: python",
+      "replace": "      env:\n        LIST: ${{ inputs.list }}\n      run: python",
+      "errors": [
+        "action, step 3: a run of an action needs a shell"
+      ]
+    },
+    {
+      "name": "a variable that a composite action does not receive",
+      "find": "-r \"requirements/$LIST.txt\"",
+      "replace": "-r \"requirements/$INPUT_LIST.txt\"",
+      "errors": [
+        "missing command: python -m pip install --require-hashes -r \"requirements/$LIST.txt\""
+      ]
+    },
+    {
+      "name": "one cache key for every list",
+      "find": "path: requirements/${{ inputs.list }}.txt",
+      "replace": "path: requirements/dev.txt",
+      "errors": [
+        "runs.steps.1.with.cache-dependency-path: expected requirements/${{ inputs.list }}.txt, found requirements/dev.txt"
+      ]
+    },
+    {
+      "name": "a missing list is only a message",
+      "find": "          exit 1\n",
+      "replace": "",
+      "errors": [
+        "missing command: exit 1"
+      ]
+    },
+    {
+      "name": "the action is used before the code arrives",
+      "file": "quality.yml",
+      "find": "      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n      - uses: ./.github/actions/packages # zizmor: ignore[self-repository]\n        with:\n          list: dev\n",
+      "replace": "      - uses: ./.github/actions/packages # zizmor: ignore[self-repository]\n        with:\n          list: dev\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n",
+      "errors": [
+        "quality.yml: jobs.lint.steps.1.uses: expected ./.github/actions/packages, found actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "quality.yml: jobs.lint.steps.1.with: expected {\"list\": \"dev\"}, found {\"persist-credentials\": \"false\"}"
+      ]
+    },
+    {
+      "name": "an input with a name that does not exist",
+      "file": "quality.yml",
+      "find": "list: postgres",
+      "replace": "packages: postgres",
+      "errors": [
+        "quality.yml: jobs.driver.steps.1.with: expected {\"list\": \"postgres\"}, found {\"packages\": \"postgres\"}"
+      ]
+    }
+  ]
+}

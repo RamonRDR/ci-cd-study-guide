@@ -1,0 +1,81 @@
+{
+  "file": "release-branches.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -W error -m unittest discover -s tests",
+    "python tools/package.py",
+    "python stockline.pyz --version"
+  ],
+  "values": {
+    "on.push.branches": [
+      "main",
+      "release/**"
+    ],
+    "on.push.paths": null,
+    "on.push.paths-ignore": [
+      "**.md"
+    ],
+    "on.pull_request.branches": [
+      "main",
+      "release/**"
+    ],
+    "on.pull_request.paths-ignore": null,
+    "jobs.package.steps.4.working-directory": "dist"
+  },
+  "startErrors": [
+    "on.push.branches: expected [\"main\", \"release/**\"], found [\"main\", \"release*\"]",
+    "on.push.paths: expected (nothing), found [\"!**.md\"]",
+    "on.push.paths-ignore: expected [\"**.md\"], found (nothing)",
+    "on.pull_request.branches: expected [\"main\", \"release/**\"], found [\"main\"]",
+    "jobs.package.steps.4.working-directory: expected dist, found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "a star that stops at the slash",
+      "find": "  push:\n    branches: [main, \"release/**\"]",
+      "replace": "  push:\n    branches: [main, \"release*\"]",
+      "errors": [
+        "on.push.branches: expected [\"main\", \"release/**\"], found [\"main\", \"release*\"]"
+      ]
+    },
+    {
+      "name": "a list of paths that only excludes",
+      "find": "paths-ignore: [\"**.md\"]",
+      "replace": "paths: [\"!**.md\"]",
+      "errors": [
+        "on.push.paths: expected (nothing), found [\"!**.md\"]",
+        "on.push.paths-ignore: expected [\"**.md\"], found (nothing)"
+      ]
+    },
+    {
+      "name": "pull requests to a release branch are not tested",
+      "find": "  pull_request:\n    branches: [main, \"release/**\"]",
+      "replace": "  pull_request:\n    branches: [main]",
+      "errors": [
+        "on.pull_request.branches: expected [\"main\", \"release/**\"], found [\"main\"]"
+      ]
+    },
+    {
+      "name": "the filter that leaves a required check waiting",
+      "find": "  pull_request:\n    branches: [main, \"release/**\"]",
+      "replace": "  pull_request:\n    branches: [main, \"release/**\"]\n    paths-ignore: [\"**.md\"]",
+      "errors": [
+        "on.pull_request.paths-ignore: expected (nothing), found [\"**.md\"]"
+      ]
+    },
+    {
+      "name": "the folder of the previous step",
+      "find": "        working-directory: dist\n",
+      "replace": "",
+      "errors": [
+        "jobs.package.steps.4.working-directory: expected dist, found (nothing)"
+      ]
+    }
+  ]
+}

@@ -3124,7 +3124,7 @@
           "prerequisites": [],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "quizzes/junior/README.md",
             "pt-BR": "quizzes/junior/README.pt-BR.md",
@@ -3155,7 +3155,7 @@
           "prerequisites": [],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "quizzes/mid/README.md",
             "pt-BR": "quizzes/mid/README.pt-BR.md",
@@ -3186,7 +3186,7 @@
           "prerequisites": [],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "quizzes/senior/README.md",
             "pt-BR": "quizzes/senior/README.pt-BR.md",
@@ -3217,7 +3217,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "challenges/README.md",
             "pt-BR": "challenges/README.pt-BR.md",
@@ -3248,7 +3248,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "interviews/questions/README.md",
             "pt-BR": "interviews/questions/README.pt-BR.md",
@@ -3279,7 +3279,7 @@
           "prerequisites": [],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "interviews/mocks/junior/README.md",
             "pt-BR": "interviews/mocks/junior/README.pt-BR.md",
@@ -3310,7 +3310,7 @@
           "prerequisites": [],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "interviews/mocks/mid/README.md",
             "pt-BR": "interviews/mocks/mid/README.pt-BR.md",
@@ -3341,7 +3341,7 @@
           "prerequisites": [],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "interviews/mocks/senior/README.md",
             "pt-BR": "interviews/mocks/senior/README.pt-BR.md",

@@ -1,0 +1,66 @@
+# This file has problems on purpose. Find and repair them.
+name: Candidate
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      number: ${{ steps.version.outputs.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read the version
+        id: read
+        run: echo "number=$(python3 -c 'import app; print(app.__version__)')" >> "$GITHUB_OUTPUT"
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Run the tests
+        run: python -W error -m unittest discover -s tests
+
+  package:
+    needs: [version]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Build the package
+        run: python tools/package.py
+      - name: The package must say the version of the code
+        env:
+          NUMBER: ${{ needs.version.outputs.number }}
+        run: python dist/stockline.pyz --version | grep -F "stockline $NUMBER"
+
+  warn:
+    needs: [package]
+    if: needs.package.result == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Say what happened to each job
+        env:
+          VERSION: ${{ needs.version.result }}
+          TEST: ${{ needs.test.result }}
+          PACKAGE: ${{ needs.package.result }}
+        run: echo "No candidate today. version $VERSION, test $TEST, package $PACKAGE" >> "$GITHUB_STEP_SUMMARY"

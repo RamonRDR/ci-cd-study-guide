@@ -1,0 +1,72 @@
+{
+  "file": "size.yml",
+  "triggers": [
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "echo \"total=$total\" >> \"$GITHUB_OUTPUT\"",
+    "echo \"big=$big\" >> \"$GITHUB_OUTPUT\"",
+    "echo \"Stockline has $TOTAL lines, and the limit is $LIMIT\" >> \"$GITHUB_STEP_SUMMARY\""
+  ],
+  "values": {
+    "jobs.size.env.LIMIT": "150",
+    "jobs.size.steps.1.id": "count",
+    "jobs.size.steps.2.env.TOTAL": "${{ steps.count.outputs.total }}",
+    "jobs.size.steps.3.if": "steps.count.outputs.big == 'true'"
+  },
+  "expressions": {
+    "steps.count.outputs.total": "165"
+  },
+  "startErrors": [
+    "missing command: echo \"big=$big\" >> \"$GITHUB_OUTPUT\"",
+    "missing command: echo \"Stockline has $TOTAL lines, and the limit is $LIMIT\" >> \"$GITHUB_STEP_SUMMARY\"",
+    "jobs.size.env.LIMIT: expected 150, found (nothing)",
+    "jobs.size.steps.2.env.TOTAL: expected ${{ steps.count.outputs.total }}, found (nothing)",
+    "jobs.size.steps.3.if: expected steps.count.outputs.big == 'true', found steps.count.outputs.big == true"
+  ],
+  "defects": [
+    {
+      "name": "the limit exists in one step only",
+      "find": "    env:\n      LIMIT: \"150\"\n    steps:",
+      "replace": "    steps:",
+      "errors": [
+        "jobs.size.env.LIMIT: expected 150, found (nothing)"
+      ]
+    },
+    {
+      "name": "the second line erases the first",
+      "find": "echo \"big=$big\" >>",
+      "replace": "echo \"big=$big\" >",
+      "errors": [
+        "missing command: echo \"big=$big\" >> \"$GITHUB_OUTPUT\""
+      ]
+    },
+    {
+      "name": "a variable of another shell",
+      "find": "has $TOTAL lines",
+      "replace": "has $total lines",
+      "errors": [
+        "missing command: echo \"Stockline has $TOTAL lines, and the limit is $LIMIT\" >> \"$GITHUB_STEP_SUMMARY\""
+      ]
+    },
+    {
+      "name": "a text compared with a boolean",
+      "find": "big == 'true'",
+      "replace": "big == true",
+      "errors": [
+        "jobs.size.steps.3.if: expected steps.count.outputs.big == 'true', found steps.count.outputs.big == true"
+      ]
+    },
+    {
+      "name": "the value of a step without that id",
+      "find": "        id: count\n",
+      "replace": "",
+      "errors": [
+        "jobs.size.steps.1.id: expected count, found (nothing)"
+      ]
+    }
+  ]
+}

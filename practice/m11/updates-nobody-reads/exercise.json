@@ -1,0 +1,101 @@
+{
+  "file": "dependabot.yml",
+  "kind": "data",
+  "values": {
+    "version": "2",
+    "updates.0.package-ecosystem": "github-actions",
+    "updates.0.directory": "/",
+    "updates.0.schedule": {
+      "interval": "weekly",
+      "day": "monday"
+    },
+    "updates.0.cooldown.default-days": "7",
+    "updates.0.groups.actions.patterns": [
+      "*"
+    ],
+    "updates.1.package-ecosystem": "pip",
+    "updates.1.directory": "/requirements",
+    "updates.1.schedule": {
+      "interval": "weekly",
+      "day": "monday"
+    },
+    "updates.1.cooldown.default-days": "7",
+    "updates.1.open-pull-requests-limit": "2",
+    "updates.1.groups.tools.patterns": [
+      "ruff",
+      "coverage"
+    ],
+    "updates.2.package-ecosystem": "docker",
+    "updates.2.directory": "/",
+    "updates.2.schedule": {
+      "interval": "weekly",
+      "day": "monday"
+    },
+    "updates.2.cooldown.default-days": "7"
+  },
+  "startErrors": [
+    "updates.0.schedule: expected {\"interval\": \"weekly\", \"day\": \"monday\"}, found {\"interval\": \"daily\"}",
+    "updates.0.groups.actions.patterns: expected [\"*\"], found (nothing)",
+    "updates.1.directory: expected /requirements, found /stockline/requirements",
+    "updates.1.cooldown.default-days: expected 7, found (nothing)",
+    "updates.1.open-pull-requests-limit: expected 2, found 0",
+    "updates.1.groups.tools.patterns: expected [\"ruff\", \"coverage\"], found [\"*\"]",
+    "updates.2.package-ecosystem: expected docker, found (nothing)",
+    "updates.2.directory: expected /, found (nothing)",
+    "updates.2.schedule: expected {\"interval\": \"weekly\", \"day\": \"monday\"}, found (nothing)",
+    "updates.2.cooldown.default-days: expected 7, found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "one pull request for each action",
+      "find": "    groups:\n      actions:\n        patterns: [\"*\"]\n",
+      "replace": "",
+      "errors": [
+        "updates.0.groups.actions.patterns: expected [\"*\"], found (nothing)"
+      ]
+    },
+    {
+      "name": "a folder of another repository",
+      "find": "directory: /requirements",
+      "replace": "directory: /stockline/requirements",
+      "errors": [
+        "updates.1.directory: expected /requirements, found /stockline/requirements"
+      ]
+    },
+    {
+      "name": "a limit that turns the updates off",
+      "find": "open-pull-requests-limit: 2",
+      "replace": "open-pull-requests-limit: 0",
+      "errors": [
+        "updates.1.open-pull-requests-limit: expected 2, found 0"
+      ]
+    },
+    {
+      "name": "the driver hidden among the tools",
+      "find": "patterns: [ruff, coverage]",
+      "replace": "patterns: [\"*\"]",
+      "errors": [
+        "updates.1.groups.tools.patterns: expected [\"ruff\", \"coverage\"], found [\"*\"]"
+      ]
+    },
+    {
+      "name": "nobody looks at the base image",
+      "find": "  - package-ecosystem: docker\n    directory: /\n    schedule:\n      interval: weekly\n      day: monday\n    cooldown:\n      default-days: 7\n",
+      "replace": "",
+      "errors": [
+        "updates.2.package-ecosystem: expected docker, found (nothing)",
+        "updates.2.directory: expected /, found (nothing)",
+        "updates.2.schedule: expected {\"interval\": \"weekly\", \"day\": \"monday\"}, found (nothing)",
+        "updates.2.cooldown.default-days: expected 7, found (nothing)"
+      ]
+    },
+    {
+      "name": "the packages wait less than the team decided",
+      "find": "    cooldown:\n      default-days: 7\n    open-pull",
+      "replace": "    open-pull",
+      "errors": [
+        "updates.1.cooldown.default-days: expected 7, found (nothing)"
+      ]
+    }
+  ]
+}

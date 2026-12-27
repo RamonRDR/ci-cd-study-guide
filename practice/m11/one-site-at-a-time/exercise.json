@@ -1,0 +1,106 @@
+{
+  "file": "sites.yml",
+  "triggers": [
+    "workflow_dispatch"
+  ],
+  "permissions": {
+    "contents": "read",
+    "packages": "read"
+  },
+  "commands": [
+    "docker compose up --detach --wait --wait-timeout 60",
+    "python3 tools/check_deployment.py http://127.0.0.1:8090 \"$version\"",
+    "docker compose down --volumes"
+  ],
+  "values": {
+    "jobs.image.outputs.image": "${{ steps.digest.outputs.image }}",
+    "jobs.deploy.needs": "image",
+    "jobs.deploy.strategy.fail-fast": "true",
+    "jobs.deploy.strategy.max-parallel": "1",
+    "jobs.deploy.strategy.matrix.site": [
+      "north",
+      "south"
+    ],
+    "jobs.deploy.environment": "${{ matrix.site }}",
+    "jobs.deploy.concurrency.group": "stockline-${{ matrix.site }}",
+    "jobs.deploy.concurrency.cancel-in-progress": "false",
+    "jobs.deploy.env.STOCKLINE_IMAGE": "${{ needs.image.outputs.image }}",
+    "jobs.deploy.steps.5.if": "always()"
+  },
+  "notRun": {
+    "image": "needs an image in the registry of GitHub",
+    "deploy": "needs a published image, and deployment_smoke makes the same deployment"
+  },
+  "startErrors": [
+    "job deploy: permission not needed: packages: write",
+    "missing command: python3 tools/check_deployment.py http://127.0.0.1:8090 \"$version\"",
+    "jobs.image.outputs.image: expected ${{ steps.digest.outputs.image }}, found (nothing)",
+    "jobs.deploy.needs: expected image, found (nothing)",
+    "jobs.deploy.strategy.fail-fast: expected true, found false",
+    "jobs.deploy.strategy.max-parallel: expected 1, found (nothing)",
+    "jobs.deploy.environment: expected ${{ matrix.site }}, found production",
+    "jobs.deploy.concurrency.group: expected stockline-${{ matrix.site }}, found stockline-production",
+    "jobs.deploy.concurrency.cancel-in-progress: expected false, found true",
+    "jobs.deploy.env.STOCKLINE_IMAGE: expected ${{ needs.image.outputs.image }}, found (nothing)",
+    "jobs.deploy.steps.5.if: expected always(), found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "both sites at the same time",
+      "find": "      max-parallel: 1\n",
+      "replace": "",
+      "errors": [
+        "jobs.deploy.strategy.max-parallel: expected 1, found (nothing)"
+      ]
+    },
+    {
+      "name": "the second site goes on after a failure",
+      "find": "fail-fast: true",
+      "replace": "fail-fast: false",
+      "errors": [
+        "jobs.deploy.strategy.fail-fast: expected true, found false"
+      ]
+    },
+    {
+      "name": "one environment for both sites",
+      "find": "environment: ${{ matrix.site }}",
+      "replace": "environment: production",
+      "errors": [
+        "jobs.deploy.environment: expected ${{ matrix.site }}, found production"
+      ]
+    },
+    {
+      "name": "the second site cancels the first",
+      "find": "      group: stockline-${{ matrix.site }}\n      cancel-in-progress: false",
+      "replace": "      group: stockline-production\n      cancel-in-progress: true",
+      "errors": [
+        "jobs.deploy.concurrency.group: expected stockline-${{ matrix.site }}, found stockline-production",
+        "jobs.deploy.concurrency.cancel-in-progress: expected false, found true"
+      ]
+    },
+    {
+      "name": "each site asks for a tag that moves",
+      "find": "STOCKLINE_IMAGE: ${{ needs.image.outputs.image }}",
+      "replace": "STOCKLINE_IMAGE: ghcr.io/ana/stockline-practice:main",
+      "errors": [
+        "jobs.deploy.env.STOCKLINE_IMAGE: expected ${{ needs.image.outputs.image }}, found ghcr.io/ana/stockline-practice:main"
+      ]
+    },
+    {
+      "name": "nobody asks the service",
+      "find": "          python3 tools/check_deployment.py http://127.0.0.1:8090 \"$version\"\n",
+      "replace": "",
+      "errors": [
+        "missing command: python3 tools/check_deployment.py http://127.0.0.1:8090 \"$version\""
+      ]
+    },
+    {
+      "name": "a permission to publish",
+      "find": "      contents: read\n      packages: read\n",
+      "replace": "      contents: read\n      packages: write\n",
+      "errors": [
+        "job deploy: permission not needed: packages: write"
+      ]
+    }
+  ]
+}

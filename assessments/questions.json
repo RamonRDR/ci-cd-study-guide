@@ -1,1 +1,1002 @@
-[]
+[
+  {
+    "id": "question-junior-01",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m05.what-to-keep",
+      "m03.caching-dependencies",
+      "m02.step-and-job-outputs"
+    ],
+    "question": {
+      "en": "What is the difference between an output, a cache and an artifact? Give one use for each.",
+      "pt-BR": "Qual é a diferença entre um output, um cache e um artefato? Dê um uso para cada um.",
+      "es": "¿Cuál es la diferencia entre un output, una caché y un artefacto? Da un uso para cada uno."
+    },
+    "answer": {
+      "en": "I ask one question first: what do I lose if it disappears?\n\nAn output is a short text that one step or job gives to the next ones, such as a version number or a digest. If it disappears, I run the job again. A cache keeps files that I can get again, normally downloaded packages, and later runs use it. If it disappears, the next run is slower and the result is the same. An artifact is a file that this run produced, such as a package or the log of a failure. Later jobs and people use it. If it disappears, it is lost.\n\nFor example, in a small API I passed the image digest as an output, kept the pip downloads in a cache, and sent the built package as an artifact, so that the next job tested that same file.\n\nA cache can vanish at any moment, so nothing correct may depend on it. And an artifact has a retention limit, so a version that customers need goes to a release or a registry.",
+      "pt-BR": "Primeiro eu faço uma pergunta: o que eu perco se isso sumir?\n\nUm output é um texto curto que uma etapa ou um job entrega aos próximos, como um número de versão ou um digest. Se some, eu executo o job de novo. Um cache guarda arquivos que eu consigo obter de novo, normalmente pacotes baixados, e as execuções seguintes o usam. Se some, a próxima execução é mais lenta e o resultado é o mesmo. Um artefato é um arquivo que esta execução produziu, como um pacote ou o log de uma falha. Os jobs seguintes e as pessoas o usam. Se some, está perdido.\n\nPor exemplo, em uma API pequena eu passei o digest da imagem como output, guardei os downloads do pip em um cache e enviei o pacote pronto como artefato, para que o job seguinte testasse aquele mesmo arquivo.\n\nUm cache pode sumir a qualquer momento, então nada correto pode depender dele. E um artefato tem limite de retenção, então uma versão de que os clientes precisam vai para uma release ou um registry.",
+      "es": "Primero hago una pregunta: ¿qué pierdo si desaparece?\n\nUn output es un texto corto que un paso o un job entrega a los siguientes, como un número de versión o un digest. Si desaparece, ejecuto el job de nuevo. Una caché guarda archivos que puedo obtener de nuevo, normalmente paquetes descargados, y las ejecuciones siguientes la usan. Si desaparece, la próxima ejecución es más lenta y el resultado es el mismo. Un artefacto es un archivo que esta ejecución produjo, como un paquete o el log de un fallo. Los jobs siguientes y las personas lo usan. Si desaparece, se pierde.\n\nPor ejemplo, en una API pequeña pasé el digest de la imagen como output, guardé las descargas de pip en una caché y envié el paquete construido como artefacto, para que el job siguiente probara ese mismo archivo.\n\nUna caché puede desaparecer en cualquier momento, así que nada correcto puede depender de ella. Y un artefacto tiene un límite de retención, así que una versión que los clientes necesitan va a una release o a un registry."
+    },
+    "rubric": [
+      {
+        "en": "Says what each one carries: a short text, files that can be obtained again, files that the run produced",
+        "pt-BR": "Diz o que cada um leva: um texto curto, arquivos que podem ser obtidos de novo, arquivos que a execução produziu",
+        "es": "Dice qué lleva cada uno: un texto corto, archivos que se pueden obtener de nuevo, archivos que la ejecución produjo"
+      },
+      {
+        "en": "Explains what happens when each one disappears",
+        "pt-BR": "Explica o que acontece quando cada um some",
+        "es": "Explica qué ocurre cuando cada uno desaparece"
+      },
+      {
+        "en": "Gives a concrete use for each",
+        "pt-BR": "Dá um uso concreto para cada um",
+        "es": "Da un uso concreto para cada uno"
+      },
+      {
+        "en": "Warns that a cache must not deliver a result, or that an artifact is not an archive",
+        "pt-BR": "Avisa que um cache não pode entregar um resultado, ou que um artefato não é um arquivo permanente",
+        "es": "Advierte que una caché no puede entregar un resultado, o que un artefacto no es un archivo permanente"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-02",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m03.tests-in-the-pipeline",
+      "m00.why-automate",
+      "m03.coverage-and-reports"
+    ],
+    "question": {
+      "en": "A pull request has a green check. What does that prove, and what does it not prove?",
+      "pt-BR": "Um pull request tem um check verde. O que isso prova, e o que não prova?",
+      "es": "Un pull request tiene un check en verde. ¿Qué demuestra eso y qué no demuestra?"
+    },
+    "answer": {
+      "en": "It proves that the commands of the workflow ended with code zero, on that machine, for the merge of that commit with the base branch at that moment.\n\nSo its value depends on the commands. If the tests cover the change, green is good evidence. If somebody ran only one test with a filter, or all the tests were skipped, green says almost nothing. That is why I also open the log once and look at the number of tests, not only at the color.\n\nThere are also things that no check of this kind can prove: that the rule is what the business wants, that nobody will use the API in another way, or that the service will work with the configuration of production.\n\nFor example, I once reviewed a change of a discount that was green, and the test repeated the same wrong formula as the code.\n\nI use green as the permission to start a review, not as the review. In a small text correction that can be enough; in a payment rule, never.",
+      "pt-BR": "Prova que os comandos do workflow terminaram com código zero, naquela máquina, para o merge daquele commit com a branch de base naquele momento.\n\nEntão o valor dele depende dos comandos. Se os testes cobrem a mudança, verde é uma boa evidência. Se alguém executou só um teste com um filtro, ou se todos os testes foram pulados, verde não diz quase nada. Por isso eu também abro o log uma vez e olho a quantidade de testes, não só a cor.\n\nTambém há coisas que nenhum check desse tipo prova: que a regra é a que o negócio quer, que ninguém vai usar a API de outro jeito, ou que o serviço vai funcionar com a configuração de produção.\n\nPor exemplo, uma vez revisei a mudança de um desconto que estava verde, e o teste repetia a mesma fórmula errada do código.\n\nUso o verde como permissão para começar uma revisão, não como a revisão. Em uma pequena correção de texto isso pode bastar; em uma regra de pagamento, nunca.",
+      "es": "Demuestra que los comandos del workflow terminaron con código cero, en esa máquina, para el merge de ese commit con la rama base en ese momento.\n\nAsí que su valor depende de los comandos. Si las pruebas cubren el cambio, el verde es una buena evidencia. Si alguien ejecutó solo una prueba con un filtro, o si todas las pruebas se omitieron, el verde no dice casi nada. Por eso también abro el log una vez y miro la cantidad de pruebas, no solo el color.\n\nTambién hay cosas que ningún check de este tipo demuestra: que la regla es la que el negocio quiere, que nadie usará la API de otra manera, o que el servicio funcionará con la configuración de producción.\n\nPor ejemplo, una vez revisé el cambio de un descuento que estaba en verde, y la prueba repetía la misma fórmula equivocada del código.\n\nUso el verde como permiso para empezar una revisión, no como la revisión. En una pequeña corrección de texto puede bastar; en una regla de pago, nunca."
+    },
+    "rubric": [
+      {
+        "en": "Ties the color to the exit code of the commands",
+        "pt-BR": "Liga a cor ao código de saída dos comandos",
+        "es": "Relaciona el color con el código de salida de los comandos"
+      },
+      {
+        "en": "Mentions a green that says little: skipped, filtered or missing tests",
+        "pt-BR": "Cita um verde que diz pouco: testes pulados, filtrados ou ausentes",
+        "es": "Menciona un verde que dice poco: pruebas omitidas, filtradas o ausentes"
+      },
+      {
+        "en": "Names something outside the check, such as the business rule or production",
+        "pt-BR": "Cita algo fora do check, como a regra do negócio ou a produção",
+        "es": "Nombra algo fuera del check, como la regla del negocio o la producción"
+      },
+      {
+        "en": "Says how the green fits with a human review, depending on the risk",
+        "pt-BR": "Diz como o verde se combina com uma revisão humana, conforme o risco",
+        "es": "Dice cómo se combina el verde con una revisión humana, según el riesgo"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-03",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m08.reruns-and-flaky-checks",
+      "m08.reading-a-failed-run"
+    ],
+    "question": {
+      "en": "A job of your pull request is red. Do you run it again or change something first?",
+      "pt-BR": "Um job do seu pull request está vermelho. Você executa de novo ou muda alguma coisa antes?",
+      "es": "Un job de tu pull request está en rojo. ¿Lo ejecutas de nuevo o cambias algo primero?"
+    },
+    "answer": {
+      "en": "I read before I press anything. The log of the first error decides.\n\nIf the message is about something outside the code, such as a download that timed out or a service that answered 503, running it again is reasonable, once.\n\nIf the message compares two values, or says that a file is missing, a second run teaches nothing. I reproduce it on my machine with the same command, find the cause and send a correction.\n\nThe difficult case is the test that fails and then passes with the same commit. Green on the second attempt does not mean that the problem is gone. It means that the check is unstable. For example, I had a test that depended on the order of a list. I wrote down the failure in the pull request, with the link of the first attempt, and sorted the list in the test.\n\nI may merge after a rerun in an urgent moment, but I open an issue for the unstable test, because a team that learns to press the button stops believing in red.",
+      "pt-BR": "Eu leio antes de apertar qualquer coisa. O log do primeiro erro decide.\n\nSe a mensagem fala de algo fora do código, como um download que passou do tempo ou um serviço que respondeu 503, executar de novo é razoável, uma vez.\n\nSe a mensagem compara dois valores, ou diz que falta um arquivo, uma segunda execução não ensina nada. Eu reproduzo na minha máquina com o mesmo comando, acho a causa e envio uma correção.\n\nO caso difícil é o teste que falha e depois passa com o mesmo commit. Verde na segunda tentativa não quer dizer que o problema sumiu. Quer dizer que o check é instável. Por exemplo, tive um teste que dependia da ordem de uma lista. Anotei a falha no pull request, com o link da primeira tentativa, e ordenei a lista no teste.\n\nPosso fazer o merge depois de uma nova execução em um momento urgente, mas abro uma issue para o teste instável, porque um time que aprende a apertar o botão para de acreditar no vermelho.",
+      "es": "Leo antes de pulsar nada. El log del primer error decide.\n\nSi el mensaje habla de algo fuera del código, como una descarga que agotó el tiempo o un servicio que respondió 503, ejecutarlo de nuevo es razonable, una vez.\n\nSi el mensaje compara dos valores, o dice que falta un archivo, una segunda ejecución no enseña nada. Lo reproduzco en mi equipo con el mismo comando, encuentro la causa y envío una corrección.\n\nEl caso difícil es la prueba que falla y después pasa con el mismo commit. Verde en el segundo intento no quiere decir que el problema desapareció. Quiere decir que el check es inestable. Por ejemplo, tuve una prueba que dependía del orden de una lista. Anoté el fallo en el pull request, con el enlace del primer intento, y ordené la lista en la prueba.\n\nPuedo hacer el merge después de una reejecución en un momento urgente, pero abro una issue para la prueba inestable, porque un equipo que aprende a pulsar el botón deja de creer en el rojo."
+    },
+    "rubric": [
+      {
+        "en": "Reads the first error before deciding",
+        "pt-BR": "Lê o primeiro erro antes de decidir",
+        "es": "Lee el primer error antes de decidir"
+      },
+      {
+        "en": "Separates an external failure from a failure of the code, with an example",
+        "pt-BR": "Separa uma falha externa de uma falha do código, com um exemplo",
+        "es": "Separa un fallo externo de un fallo del código, con un ejemplo"
+      },
+      {
+        "en": "Says that a second green attempt proves instability, not correctness",
+        "pt-BR": "Diz que uma segunda tentativa verde prova instabilidade, não que o código está certo",
+        "es": "Dice que un segundo intento en verde demuestra inestabilidad, no que el código es correcto"
+      },
+      {
+        "en": "Leaves a record of the failure or repairs the unstable check",
+        "pt-BR": "Deixa um registro da falha ou conserta o check instável",
+        "es": "Deja un registro del fallo o repara el check inestable"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-04",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m01.events-and-filters",
+      "m03.required-checks",
+      "m08.usage-and-cost"
+    ],
+    "question": {
+      "en": "How do you choose the events that start a workflow of tests?",
+      "pt-BR": "Como você escolhe os eventos que iniciam um workflow de testes?",
+      "es": "¿Cómo eliges los eventos que inician un workflow de pruebas?"
+    },
+    "answer": {
+      "en": "I start from the moment when someone needs the answer. For tests there are two: before a change enters, and after it is on the main branch.\n\nSo my usual file has `pull_request`, and `push` only for `main`. The first one tests the merge of the change with the base, and it also works for forks. The second one tests what really arrived, because two good changes can break each other. If I write `push` without a branch, each commit of a pull request from the same repository starts two runs that say almost the same.\n\nA filter of paths saves time, but if the check is required, a pull request that touches only the documentation waits forever for a check that never reports.\n\nA schedule makes sense when something outside can break the project without any commit, such as a new version of Python. Once a week was enough in a small API of mine.\n\nFor a slow suite I would decide differently: the fast tests in each pull request, and the slow ones on `main` or at night.",
+      "pt-BR": "Eu parto do momento em que alguém precisa da resposta. Para testes há dois: antes de uma mudança entrar, e depois que ela está na branch principal.\n\nEntão o meu arquivo habitual tem `pull_request`, e `push` só para `main`. O primeiro testa o merge da mudança com a base, e também funciona para forks. O segundo testa o que realmente chegou, porque duas mudanças boas podem quebrar uma à outra. Se eu escrevo `push` sem uma branch, cada commit de um pull request do mesmo repositório inicia duas execuções que dizem quase a mesma coisa.\n\nUm filtro de caminhos economiza tempo, mas, se o check é obrigatório, um pull request que mexe só na documentação espera para sempre por um check que nunca responde.\n\nUm agendamento faz sentido quando algo de fora pode quebrar o projeto sem nenhum commit, como uma versão nova do Python. Uma vez por semana bastou em uma API pequena que eu mantinha.\n\nPara uma suíte lenta eu decidiria de outro jeito: os testes rápidos em cada pull request, e os lentos em `main` ou à noite.",
+      "es": "Parto del momento en que alguien necesita la respuesta. Para las pruebas hay dos: antes de que un cambio entre, y después de que está en la rama principal.\n\nAsí que mi archivo habitual tiene `pull_request`, y `push` solo para `main`. El primero prueba el merge del cambio con la base, y también funciona para forks. El segundo prueba lo que realmente llegó, porque dos cambios buenos pueden romperse entre sí. Si escribo `push` sin una rama, cada commit de un pull request del mismo repositorio inicia dos ejecuciones que dicen casi lo mismo.\n\nUn filtro de rutas ahorra tiempo, pero, si el check es obligatorio, un pull request que toca solo la documentación espera para siempre un check que nunca responde.\n\nUna programación tiene sentido cuando algo de fuera puede romper el proyecto sin ningún commit, como una versión nueva de Python. Una vez por semana bastó en una API pequeña que yo mantenía.\n\nPara una suite lenta decidiría de otra manera: las pruebas rápidas en cada pull request, y las lentas en `main` o por la noche."
+    },
+    "rubric": [
+      {
+        "en": "Uses the pull request and the main branch, with a reason for each",
+        "pt-BR": "Usa o pull request e a branch principal, com um motivo para cada um",
+        "es": "Usa el pull request y la rama principal, con un motivo para cada uno"
+      },
+      {
+        "en": "Notices the double run of `push` and `pull_request`",
+        "pt-BR": "Percebe a execução dupla de `push` e `pull_request`",
+        "es": "Nota la ejecución doble de `push` y `pull_request`"
+      },
+      {
+        "en": "Knows the conflict between a filter and a required check",
+        "pt-BR": "Conhece o conflito entre um filtro e um check obrigatório",
+        "es": "Conoce el conflicto entre un filtro y un check obligatorio"
+      },
+      {
+        "en": "Says when a schedule or a slower suite changes the decision",
+        "pt-BR": "Diz quando um agendamento ou uma suíte mais lenta muda a decisão",
+        "es": "Dice cuándo una programación o una suite más lenta cambia la decisión"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-05",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m04.token-permissions",
+      "m04.what-a-pipeline-can-reach"
+    ],
+    "question": {
+      "en": "A workflow only runs tests. Why would you still write `permissions` in it?",
+      "pt-BR": "Um workflow só executa testes. Por que você ainda escreveria `permissions` nele?",
+      "es": "Un workflow solo ejecuta pruebas. ¿Por qué escribirías `permissions` en él de todos modos?"
+    },
+    "answer": {
+      "en": "Because the job receives a token even if I never use it, and every step runs beside it. A test job is exactly the place where a lot of code from other people runs: the packages, the actions, the code of the pull request itself.\n\nIf I write nothing, the token has what the settings of the repository or of the organization give. I cannot see it in the file, and someone can change it tomorrow without a commit. With `contents: read` in the file, the decision is visible, it goes through review, and every permission that I did not write becomes none.\n\nFor example, imagine that a test tool brings a bad version of a library. With a token that reads a public repository, it finds almost nothing.\n\nWhen another job needs more, I give it only there. A job that opens an issue receives `issues: write`, and the test job stays as it was.\n\nIt is not a complete protection. The same job may still have secrets or network access, so I also check those.",
+      "pt-BR": "Porque o job recebe um token mesmo que eu nunca o use, e toda etapa roda ao lado dele. Um job de testes é justamente o lugar onde roda muito código de outras pessoas: os pacotes, as actions, o próprio código do pull request.\n\nSe eu não escrevo nada, o token tem o que as configurações do repositório ou da organização dão. Eu não vejo no arquivo, e alguém pode mudar amanhã sem um commit. Com `contents: read` no arquivo, a decisão fica visível, passa por revisão, e toda permissão que eu não escrevi vira nenhuma.\n\nPor exemplo, imagine que uma ferramenta de testes traga uma versão ruim de uma biblioteca. Com um token que lê um repositório público, ele não acha quase nada.\n\nQuando outro job precisa de mais, eu dou só ali. Um job que abre uma issue recebe `issues: write`, e o job de testes continua como estava.\n\nNão é uma proteção completa. O mesmo job ainda pode ter segredos ou acesso à rede, então eu confiro isso também.",
+      "es": "Porque el job recibe un token aunque nunca lo use, y cada paso se ejecuta a su lado. Un job de pruebas es justo el lugar donde se ejecuta mucho código de otras personas: los paquetes, las actions, el propio código del pull request.\n\nSi no escribo nada, el token tiene lo que dan los ajustes del repositorio o de la organización. No lo veo en el archivo, y alguien puede cambiarlo mañana sin un commit. Con `contents: read` en el archivo, la decisión es visible, pasa por revisión, y cada permiso que no escribí queda en ninguno.\n\nPor ejemplo, imagina que una herramienta de pruebas trae una versión mala de una biblioteca. Con un token que lee un repositorio público, no encuentra casi nada.\n\nCuando otro job necesita más, se lo doy solo ahí. Un job que abre una issue recibe `issues: write`, y el job de pruebas sigue como estaba.\n\nNo es una protección completa. El mismo job todavía puede tener secretos o acceso a la red, así que también reviso eso."
+    },
+    "rubric": [
+      {
+        "en": "Knows that the job receives a token even when it does not use it",
+        "pt-BR": "Sabe que o job recebe um token mesmo quando não o usa",
+        "es": "Sabe que el job recibe un token aunque no lo use"
+      },
+      {
+        "en": "Explains that the test job runs code from other people",
+        "pt-BR": "Explica que o job de testes roda código de outras pessoas",
+        "es": "Explica que el job de pruebas ejecuta código de otras personas"
+      },
+      {
+        "en": "Compares a visible list with a default that can change",
+        "pt-BR": "Compara uma lista visível com um padrão que pode mudar",
+        "es": "Compara una lista visible con un valor predeterminado que puede cambiar"
+      },
+      {
+        "en": "Gives extra permission only to the job that needs it, and admits the limits",
+        "pt-BR": "Dá permissão a mais só ao job que precisa, e reconhece os limites",
+        "es": "Da un permiso extra solo al job que lo necesita, y reconoce los límites"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-06",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m02.job-dependencies",
+      "m03.a-faster-pipeline",
+      "m01.jobs-and-runners"
+    ],
+    "question": {
+      "en": "When do you put work in one job, and when do you split it into several?",
+      "pt-BR": "Quando você põe o trabalho em um job só, e quando divide em vários?",
+      "es": "¿Cuándo pones el trabajo en un solo job y cuándo lo divides en varios?"
+    },
+    "answer": {
+      "en": "A job is one machine. That gives me the rule: work that shares files and must happen in order stays together, and work that can happen separately can be split.\n\nI split for three reasons. The first is time: lint and tests do not need each other, so they run side by side and I see both answers. The second is permission: the job that publishes can write, and the one that runs the tests should not. The third is the machine: a check on Windows needs its own.\n\nSplitting has a cost. Each job starts from zero, downloads the code and installs the packages again. A file does not travel with `needs`; I must send it as an artifact.\n\nFor example, I had a job that linted, tested and built. When the style was wrong, nobody saw the failing tests, because the job stopped before. I separated the lint, and left the test and the build together, since the build took three seconds.\n\nIf the same work grows to ten minutes, I measure again.",
+      "pt-BR": "Um job é uma máquina. Isso me dá a regra: trabalho que divide arquivos e precisa acontecer em ordem fica junto, e trabalho que pode acontecer separado pode ser dividido.\n\nEu divido por três motivos. O primeiro é o tempo: o lint e os testes não precisam um do outro, então rodam lado a lado e eu vejo as duas respostas. O segundo é a permissão: o job que publica pode escrever, e o que roda os testes não deveria. O terceiro é a máquina: uma verificação no Windows precisa da própria.\n\nDividir tem um custo. Cada job começa do zero, baixa o código e instala os pacotes de novo. Um arquivo não viaja com `needs`; preciso enviá-lo como artefato.\n\nPor exemplo, eu tinha um job que fazia o lint, os testes e o build. Quando o estilo estava errado, ninguém via os testes com falha, porque o job parava antes. Separei o lint, e deixei o teste e o build juntos, já que o build levava três segundos.\n\nSe o mesmo trabalho crescer para dez minutos, eu meço de novo.",
+      "es": "Un job es una máquina. Eso me da la regla: el trabajo que comparte archivos y debe ocurrir en orden queda junto, y el trabajo que puede ocurrir por separado se puede dividir.\n\nDivido por tres motivos. El primero es el tiempo: el lint y las pruebas no se necesitan, así que se ejecutan lado a lado y veo las dos respuestas. El segundo es el permiso: el job que publica puede escribir, y el que ejecuta las pruebas no debería. El tercero es la máquina: una comprobación en Windows necesita la suya.\n\nDividir tiene un costo. Cada job empieza de cero, descarga el código e instala los paquetes de nuevo. Un archivo no viaja con `needs`; debo enviarlo como artefacto.\n\nPor ejemplo, tenía un job que hacía el lint, las pruebas y el build. Cuando el estilo estaba mal, nadie veía las pruebas fallidas, porque el job se detenía antes. Separé el lint, y dejé la prueba y el build juntos, ya que el build tardaba tres segundos.\n\nSi el mismo trabajo crece hasta diez minutos, mido de nuevo."
+    },
+    "rubric": [
+      {
+        "en": "Knows that each job has its own machine and that files do not pass by `needs`",
+        "pt-BR": "Sabe que cada job tem a própria máquina e que arquivos não passam por `needs`",
+        "es": "Sabe que cada job tiene su propia máquina y que los archivos no pasan por `needs`"
+      },
+      {
+        "en": "Gives two good reasons to split, such as time and permission",
+        "pt-BR": "Dá dois bons motivos para dividir, como tempo e permissão",
+        "es": "Da dos buenos motivos para dividir, como tiempo y permiso"
+      },
+      {
+        "en": "Names the cost of splitting",
+        "pt-BR": "Cita o custo de dividir",
+        "es": "Nombra el costo de dividir"
+      },
+      {
+        "en": "Decides with a measure or an example, not with a fixed rule",
+        "pt-BR": "Decide com uma medida ou um exemplo, não com uma regra fixa",
+        "es": "Decide con una medida o un ejemplo, no con una regla fija"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-07",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.installing-dependencies",
+      "m04.pinning-actions",
+      "m01.using-actions"
+    ],
+    "question": {
+      "en": "What does it mean to pin a dependency of a pipeline, and what does pinning not solve?",
+      "pt-BR": "O que significa fixar uma dependência de um pipeline, e o que isso não resolve?",
+      "es": "¿Qué significa fijar una dependencia de un pipeline y qué no resuelve eso?"
+    },
+    "answer": {
+      "en": "To pin is to write exactly what will run, so that the same commit gives the same run next month. A pipeline has several kinds of dependency, and each one is fixed in its own way: an action by the full commit SHA, a Python package by version and hash, a container image by digest.\n\nIt solves surprises. For example, a formatter without a version once received a new default rule, and every pull request of the team became red on the same morning, without any change of ours. With the version in a file, that update would have arrived in one pull request, with its own discussion.\n\nIt does not solve quality. The hash says that the file is the one that I recorded, not that it is good. It also does not cover everything: the runner image `ubuntu-latest` still moves.\n\nA fixed version stays old, with its known security problems, until someone changes it. So I only pin together with a routine of updates, for example Dependabot once a week and a person who reads what changed.",
+      "pt-BR": "Fixar é escrever exatamente o que vai rodar, para que o mesmo commit dê a mesma execução no mês que vem. Um pipeline tem vários tipos de dependência, e cada um se fixa do seu jeito: uma action pelo SHA completo do commit, um pacote do Python por versão e hash, uma imagem de container pelo digest.\n\nIsso resolve as surpresas. Por exemplo, um formatador sem versão recebeu uma vez uma regra padrão nova, e todos os pull requests do time ficaram vermelhos na mesma manhã, sem nenhuma mudança nossa. Com a versão em um arquivo, essa atualização teria chegado em um pull request, com a própria discussão.\n\nIsso não resolve a qualidade. O hash diz que o arquivo é o que eu registrei, não que ele é bom. Também não cobre tudo: a imagem do runner `ubuntu-latest` continua mudando.\n\nUma versão fixa fica velha, com os problemas de segurança conhecidos, até alguém trocá-la. Então eu só fixo junto com uma rotina de atualização, por exemplo o Dependabot uma vez por semana e uma pessoa que lê o que mudou.",
+      "es": "Fijar es escribir exactamente qué se va a ejecutar, para que el mismo commit dé la misma ejecución el mes que viene. Un pipeline tiene varios tipos de dependencia, y cada uno se fija a su manera: una action por el SHA completo del commit, un paquete de Python por versión y hash, una imagen de contenedor por su digest.\n\nResuelve las sorpresas. Por ejemplo, un formateador sin versión recibió una vez una regla predeterminada nueva, y todos los pull requests del equipo quedaron en rojo la misma mañana, sin ningún cambio nuestro. Con la versión en un archivo, esa actualización habría llegado en un pull request, con su propia discusión.\n\nNo resuelve la calidad. El hash dice que el archivo es el que registré, no que sea bueno. Tampoco cubre todo: la imagen del runner `ubuntu-latest` sigue cambiando.\n\nUna versión fija se queda vieja, con sus problemas de seguridad conocidos, hasta que alguien la cambia. Así que solo fijo junto con una rutina de actualización, por ejemplo Dependabot una vez por semana y una persona que lee qué cambió."
+    },
+    "rubric": [
+      {
+        "en": "Explains that pinning makes the same commit run the same things",
+        "pt-BR": "Explica que fixar faz o mesmo commit rodar as mesmas coisas",
+        "es": "Explica que fijar hace que el mismo commit ejecute lo mismo"
+      },
+      {
+        "en": "Gives the right form for two kinds: SHA, version with hash, or digest",
+        "pt-BR": "Dá a forma certa para dois tipos: SHA, versão com hash, ou digest",
+        "es": "Da la forma correcta para dos tipos: SHA, versión con hash, o digest"
+      },
+      {
+        "en": "Says that a fixed file can still be bad",
+        "pt-BR": "Diz que um arquivo fixo ainda pode ser ruim",
+        "es": "Dice que un archivo fijo todavía puede ser malo"
+      },
+      {
+        "en": "Joins pinning with a routine of updates",
+        "pt-BR": "Junta a fixação com uma rotina de atualizações",
+        "es": "Une la fijación con una rutina de actualizaciones"
+      }
+    ]
+  },
+  {
+    "id": "question-junior-08",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m08.works-locally-fails-in-ci",
+      "m00.the-stockline-project"
+    ],
+    "question": {
+      "en": "The tests pass on your machine and fail in the pipeline. How do you investigate?",
+      "pt-BR": "Os testes passam na sua máquina e falham no pipeline. Como você investiga?",
+      "es": "Las pruebas pasan en tu equipo y fallan en el pipeline. ¿Cómo investigas?"
+    },
+    "answer": {
+      "en": "I treat both results as true. The code is the same, so the cause is a difference between the two places, and my work is to find which one matters.\n\nI go from cheap to expensive. First, is it the same commit and the same command? Then `git status`: a file that I created and never added exists only for me. Next, the names: Linux separates `Report.py` from `report.py`, and my laptop may not. After that, the versions of the language and of the packages, and the variables that I defined months ago. At the end, what is outside: the time zone, the network, the order of the tests.\n\nA difference is only a suspect. I change that one thing on my side and see if I get the same message. For example, a test of mine read a file with accents. It failed in CI, and I suspected the version of Python. It was the encoding of the system. I ran it with the other encoding and saw the same error, so I wrote the encoding in the code.",
+      "pt-BR": "Eu trato os dois resultados como verdadeiros. O código é o mesmo, então a causa é uma diferença entre os dois lugares, e o meu trabalho é achar qual delas importa.\n\nVou do barato ao caro. Primeiro, é o mesmo commit e o mesmo comando? Depois `git status`: um arquivo que eu criei e nunca adicionei existe só para mim. Em seguida, os nomes: o Linux separa `Report.py` de `report.py`, e o meu notebook talvez não. Depois, as versões da linguagem e dos pacotes, e as variáveis que defini meses atrás. No fim, o que está fora: o fuso horário, a rede, a ordem dos testes.\n\nUma diferença é só uma suspeita. Eu mudo só aquilo do meu lado e vejo se recebo a mesma mensagem. Por exemplo, um teste meu lia um arquivo com acentos. Ele falhava no CI, e eu suspeitei da versão do Python. Era a codificação do sistema. Executei com a outra codificação e vi o mesmo erro, então escrevi a codificação no código.",
+      "es": "Trato los dos resultados como verdaderos. El código es el mismo, así que la causa es una diferencia entre los dos lugares, y mi trabajo es encontrar cuál importa.\n\nVoy de lo barato a lo caro. Primero, ¿es el mismo commit y el mismo comando? Después `git status`: un archivo que creé y nunca agregué existe solo para mí. Luego, los nombres: Linux separa `Report.py` de `report.py`, y mi portátil quizás no. Después, las versiones del lenguaje y de los paquetes, y las variables que definí hace meses. Al final, lo que está fuera: la zona horaria, la red, el orden de las pruebas.\n\nUna diferencia es solo una sospecha. Cambio solo eso de mi lado y veo si recibo el mismo mensaje. Por ejemplo, una prueba mía leía un archivo con acentos. Fallaba en CI, y sospeché de la versión de Python. Era la codificación del sistema. La ejecuté con la otra codificación y vi el mismo error, así que escribí la codificación en el código."
+    },
+    "rubric": [
+      {
+        "en": "Accepts that both results are real and looks for a difference",
+        "pt-BR": "Aceita que os dois resultados são reais e procura uma diferença",
+        "es": "Acepta que los dos resultados son reales y busca una diferencia"
+      },
+      {
+        "en": "Follows an order, from cheap checks to expensive ones",
+        "pt-BR": "Segue uma ordem, das verificações baratas às caras",
+        "es": "Sigue un orden, de las comprobaciones baratas a las caras"
+      },
+      {
+        "en": "Proves the cause by changing one thing at a time",
+        "pt-BR": "Prova a causa mudando uma coisa de cada vez",
+        "es": "Demuestra la causa cambiando una cosa a la vez"
+      },
+      {
+        "en": "Repairs the cause or leaves evidence for the next failure",
+        "pt-BR": "Conserta a causa ou deixa evidência para a próxima falha",
+        "es": "Repara la causa o deja evidencia para el próximo fallo"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-01",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m05.tags-digests-and-labels",
+      "m07.deploying-to-staging",
+      "m06.promoting-the-same-artifact"
+    ],
+    "question": {
+      "en": "Would you deploy an image by its tag or by its digest? Why?",
+      "pt-BR": "Você faria o deploy de uma imagem pela tag ou pelo digest? Por quê?",
+      "es": "¿Desplegarías una imagen por su etiqueta o por su digest? ¿Por qué?"
+    },
+    "answer": {
+      "en": "By digest. A tag is a name that someone can move, and a digest is calculated from the content, so it always means the same image.\n\nStaging tests `api:main` at ten, someone merges at ten past, and production asks for `api:main` at half past. Production runs an image that staging never saw, and both pages say `main`. With a digest passed from the job that published to the jobs that deploy, that cannot happen.\n\nIf the summary of each deployment has the digest, I can go back to exactly the image that worked yesterday.\n\nI do not throw the tags away. A person cannot read a digest, so I use `1.4.2` to find and to talk about a version, and a label inside the image to reach the commit.\n\nThere are cases where a tag is acceptable: a demonstration, or a registry that refuses to move a tag that exists. And a digest has a cost: the deployment does not receive a corrected base image by itself, so I need a routine that builds and deploys again.",
+      "pt-BR": "Pelo digest. Uma tag é um nome que alguém pode mover, e um digest é calculado a partir do conteúdo, então sempre quer dizer a mesma imagem.\n\nA homologação testa `api:main` às dez, alguém faz um merge às dez e dez, e a produção pede `api:main` às dez e meia. A produção roda uma imagem que a homologação nunca viu, e as duas páginas dizem `main`. Com um digest passado do job que publicou para os jobs que fazem o deploy, isso não acontece.\n\nSe o resumo de cada deploy tem o digest, consigo voltar exatamente para a imagem que funcionava ontem.\n\nEu não jogo as tags fora. Uma pessoa não consegue ler um digest, então uso `1.4.2` para achar uma versão e falar dela, e um label dentro da imagem para chegar ao commit.\n\nHá casos em que uma tag é aceitável: uma demonstração, ou um registry que recusa mover uma tag que já existe. E um digest tem um custo: o deploy não recebe sozinho uma imagem base corrigida, então preciso de uma rotina que construa e faça o deploy de novo.",
+      "es": "Por el digest. Una etiqueta es un nombre que alguien puede mover, y un digest se calcula a partir del contenido, así que siempre significa la misma imagen.\n\nStaging prueba `api:main` a las diez, alguien hace un merge a las diez y diez, y producción pide `api:main` a las diez y media. Producción ejecuta una imagen que staging nunca vio, y las dos páginas dicen `main`. Con un digest que pasa del job que publicó a los jobs que despliegan, eso no ocurre.\n\nSi el resumen de cada despliegue tiene el digest, puedo volver exactamente a la imagen que funcionaba ayer.\n\nNo tiro las etiquetas. Una persona no puede leer un digest, así que uso `1.4.2` para encontrar una versión y hablar de ella, y un label dentro de la imagen para llegar al commit.\n\nHay casos en que una etiqueta es aceptable: una demostración, o un registry que se niega a mover una etiqueta que ya existe. Y un digest tiene un costo: el despliegue no recibe por sí solo una imagen base corregida, así que necesito una rutina que construya y despliegue de nuevo."
+    },
+    "rubric": [
+      {
+        "en": "Explains that a tag can move and a digest cannot",
+        "pt-BR": "Explica que uma tag pode mudar e um digest não",
+        "es": "Explica que una etiqueta puede moverse y un digest no"
+      },
+      {
+        "en": "Gives a concrete case in which two environments run different images",
+        "pt-BR": "Dá um caso concreto em que dois ambientes rodam imagens diferentes",
+        "es": "Da un caso concreto en que dos entornos ejecutan imágenes diferentes"
+      },
+      {
+        "en": "Keeps a use for tags and labels",
+        "pt-BR": "Mantém um uso para tags e labels",
+        "es": "Mantiene un uso para etiquetas y labels"
+      },
+      {
+        "en": "Connects the digest to the rollback, or names the cost of fixed images",
+        "pt-BR": "Liga o digest ao rollback, ou cita o custo de imagens fixas",
+        "es": "Relaciona el digest con el rollback, o nombra el costo de imágenes fijas"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-02",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.required-checks",
+      "m02.job-dependencies"
+    ],
+    "question": {
+      "en": "A pull request was merged although its tests never ran, and the repository has a required check. How is that possible, and how do you close the door?",
+      "pt-BR": "Um pull request entrou sem que os testes dele rodassem, e o repositório tem um check obrigatório. Como isso é possível, e como você fecha essa porta?",
+      "es": "Un pull request entró aunque sus pruebas nunca se ejecutaron, y el repositorio tiene un check obligatorio. ¿Cómo es posible y cómo cierras esa puerta?"
+    },
+    "answer": {
+      "en": "The rule knows a name and a result, not my intention. A job that is skipped does not count as a failure, so it can satisfy a required check. The usual way is a chain: `lint` fails, the job `test` needs `lint` and is skipped, and the ruleset that requires only `test` sees nothing red. An `if` with a wrong condition gives the same effect.\n\nI would confirm it on the page of that commit before changing anything: which checks reported, and with which result. Another explanation is a person in the bypass list, and that is a conversation, not a change in the file.\n\nTo close the door, I create one final job that needs all the others, runs with `always()`, and fails unless every result is `success`. The ruleset requires only that name.\n\nIf someone adds a job and forgets it in `needs`, nobody requires it, so I look at that list in review. And I do not put a filter of paths on this workflow, because then the check never reports and correct changes stay blocked.",
+      "pt-BR": "A regra conhece um nome e um resultado, não a minha intenção. Um job pulado não conta como falha, então pode satisfazer um check obrigatório. O caminho comum é uma corrente: `lint` falha, o job `test` precisa de `lint` e é pulado, e o ruleset que exige só `test` não vê nada vermelho. Um `if` com a condição errada dá o mesmo efeito.\n\nEu confirmaria isso na página daquele commit antes de mudar qualquer coisa: quais checks responderam, e com que resultado. Outra explicação é uma pessoa na lista de bypass, e isso é uma conversa, não uma mudança no arquivo.\n\nPara fechar a porta, eu crio um job final que precisa de todos os outros, roda com `always()` e falha a menos que todo resultado seja `success`. O ruleset exige só esse nome.\n\nSe alguém acrescenta um job e o esquece em `needs`, ninguém o exige, então olho essa lista na revisão. E não ponho filtro de caminhos neste workflow, porque aí o check nunca responde e mudanças corretas ficam bloqueadas.",
+      "es": "La regla conoce un nombre y un resultado, no mi intención. Un job omitido no cuenta como fallo, así que puede satisfacer un check obligatorio. El camino común es una cadena: `lint` falla, el job `test` necesita a `lint` y se omite, y el ruleset que exige solo `test` no ve nada en rojo. Un `if` con la condición equivocada da el mismo efecto.\n\nLo confirmaría en la página de ese commit antes de cambiar nada: qué checks respondieron, y con qué resultado. Otra explicación es una persona en la lista de bypass, y eso es una conversación, no un cambio en el archivo.\n\nPara cerrar la puerta, creo un job final que necesita a todos los demás, se ejecuta con `always()` y falla a menos que cada resultado sea `success`. El ruleset exige solo ese nombre.\n\nSi alguien agrega un job y lo olvida en `needs`, nadie lo exige, así que miro esa lista en la revisión. Y no pongo un filtro de rutas en este workflow, porque entonces el check nunca responde y los cambios correctos quedan bloqueados."
+    },
+    "rubric": [
+      {
+        "en": "Knows that a skipped job can satisfy a required check",
+        "pt-BR": "Sabe que um job pulado pode satisfazer um check obrigatório",
+        "es": "Sabe que un job omitido puede satisfacer un check obligatorio"
+      },
+      {
+        "en": "Looks at the evidence of that commit and considers the bypass",
+        "pt-BR": "Olha a evidência daquele commit e considera o bypass",
+        "es": "Mira la evidencia de ese commit y considera el bypass"
+      },
+      {
+        "en": "Proposes one final job that tests every result",
+        "pt-BR": "Propõe um job final que confere todos os resultados",
+        "es": "Propone un job final que comprueba todos los resultados"
+      },
+      {
+        "en": "Names a limit: a job missing in `needs`, or a filter that blocks forever",
+        "pt-BR": "Cita um limite: um job que falta em `needs`, ou um filtro que bloqueia para sempre",
+        "es": "Nombra un límite: un job que falta en `needs`, o un filtro que bloquea para siempre"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-03",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m08.composite-actions",
+      "m08.reusable-workflows"
+    ],
+    "question": {
+      "en": "When do you write a composite action, and when a reusable workflow?",
+      "pt-BR": "Quando você escreve uma action composta, e quando um workflow reutilizável?",
+      "es": "¿Cuándo escribes una action compuesta y cuándo un workflow reutilizable?"
+    },
+    "answer": {
+      "en": "I look at what repeats. If it is a few steps inside different jobs, a composite action. If it is the whole job, with its machine, its time limit and its permissions, a reusable workflow.\n\nFor example, in one project the lint and the database jobs both prepared Python and installed a list of packages. That was a composite action with one input. In another case three services ran exactly the same check of the image. That was a reusable workflow, called once by each service.\n\nA composite action runs in my job, with my token and my disk, and I see it as one step in the log. It cannot choose a runner or read secrets by itself. A reusable workflow has its own jobs, declares its inputs and its secrets, and never receives more permission than the caller gave.\n\nBefore both, I ask if I need either one. A shared file saves editing, but a mistake in it breaks everyone at the same time. I extract when the copies must change together and somebody already forgot one.",
+      "pt-BR": "Eu olho o que se repete. Se são algumas etapas dentro de jobs diferentes, uma action composta. Se é o job inteiro, com a máquina, o limite de tempo e as permissões, um workflow reutilizável.\n\nPor exemplo, em um projeto o job de lint e o do banco preparavam o Python e instalavam uma lista de pacotes. Isso foi uma action composta com uma entrada. Em outro caso, três serviços faziam exatamente a mesma verificação da imagem. Isso foi um workflow reutilizável, chamado uma vez por serviço.\n\nUma action composta roda no meu job, com o meu token e o meu disco, e eu a vejo como uma etapa no log. Ela não escolhe um runner nem lê segredos sozinha. Um workflow reutilizável tem os próprios jobs, declara as entradas e os segredos, e nunca recebe mais permissão do que quem chama deu.\n\nAntes dos dois, pergunto se preciso de algum. Um arquivo compartilhado economiza edição, mas um erro nele quebra todo mundo ao mesmo tempo. Eu extraio quando as cópias precisam mudar juntas e alguém já esqueceu uma.",
+      "es": "Miro qué se repite. Si son algunos pasos dentro de jobs diferentes, una action compuesta. Si es el job entero, con su máquina, su límite de tiempo y sus permisos, un workflow reutilizable.\n\nPor ejemplo, en un proyecto el job de lint y el de la base de datos preparaban Python e instalaban una lista de paquetes. Eso fue una action compuesta con una entrada. En otro caso, tres servicios hacían exactamente la misma comprobación de la imagen. Eso fue un workflow reutilizable, llamado una vez por servicio.\n\nUna action compuesta se ejecuta en mi job, con mi token y mi disco, y la veo como un paso en el log. No elige un runner ni lee secretos por sí sola. Un workflow reutilizable tiene sus propios jobs, declara sus entradas y sus secretos, y nunca recibe más permiso del que dio quien llama.\n\nAntes de los dos, pregunto si necesito alguno. Un archivo compartido ahorra edición, pero un error en él rompe a todos al mismo tiempo. Extraigo cuando las copias deben cambiar juntas y alguien ya olvidó una."
+    },
+    "rubric": [
+      {
+        "en": "Separates repeated steps from a repeated job",
+        "pt-BR": "Separa etapas repetidas de um job repetido",
+        "es": "Separa pasos repetidos de un job repetido"
+      },
+      {
+        "en": "Knows who chooses the machine, the permissions and the secrets in each",
+        "pt-BR": "Sabe quem escolhe a máquina, as permissões e os segredos em cada um",
+        "es": "Sabe quién elige la máquina, los permisos y los secretos en cada uno"
+      },
+      {
+        "en": "Gives one real example of each",
+        "pt-BR": "Dá um exemplo real de cada um",
+        "es": "Da un ejemplo real de cada uno"
+      },
+      {
+        "en": "Considers not extracting, and the risk of a shared file",
+        "pt-BR": "Considera não extrair, e o risco de um arquivo compartilhado",
+        "es": "Considera no extraer, y el riesgo de un archivo compartido"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-04",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.service-containers",
+      "m04.updating-dependencies",
+      "m03.tests-in-the-pipeline"
+    ],
+    "question": {
+      "en": "Your API uses PostgreSQL. In the pipeline, do you test with a fake, with SQLite or with a real server?",
+      "pt-BR": "A sua API usa PostgreSQL. No pipeline, você testa com um substituto, com SQLite ou com um servidor real?",
+      "es": "Tu API usa PostgreSQL. En el pipeline, ¿pruebas con un sustituto, con SQLite o con un servidor real?"
+    },
+    "answer": {
+      "en": "I use more than one, because they answer different questions.\n\nMost tests are about rules: a quantity cannot be zero, a name has a maximum size. They do not need a database, so I test the function directly.\n\nFor what depends on the server, only the real one is evidence: locks, types, constraints, the text of the SQL. I had a test of two simultaneous withdrawals that passed on SQLite and failed on PostgreSQL, because each one locks in its own way.\n\nIn GitHub Actions the real server is cheap: a service container, with the same major version as production, a fixed digest and a health check, so that the first step waits until it answers.\n\nWhat I avoid is a shared test database. Two runs change the same rows, the failures look random, and a password must exist in the pipeline.\n\nThe proportion depends on the program. If it is almost only queries, more tests go to the real server. A fake I keep for systems that I cannot start, such as a payment company.",
+      "pt-BR": "Uso mais de um, porque eles respondem perguntas diferentes.\n\nA maioria dos testes é sobre regras: uma quantidade não pode ser zero, um nome tem tamanho máximo. Eles não precisam de banco, então testo a função direto.\n\nPara o que depende do servidor, só o real é evidência: locks, tipos, restrições, o texto do SQL. Tive um teste de duas retiradas simultâneas que passava no SQLite e falhava no PostgreSQL, porque cada um bloqueia do seu jeito.\n\nNo GitHub Actions o servidor real é barato: um container de serviço, com a mesma versão principal da produção, um digest fixo e uma verificação de saúde, para que a primeira etapa espere até ele responder.\n\nO que eu evito é um banco de testes compartilhado. Duas execuções mudam as mesmas linhas, as falhas parecem aleatórias, e uma senha precisa existir no pipeline.\n\nA proporção depende do programa. Se ele é quase só consultas, mais testes vão para o servidor real. Um substituto eu guardo para sistemas que não consigo iniciar, como uma empresa de pagamentos.",
+      "es": "Uso más de uno, porque responden preguntas diferentes.\n\nLa mayoría de las pruebas trata de reglas: una cantidad no puede ser cero, un nombre tiene un tamaño máximo. No necesitan una base de datos, así que pruebo la función directamente.\n\nPara lo que depende del servidor, solo el real es evidencia: bloqueos, tipos, restricciones, el texto del SQL. Tuve una prueba de dos retiradas simultáneas que pasaba en SQLite y fallaba en PostgreSQL, porque cada uno bloquea a su manera.\n\nEn GitHub Actions el servidor real es barato: un contenedor de servicio, con la misma versión principal que producción, un digest fijo y una comprobación de salud, para que el primer paso espere hasta que responda.\n\nLo que evito es una base de datos de pruebas compartida. Dos ejecuciones cambian las mismas filas, los fallos parecen aleatorios, y una contraseña debe existir en el pipeline.\n\nLa proporción depende del programa. Si es casi solo consultas, más pruebas van al servidor real. Un sustituto lo guardo para sistemas que no puedo iniciar, como una empresa de pagos."
+    },
+    "rubric": [
+      {
+        "en": "Separates tests of rules from tests that depend on the server",
+        "pt-BR": "Separa testes de regras de testes que dependem do servidor",
+        "es": "Separa pruebas de reglas de pruebas que dependen del servidor"
+      },
+      {
+        "en": "Gives a behavior in which SQLite and PostgreSQL differ",
+        "pt-BR": "Dá um comportamento em que SQLite e PostgreSQL são diferentes",
+        "es": "Da un comportamiento en que SQLite y PostgreSQL son diferentes"
+      },
+      {
+        "en": "Describes a disposable service with a fixed version and a health check",
+        "pt-BR": "Descreve um serviço descartável com versão fixa e verificação de saúde",
+        "es": "Describe un servicio desechable con versión fija y comprobación de salud"
+      },
+      {
+        "en": "Explains the danger of a shared database, or says what a fake is good for",
+        "pt-BR": "Explica o perigo de um banco compartilhado, ou diz para que serve um substituto",
+        "es": "Explica el peligro de una base compartida, o dice para qué sirve un sustituto"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-05",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m04.secrets",
+      "m04.short-lived-credentials",
+      "m07.environments-and-approval"
+    ],
+    "question": {
+      "en": "A job must reach an external system to deploy. How do you give it access?",
+      "pt-BR": "Um job precisa acessar um sistema externo para fazer o deploy. Como você dá esse acesso?",
+      "es": "Un job debe acceder a un sistema externo para desplegar. ¿Cómo le das ese acceso?"
+    },
+    "answer": {
+      "en": "My first question is if the other system accepts OpenID Connect. If it does, I store no key. The job asks GitHub for a signed identity, the other system compares it with a condition that I wrote, and gives an access that lasts some minutes.\n\nThe care moves to the condition. It must name my repository and the environment `production`. A condition that checks only the branch would accept a job of any repository that has a `main`.\n\nIf the system accepts only a key, I store it as a secret of the environment, not of the repository. I create one key only for this use, with the least access, pass it by `env` to one step, and write down who changes it and when.\n\nFor example, in a project the same key deployed and read the billing reports. When a person left the team, we had to change it in four places on the same day.\n\nMasking in the log is only a safety net. For a hobby project with one harmless service, a simple secret can be enough.",
+      "pt-BR": "A minha primeira pergunta é se o outro sistema aceita OpenID Connect. Se aceita, não guardo nenhuma chave. O job pede ao GitHub uma identidade assinada, o outro sistema a compara com uma condição que eu escrevi, e dá um acesso que dura alguns minutos.\n\nO cuidado passa para a condição. Ela precisa citar o meu repositório e o ambiente `production`. Uma condição que confere só a branch aceitaria um job de qualquer repositório que tenha uma `main`.\n\nSe o sistema aceita só uma chave, eu a guardo como segredo do ambiente, não do repositório. Crio uma chave só para esse uso, com o menor acesso, passo por `env` para uma etapa, e anoto quem a troca e quando.\n\nPor exemplo, em um projeto a mesma chave fazia o deploy e lia os relatórios de cobrança. Quando uma pessoa saiu do time, tivemos que trocá-la em quatro lugares no mesmo dia.\n\nO mascaramento no log é só uma rede de segurança. Para um projeto pessoal com um serviço inofensivo, um segredo simples pode bastar.",
+      "es": "Mi primera pregunta es si el otro sistema acepta OpenID Connect. Si lo acepta, no guardo ninguna clave. El job pide a GitHub una identidad firmada, el otro sistema la compara con una condición que escribí, y da un acceso que dura algunos minutos.\n\nEl cuidado pasa a la condición. Debe nombrar mi repositorio y el entorno `production`. Una condición que comprueba solo la rama aceptaría un job de cualquier repositorio que tenga una `main`.\n\nSi el sistema acepta solo una clave, la guardo como secreto del entorno, no del repositorio. Creo una clave solo para ese uso, con el menor acceso, la paso por `env` a un paso, y anoto quién la cambia y cuándo.\n\nPor ejemplo, en un proyecto la misma clave desplegaba y leía los informes de facturación. Cuando una persona dejó el equipo, tuvimos que cambiarla en cuatro lugares el mismo día.\n\nEl enmascaramiento en el log es solo una red de seguridad. Para un proyecto personal con un servicio inofensivo, un secreto simple puede bastar."
+    },
+    "rubric": [
+      {
+        "en": "Prefers a temporary access with OpenID Connect and explains why",
+        "pt-BR": "Prefere um acesso temporário com OpenID Connect e explica por quê",
+        "es": "Prefiere un acceso temporal con OpenID Connect y explica por qué"
+      },
+      {
+        "en": "Writes a condition that names the repository and the environment",
+        "pt-BR": "Escreve uma condição que cita o repositório e o ambiente",
+        "es": "Escribe una condición que nombra el repositorio y el entorno"
+      },
+      {
+        "en": "Limits a stored key: environment, one step, least access, one purpose",
+        "pt-BR": "Limita uma chave guardada: ambiente, uma etapa, menor acesso, um uso",
+        "es": "Limita una clave guardada: entorno, un paso, menor acceso, un uso"
+      },
+      {
+        "en": "Has a plan to change the key and does not trust only the masking",
+        "pt-BR": "Tem um plano para trocar a chave e não confia só no mascaramento",
+        "es": "Tiene un plan para cambiar la clave y no confía solo en el enmascaramiento"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-06",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m02.concurrency",
+      "m07.environments-and-approval"
+    ],
+    "question": {
+      "en": "Two people merge within one minute. What can go wrong in the pipeline, and how do you control it?",
+      "pt-BR": "Duas pessoas fazem merge no mesmo minuto. O que pode dar errado no pipeline, e como você controla isso?",
+      "es": "Dos personas hacen merge en el mismo minuto. ¿Qué puede salir mal en el pipeline y cómo lo controlas?"
+    },
+    "answer": {
+      "en": "I separate what can be repeated from what changes the world.\n\nTwo test runs together do no harm. In a pull request I even cancel the old run when a new commit arrives, because nobody will read it.\n\nTwo deployments together are dangerous. They can change the same server in an order that nobody chose, and the older version can finish last. So the job that deploys has a concurrency group with the name of the environment, and never cancels the one that is running.\n\nWith the default rule, one runs and only the newest waits. The version in the middle is skipped, and that is usually fine, because the last one contains it.\n\nA case that I saw: the group had the same name for the whole repository, with cancellation, and opening a pull request stopped a deployment. The name of the group decides who competes with whom, so I read it with that question.\n\nThere is also the code: two good changes can break each other, so the tests run again on `main`.",
+      "pt-BR": "Eu separo o que pode ser repetido do que muda o mundo.\n\nDuas execuções de testes juntas não fazem mal. Em um pull request eu até cancelo a execução antiga quando chega um commit novo, porque ninguém vai lê-la.\n\nDois deploys juntos são perigosos. Eles podem mudar o mesmo servidor em uma ordem que ninguém escolheu, e a versão mais antiga pode terminar por último. Então o job que faz o deploy tem um grupo de concorrência com o nome do ambiente, e nunca cancela o que está rodando.\n\nCom a regra padrão, um roda e só o mais novo espera. A versão do meio é pulada, e isso costuma ser bom, porque a última a contém.\n\nUm caso que eu vi: o grupo tinha o mesmo nome para o repositório inteiro, com cancelamento, e abrir um pull request parou um deploy. O nome do grupo decide quem compete com quem, então eu o leio com essa pergunta.\n\nHá também o código: duas mudanças boas podem quebrar uma à outra, então os testes rodam de novo em `main`.",
+      "es": "Separo lo que se puede repetir de lo que cambia el mundo.\n\nDos ejecuciones de pruebas juntas no hacen daño. En un pull request incluso cancelo la ejecución antigua cuando llega un commit nuevo, porque nadie la va a leer.\n\nDos despliegues juntos son peligrosos. Pueden cambiar el mismo servidor en un orden que nadie eligió, y la versión más antigua puede terminar última. Así que el job que despliega tiene un grupo de concurrencia con el nombre del entorno, y nunca cancela el que se está ejecutando.\n\nCon la regla predeterminada, uno se ejecuta y solo el más nuevo espera. La versión del medio se omite, y eso suele estar bien, porque la última la contiene.\n\nUn caso que vi: el grupo tenía el mismo nombre para todo el repositorio, con cancelación, y abrir un pull request detuvo un despliegue. El nombre del grupo decide quién compite con quién, así que lo leo con esa pregunta.\n\nTambién está el código: dos cambios buenos pueden romperse entre sí, así que las pruebas se ejecutan de nuevo en `main`."
+    },
+    "rubric": [
+      {
+        "en": "Separates tests, which can be cancelled, from deployments, which cannot",
+        "pt-BR": "Separa testes, que podem ser cancelados, de deploys, que não podem",
+        "es": "Separa pruebas, que se pueden cancelar, de despliegues, que no"
+      },
+      {
+        "en": "Uses one group for each environment, without cancellation",
+        "pt-BR": "Usa um grupo para cada ambiente, sem cancelamento",
+        "es": "Usa un grupo para cada entorno, sin cancelación"
+      },
+      {
+        "en": "Knows that a version that waits can be replaced by a newer one",
+        "pt-BR": "Sabe que uma versão que espera pode ser trocada por uma mais nova",
+        "es": "Sabe que una versión que espera puede ser reemplazada por una más nueva"
+      },
+      {
+        "en": "Remembers the conflict in the code, or gives a case of a wrong group name",
+        "pt-BR": "Lembra do conflito no código, ou dá um caso de nome de grupo errado",
+        "es": "Recuerda el conflicto en el código, o da un caso de nombre de grupo equivocado"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-07",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m06.repeatable-releases",
+      "m06.correcting-a-release",
+      "m06.release-from-a-tag"
+    ],
+    "question": {
+      "en": "A release job failed halfway. Can you simply run it again?",
+      "pt-BR": "Um job de release falhou no meio. Você pode simplesmente executar de novo?",
+      "es": "Un job de release falló a la mitad. ¿Puedes simplemente ejecutarlo de nuevo?"
+    },
+    "answer": {
+      "en": "Only if the job was written for that. A second run starts with the same commit and the same tag, but it does not erase what the first attempt left.\n\nSo before I press anything, I look at the state. Does the release exist? Is it a draft? Which files does it have? If nothing exists or only a draft, repeating is safe, because nobody has downloaded it. If it is already published, I must not change a file.\n\nWhat I want is a job that asks the same questions by itself. It creates the draft only if there is none, sends all the files again while it is a draft, and compares when it is published.\n\nFor example, a job of ours failed between two uploads because of the network. The second run tried to create the release again and stopped with an error, so a person finished it by hand and forgot the checksums.\n\nThis depends on the destination. Some package registries never accept the same version twice, and then the honest way is a new number.",
+      "pt-BR": "Só se o job foi escrito para isso. Uma segunda execução começa com o mesmo commit e a mesma tag, mas não apaga o que a primeira tentativa deixou.\n\nEntão, antes de apertar qualquer coisa, olho o estado. A release existe? É um rascunho? Que arquivos ela tem? Se não existe nada, ou só um rascunho, repetir é seguro, porque ninguém baixou. Se já foi publicada, não posso mudar um arquivo.\n\nO que eu quero é um job que faça as mesmas perguntas sozinho. Ele cria o rascunho só se não houver nenhum, envia todos os arquivos de novo enquanto é rascunho, e compara quando está publicada.\n\nPor exemplo, um job nosso falhou entre dois envios por causa da rede. A segunda execução tentou criar a release de novo e parou com um erro, então uma pessoa terminou à mão e esqueceu os checksums.\n\nIsso depende do destino. Alguns registries de pacotes nunca aceitam a mesma versão duas vezes, e aí o caminho honesto é um número novo.",
+      "es": "Solo si el job se escribió para eso. Una segunda ejecución empieza con el mismo commit y la misma etiqueta, pero no borra lo que dejó el primer intento.\n\nAsí que, antes de pulsar nada, miro el estado. ¿Existe la release? ¿Es un borrador? ¿Qué archivos tiene? Si no existe nada, o solo un borrador, repetir es seguro, porque nadie lo descargó. Si ya se publicó, no debo cambiar un archivo.\n\nLo que quiero es un job que haga las mismas preguntas por sí solo. Crea el borrador solo si no hay ninguno, envía todos los archivos de nuevo mientras es borrador, y compara cuando está publicada.\n\nPor ejemplo, un job nuestro falló entre dos envíos por culpa de la red. La segunda ejecución intentó crear la release de nuevo y se detuvo con un error, así que una persona terminó a mano y olvidó los checksums.\n\nEsto depende del destino. Algunos registries de paquetes nunca aceptan la misma versión dos veces, y entonces el camino honesto es un número nuevo."
+    },
+    "rubric": [
+      {
+        "en": "Looks at what the first attempt left before repeating",
+        "pt-BR": "Olha o que a primeira tentativa deixou antes de repetir",
+        "es": "Mira qué dejó el primer intento antes de repetir"
+      },
+      {
+        "en": "Separates a draft from a published release",
+        "pt-BR": "Separa um rascunho de uma release publicada",
+        "es": "Separa un borrador de una release publicada"
+      },
+      {
+        "en": "Describes steps that ensure a state, not steps that only create",
+        "pt-BR": "Descreve etapas que garantem um estado, não etapas que só criam",
+        "es": "Describe pasos que aseguran un estado, no pasos que solo crean"
+      },
+      {
+        "en": "Knows when a new version is the right answer",
+        "pt-BR": "Sabe quando uma versão nova é a resposta certa",
+        "es": "Sabe cuándo una versión nueva es la respuesta correcta"
+      }
+    ]
+  },
+  {
+    "id": "question-mid-08",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.linting-and-formatting",
+      "m02.timeouts-and-failures",
+      "m03.required-checks"
+    ],
+    "question": {
+      "en": "You want to add a linter to an old project, and it finds four thousand problems. What do you do?",
+      "pt-BR": "Você quer acrescentar um linter a um projeto antigo, e ele acha quatro mil problemas. O que você faz?",
+      "es": "Quieres agregar un linter a un proyecto antiguo, y encuentra cuatro mil problemas. ¿Qué haces?"
+    },
+    "answer": {
+      "en": "I do not make it required on the first day, and I do not leave it as a permanent warning either.\n\nI start with the few rules that find real errors, such as a name that does not exist, and I leave the style rules out. Usually that reduces thousands to dozens. I correct those dozens in one pull request, and only then I make the check required. From that day the project cannot get worse.\n\nA formatter can rewrite everything at once, so I do it in a single commit with no other change, on a day that I agreed with the people who have open branches.\n\nThen I add rules one by one. In a project of this kind we added one group each two weeks, and each pull request was small enough to review.\n\nIf something must be tolerated for some time, I write the list of old problems or a date, so that the exception has an end.\n\nIn a program that will be turned off in six months, I would do only the first part.",
+      "pt-BR": "Eu não o torno obrigatório no primeiro dia, e também não o deixo como aviso permanente.\n\nComeço com as poucas regras que acham erros de verdade, como um nome que não existe, e deixo as regras de estilo de fora. Normalmente isso reduz milhares a dezenas. Corrijo essas dezenas em um pull request, e só então torno o check obrigatório. Desse dia em diante o projeto não piora.\n\nUm formatador pode reescrever tudo de uma vez, então faço isso em um único commit sem nenhuma outra mudança, em um dia combinado com quem tem branches abertas.\n\nDepois acrescento regras uma a uma. Em um projeto assim, acrescentamos um grupo a cada duas semanas, e cada pull request era pequeno o bastante para revisar.\n\nSe algo precisa ser tolerado por um tempo, escrevo a lista dos problemas antigos ou uma data, para que a exceção tenha um fim.\n\nEm um programa que vai ser desligado em seis meses, eu faria só a primeira parte.",
+      "es": "No lo hago obligatorio el primer día, y tampoco lo dejo como aviso permanente.\n\nEmpiezo con las pocas reglas que encuentran errores de verdad, como un nombre que no existe, y dejo fuera las reglas de estilo. Normalmente eso reduce miles a decenas. Corrijo esas decenas en un pull request, y solo entonces hago obligatorio el check. Desde ese día el proyecto no empeora.\n\nUn formateador puede reescribir todo de una vez, así que lo hago en un único commit sin ningún otro cambio, en un día acordado con quienes tienen ramas abiertas.\n\nDespués agrego reglas una por una. En un proyecto así, agregamos un grupo cada dos semanas, y cada pull request era lo bastante pequeño para revisarlo.\n\nSi algo debe tolerarse por un tiempo, escribo la lista de los problemas antiguos o una fecha, para que la excepción tenga un fin.\n\nEn un programa que se va a apagar en seis meses, haría solo la primera parte."
+    },
+    "rubric": [
+      {
+        "en": "Starts with few rules that find real errors",
+        "pt-BR": "Começa com poucas regras que acham erros de verdade",
+        "es": "Empieza con pocas reglas que encuentran errores de verdad"
+      },
+      {
+        "en": "Makes the check required only after it is clean",
+        "pt-BR": "Torna o check obrigatório só depois que está limpo",
+        "es": "Hace obligatorio el check solo después de que está limpio"
+      },
+      {
+        "en": "Separates the large change of format from the other changes",
+        "pt-BR": "Separa a grande mudança de formato das outras mudanças",
+        "es": "Separa el gran cambio de formato de los demás cambios"
+      },
+      {
+        "en": "Gives an end to each exception, or adapts the effort to the project",
+        "pt-BR": "Dá um fim a cada exceção, ou adapta o esforço ao projeto",
+        "es": "Da un fin a cada excepción, o adapta el esfuerzo al proyecto"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-01",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m07.rolling-back",
+      "m07.urgent-fixes",
+      "m07.database-changes"
+    ],
+    "question": {
+      "en": "Production is bad after a deployment. Do you roll back or fix forward?",
+      "pt-BR": "A produção está ruim depois de um deploy. Você volta atrás ou corrige para a frente?",
+      "es": "Producción está mal después de un despliegue. ¿Vuelves atrás o corriges hacia adelante?"
+    },
+    "answer": {
+      "en": "My default is to roll back. The previous image exists, was tested and worked this morning, so it gives people their service back in minutes, while I still do not know the cause.\n\nBut I ask two questions. Did the problem arrive with this deployment? If it is two months old, going back one version does nothing. Can the previous version still read the data? If the new one removed a column, or wrote a format that the old one does not know, going back breaks it in another way.\n\nIf any answer is bad, I fix forward: a small branch from what is running, one correction, the same tests and the same approval.\n\nIn one incident the new version recorded some amounts twice. We went back in five minutes, and that was the easy half. The wrong rows were still there, so we listed what had been written between the two deployments and corrected it with new entries.\n\nIn both cases I run the same check after the deployment, because an intention to be back is not a proof.",
+      "pt-BR": "O meu padrão é voltar atrás. A imagem anterior existe, foi testada e funcionava hoje de manhã, então devolve o serviço às pessoas em minutos, enquanto eu ainda não sei a causa.\n\nMas antes faço duas perguntas. O problema chegou com este deploy? Se tem dois meses, voltar uma versão não adianta nada. A versão anterior ainda consegue ler os dados? Se a nova removeu uma coluna, ou gravou um formato que a antiga não conhece, voltar quebra de outro jeito.\n\nSe alguma resposta é ruim, corrijo para a frente: uma branch pequena a partir do que está rodando, uma correção, os mesmos testes e a mesma aprovação.\n\nEm um incidente, a versão nova gravou alguns valores em dobro. Voltamos em cinco minutos, e essa foi a metade fácil. As linhas erradas continuavam lá, então listamos o que tinha sido escrito entre os dois deploys e corrigimos com novos lançamentos.\n\nNos dois casos executo a mesma verificação depois do deploy, porque a intenção de ter voltado não é uma prova.",
+      "es": "Mi opción predeterminada es volver atrás. La imagen anterior existe, se probó y funcionaba esta mañana, así que devuelve el servicio a la gente en minutos, mientras todavía no sé la causa.\n\nPero antes hago dos preguntas. ¿El problema llegó con este despliegue? Si tiene dos meses, volver una versión no sirve de nada. ¿La versión anterior todavía puede leer los datos? Si la nueva eliminó una columna, o escribió un formato que la antigua no conoce, volver rompe de otra manera.\n\nSi alguna respuesta es mala, corrijo hacia adelante: una rama pequeña desde lo que se está ejecutando, una corrección, las mismas pruebas y la misma aprobación.\n\nEn un incidente, la versión nueva registró algunos importes dos veces. Volvimos en cinco minutos, y esa fue la mitad fácil. Las filas equivocadas seguían ahí, así que listamos lo que se había escrito entre los dos despliegues y lo corregimos con nuevos asientos.\n\nEn los dos casos ejecuto la misma comprobación después del despliegue, porque la intención de haber vuelto no es una prueba."
+    },
+    "rubric": [
+      {
+        "en": "Has a default with a reason: people first, the cause later",
+        "pt-BR": "Tem um padrão com um motivo: as pessoas primeiro, a causa depois",
+        "es": "Tiene una opción predeterminada con un motivo: la gente primero, la causa después"
+      },
+      {
+        "en": "Names conditions in which going back does not help or breaks the data",
+        "pt-BR": "Cita condições em que voltar não ajuda ou quebra os dados",
+        "es": "Nombra condiciones en que volver no ayuda o rompe los datos"
+      },
+      {
+        "en": "Knows that a rollback does not correct what was written",
+        "pt-BR": "Sabe que um rollback não corrige o que foi gravado",
+        "es": "Sabe que un rollback no corrige lo que se escribió"
+      },
+      {
+        "en": "Keeps the tests, the approval and the check in both ways",
+        "pt-BR": "Mantém os testes, a aprovação e a verificação nos dois caminhos",
+        "es": "Mantiene las pruebas, la aprobación y la comprobación en los dos caminos"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-02",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m04.pinning-actions",
+      "m04.what-a-pipeline-can-reach",
+      "m04.updating-dependencies",
+      "m01.using-actions"
+    ],
+    "question": {
+      "en": "A developer wants to use a third-party action that saves twenty lines. How do you decide if you trust it?",
+      "pt-BR": "Uma pessoa do time quer usar uma action de terceiros que economiza vinte linhas. Como você decide se confia nela?",
+      "es": "Una persona del equipo quiere usar una action de terceros que ahorra veinte líneas. ¿Cómo decides si confías en ella?"
+    },
+    "answer": {
+      "en": "I ask what it would reach in the job where it will run. In a job that only reads a public repository, a bad action can waste my time. In the one that publishes, it can deliver something to our customers.\n\nThen I look at the action. Who maintains it, when was the last version, does the code do what the description says, does it download other programs or call other actions by tag?\n\nIf the twenty lines are a command that we understand, I prefer them.\n\nIf I accept, I limit it: full commit SHA, only the permissions of that job, no secret in the job if possible, and a routine that shows what changes in each new version.\n\nFor example, we refused an action that commented the coverage. It wanted write access in the job of the tests.\n\nFor an organization, one decision per person does not scale. I would keep a list of approved actions with an owner, and a quick way to ask for a new one, or people will copy the code without telling anyone.",
+      "pt-BR": "Pergunto o que ela alcançaria no job em que vai rodar. Em um job que só lê um repositório público, uma action ruim pode desperdiçar o meu tempo. No que publica, pode entregar alguma coisa aos nossos clientes.\n\nDepois olho a action. Quem mantém, quando saiu a última versão, o código faz o que a descrição diz, ela baixa outros programas ou chama outras actions por tag?\n\nSe as vinte linhas são um comando que entendemos, prefiro as linhas.\n\nSe eu aceito, limito: SHA completo do commit, só as permissões daquele job, nenhum segredo no job se for possível, e uma rotina que mostra o que muda em cada versão nova.\n\nPor exemplo, recusamos uma action que comentava a cobertura. Ela queria acesso de escrita no job dos testes.\n\nPara uma organização, uma decisão por pessoa não escala. Eu manteria uma lista de actions aprovadas com uma pessoa responsável, e um jeito rápido de pedir uma nova, ou as pessoas vão copiar o código sem avisar ninguém.",
+      "es": "Pregunto qué alcanzaría en el job donde se va a ejecutar. En un job que solo lee un repositorio público, una action mala puede hacerme perder el tiempo. En el que publica, puede entregar algo a nuestros clientes.\n\nDespués miro la action. ¿Quién la mantiene, cuándo salió la última versión, el código hace lo que dice la descripción, descarga otros programas o llama a otras actions por etiqueta?\n\nSi las veinte líneas son un comando que entendemos, prefiero las líneas.\n\nSi la acepto, la limito: SHA completo del commit, solo los permisos de ese job, ningún secreto en el job si es posible, y una rutina que muestra qué cambia en cada versión nueva.\n\nPor ejemplo, rechazamos una action que comentaba la cobertura. Quería acceso de escritura en el job de las pruebas.\n\nPara una organización, una decisión por persona no escala. Mantendría una lista de actions aprobadas con una persona responsable, y una forma rápida de pedir una nueva, o la gente copiará el código sin avisar a nadie."
+    },
+    "rubric": [
+      {
+        "en": "Starts from what the action would reach in that job",
+        "pt-BR": "Parte do que a action alcançaria naquele job",
+        "es": "Parte de lo que la action alcanzaría en ese job"
+      },
+      {
+        "en": "Looks at the author, the code and what it brings with it",
+        "pt-BR": "Olha a autoria, o código e o que ela traz junto",
+        "es": "Mira la autoría, el código y lo que trae consigo"
+      },
+      {
+        "en": "Compares with writing the lines, with the cost of each side",
+        "pt-BR": "Compara com escrever as linhas, com o custo de cada lado",
+        "es": "Compara con escribir las líneas, con el costo de cada lado"
+      },
+      {
+        "en": "Limits it after accepting: SHA, permissions, updates and an owner",
+        "pt-BR": "Limita depois de aceitar: SHA, permissões, atualizações e uma pessoa responsável",
+        "es": "La limita después de aceptarla: SHA, permisos, actualizaciones y una persona responsable"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-03",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m08.usage-and-cost",
+      "m03.a-faster-pipeline",
+      "m02.matrix-builds"
+    ],
+    "question": {
+      "en": "The pipeline takes forty minutes and the bill is growing. What do you cut, and what do you refuse to cut?",
+      "pt-BR": "O pipeline leva quarenta minutos e a conta está crescendo. O que você corta, e o que se recusa a cortar?",
+      "es": "El pipeline tarda cuarenta minutos y la factura crece. ¿Qué recortas y qué te niegas a recortar?"
+    },
+    "answer": {
+      "en": "Time and money are two problems, so I measure both before I cut.\n\nFirst I remove work that gives no information: the same commit tested by two events, old runs of a pull request, a schedule that tests an unchanged branch every hour, dependencies downloaded again.\n\nThe large matrix runs with each merge or at night, and the pull request keeps the combinations that our users really have.\n\nOnly after that do I discuss removing a check. I ask what it found in the last year and what an error there would cost. In one team a slow browser suite had found two problems in twelve months, both in the payment page. We kept the payment tests in the pull request and moved the rest to the night.\n\nI refuse to cut the tests of money and data, the check after the deployment and the time limits.\n\nIt is a trade, so I say it aloud: a night suite means that we can learn of an error one day later. The team must accept that, not only me.",
+      "pt-BR": "Tempo e dinheiro são dois problemas, então meço os dois antes de cortar.\n\nPrimeiro tiro o trabalho que não dá informação: o mesmo commit testado por dois eventos, execuções antigas de um pull request, um agendamento que testa uma branch parada a cada hora, dependências baixadas de novo.\n\nA matriz grande roda a cada merge ou à noite, e o pull request fica com as combinações que os nossos usuários realmente têm.\n\nSó depois disso discuto tirar um check. Pergunto o que ele achou no último ano e quanto custaria um erro ali. Em um time, uma suíte lenta de navegador tinha achado dois problemas em doze meses, os dois na página de pagamento. Mantivemos os testes de pagamento no pull request e passamos o resto para a noite.\n\nRecuso cortar os testes de dinheiro e de dados, a verificação depois do deploy e os limites de tempo.\n\nÉ uma troca, então eu digo em voz alta: uma suíte noturna quer dizer que podemos saber de um erro um dia depois. O time precisa aceitar isso, não só eu.",
+      "es": "Tiempo y dinero son dos problemas, así que mido los dos antes de recortar.\n\nPrimero quito el trabajo que no da información: el mismo commit probado por dos eventos, ejecuciones antiguas de un pull request, una programación que prueba una rama sin cambios cada hora, dependencias descargadas de nuevo.\n\nLa matriz grande se ejecuta con cada merge o por la noche, y el pull request se queda con las combinaciones que nuestros usuarios realmente tienen.\n\nSolo después de eso discuto quitar un check. Pregunto qué encontró en el último año y cuánto costaría un error ahí. En un equipo, una suite lenta de navegador había encontrado dos problemas en doce meses, los dos en la página de pago. Mantuvimos las pruebas de pago en el pull request y pasamos el resto a la noche.\n\nMe niego a recortar las pruebas de dinero y de datos, la comprobación después del despliegue y los límites de tiempo.\n\nEs un intercambio, así que lo digo en voz alta: una suite nocturna quiere decir que podemos enterarnos de un error un día después. El equipo debe aceptar eso, no solo yo."
+    },
+    "rubric": [
+      {
+        "en": "Measures time and cost separately before deciding",
+        "pt-BR": "Mede tempo e custo separados antes de decidir",
+        "es": "Mide tiempo y costo por separado antes de decidir"
+      },
+      {
+        "en": "Removes repeated work before removing checks",
+        "pt-BR": "Tira trabalho repetido antes de tirar checks",
+        "es": "Quita trabajo repetido antes de quitar checks"
+      },
+      {
+        "en": "Judges a check by what it finds and by the cost of the error",
+        "pt-BR": "Julga um check pelo que ele acha e pelo custo do erro",
+        "es": "Juzga un check por lo que encuentra y por el costo del error"
+      },
+      {
+        "en": "Says what confidence is lost and who accepts it",
+        "pt-BR": "Diz que confiança se perde e quem aceita isso",
+        "es": "Dice qué confianza se pierde y quién lo acepta"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-04",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m07.database-changes",
+      "m07.rolling-back"
+    ],
+    "question": {
+      "en": "A new version needs to rename a column that the running version uses. How do you deliver it?",
+      "pt-BR": "Uma versão nova precisa renomear uma coluna que a versão em uso utiliza. Como você entrega isso?",
+      "es": "Una versión nueva necesita renombrar una columna que usa la versión en ejecución. ¿Cómo la entregas?"
+    },
+    "answer": {
+      "en": "I do not rename it. In the second of the rename, the version that is running stops, and the way back disappears too.\n\nFirst I add the new column, empty. Then a version that writes both and still reads the old one. When no older copy is running, I fill the past rows in small groups and compare the counts. The next version reads the new column and still writes both. Only when I am sure that I will not return do I stop writing the old column and, later, remove it.\n\nIf the old column is mandatory, the version that stops writing it fails, so I relax that rule before.\n\nIn a real case with an orders table, the filling took three hours, and we did it on a normal morning, because nobody noticed it.\n\nIt is five deployments in place of one, so I first ask if the rename is worth it. And in an internal tool with a maintenance window, one stop of ten minutes, with a tested backup, is simpler and honest.",
+      "pt-BR": "Eu não renomeio. No segundo da mudança de nome, a versão que está rodando para, e o caminho de volta também some.\n\nPrimeiro acrescento a coluna nova, vazia. Depois uma versão que grava nas duas e ainda lê a antiga. Quando nenhuma cópia mais velha está rodando, preencho as linhas do passado em grupos pequenos e comparo as contagens. A versão seguinte lê a coluna nova e ainda grava nas duas. Só quando tenho certeza de que não vou voltar paro de gravar na coluna antiga e, mais tarde, a removo.\n\nSe a coluna antiga é obrigatória, a versão que para de gravá-la falha, então relaxo essa regra antes.\n\nEm um caso real, com uma tabela de pedidos, o preenchimento levou três horas, e fizemos em uma manhã normal, porque ninguém percebeu.\n\nSão cinco deploys no lugar de um, então primeiro pergunto se a mudança de nome vale a pena. E, em uma ferramenta interna com janela de manutenção, uma parada de dez minutos, com um backup testado, é mais simples e honesta.",
+      "es": "No la renombro. En el segundo del cambio de nombre, la versión en ejecución se detiene, y el camino de vuelta también desaparece.\n\nPrimero agrego la columna nueva, vacía. Después una versión que escribe en las dos y todavía lee la antigua. Cuando ninguna copia más vieja está en ejecución, lleno las filas del pasado en grupos pequeños y comparo los conteos. La versión siguiente lee la columna nueva y todavía escribe en las dos. Solo cuando estoy seguro de que no voy a volver dejo de escribir en la columna antigua y, más tarde, la elimino.\n\nSi la columna antigua es obligatoria, la versión que deja de escribirla falla, así que relajo esa regla antes.\n\nEn un caso real, con una tabla de pedidos, el llenado tardó tres horas, y lo hicimos en una mañana normal, porque nadie lo notó.\n\nSon cinco despliegues en lugar de uno, así que primero pregunto si el cambio de nombre vale la pena. Y, en una herramienta interna con ventana de mantenimiento, una parada de diez minutos, con una copia de seguridad probada, es más simple y honesta."
+    },
+    "rubric": [
+      {
+        "en": "Explains why a direct rename breaks the running version and the way back",
+        "pt-BR": "Explica por que renomear direto quebra a versão em uso e o caminho de volta",
+        "es": "Explica por qué renombrar directamente rompe la versión en ejecución y el camino de vuelta"
+      },
+      {
+        "en": "Orders the steps: add, write both, fill, read the new one, remove",
+        "pt-BR": "Ordena os passos: acrescentar, gravar nas duas, preencher, ler a nova, remover",
+        "es": "Ordena los pasos: agregar, escribir en las dos, llenar, leer la nueva, eliminar"
+      },
+      {
+        "en": "Names a practical danger, such as a mandatory column or a lock",
+        "pt-BR": "Cita um perigo prático, como uma coluna obrigatória ou um bloqueio",
+        "es": "Nombra un peligro práctico, como una columna obligatoria o un bloqueo"
+      },
+      {
+        "en": "Compares the cost with an announced stop or with not renaming",
+        "pt-BR": "Compara o custo com uma parada anunciada ou com não renomear",
+        "es": "Compara el costo con una parada anunciada o con no renombrar"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-05",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m07.deployment-strategies",
+      "m07.checks-after-deployment"
+    ],
+    "question": {
+      "en": "How do you choose between recreate, rolling, blue-green and canary?",
+      "pt-BR": "Como você escolhe entre recriação, rolling, blue-green e canary?",
+      "es": "¿Cómo eliges entre recreación, rolling, blue-green y canary?"
+    },
+    "answer": {
+      "en": "I start from three facts, not from the names. Can the service stop? What do I doubt about this version? And can two versions work together on the same data?\n\nIf a stop at night bothers nobody, I recreate. If there are already several copies, rolling costs almost nothing, but the way back is as slow as the way there. Blue-green costs a second copy for some time and gives me a return in seconds, so I use it when the way back is what I fear. Canary answers another question: not \"does it work?\", but \"how do real people react?\". It needs enough traffic, a number decided before, and someone who can stop it.\n\nFor the checkout of a shop we used a canary with five percent of the orders, because a mistake there costs money each minute, and the tests could not say if people would finish a purchase.\n\nThe last three put two versions on the same database. If the new one removes a column, none of them helps, and the change must be divided first.",
+      "pt-BR": "Eu parto de três fatos, não dos nomes. O serviço pode parar? Qual é a minha dúvida sobre esta versão? E duas versões conseguem trabalhar juntas nos mesmos dados?\n\nSe uma parada à noite não incomoda ninguém, eu recrio. Se já existem várias cópias, rolling não custa quase nada, mas o caminho de volta é tão lento quanto o de ida. Blue-green custa uma segunda cópia por algum tempo e me dá uma volta em segundos, então uso quando o caminho de volta é o que me preocupa. Canary responde outra pergunta: não \"funciona?\", mas \"como as pessoas reais reagem?\". Ele precisa de tráfego suficiente, de um número decidido antes e de alguém que possa parar.\n\nPara o pagamento de uma loja usamos um canary com cinco por cento dos pedidos, porque um erro ali custa dinheiro a cada minuto, e os testes não sabiam dizer se as pessoas terminariam uma compra.\n\nAs três últimas põem duas versões no mesmo banco. Se a nova remove uma coluna, nenhuma delas ajuda, e a mudança precisa ser dividida antes.",
+      "es": "Parto de tres hechos, no de los nombres. ¿El servicio puede detenerse? ¿Qué duda tengo sobre esta versión? ¿Y dos versiones pueden trabajar juntas con los mismos datos?\n\nSi una parada por la noche no molesta a nadie, recreo. Si ya existen varias copias, rolling no cuesta casi nada, pero el camino de vuelta es tan lento como el de ida. Blue-green cuesta una segunda copia por algún tiempo y me da una vuelta en segundos, así que lo uso cuando el camino de vuelta es lo que me preocupa. Canary responde otra pregunta: no \"¿funciona?\", sino \"¿cómo reacciona la gente real?\". Necesita tráfico suficiente, un número decidido antes y alguien que pueda detenerlo.\n\nPara el pago de una tienda usamos un canary con el cinco por ciento de los pedidos, porque un error ahí cuesta dinero cada minuto, y las pruebas no podían decir si la gente terminaría una compra.\n\nLas tres últimas ponen dos versiones en la misma base. Si la nueva elimina una columna, ninguna ayuda, y el cambio debe dividirse antes."
+    },
+    "rubric": [
+      {
+        "en": "Decides by the stop, the doubt and the data, not by fashion",
+        "pt-BR": "Decide pela parada, pela dúvida e pelos dados, não pela moda",
+        "es": "Decide por la parada, la duda y los datos, no por la moda"
+      },
+      {
+        "en": "Gives the cost and the way back of each strategy",
+        "pt-BR": "Dá o custo e o caminho de volta de cada estratégia",
+        "es": "Da el costo y el camino de vuelta de cada estrategia"
+      },
+      {
+        "en": "Says what a canary needs: traffic, a number and someone who decides",
+        "pt-BR": "Diz do que um canary precisa: tráfego, um número e alguém que decide",
+        "es": "Dice qué necesita un canary: tráfico, un número y alguien que decide"
+      },
+      {
+        "en": "Remembers that two versions share the same data",
+        "pt-BR": "Lembra que duas versões dividem os mesmos dados",
+        "es": "Recuerda que dos versiones comparten los mismos datos"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-06",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m07.environments-and-approval",
+      "m07.checks-after-deployment",
+      "m07.urgent-fixes"
+    ],
+    "question": {
+      "en": "Should a person approve every deployment to production?",
+      "pt-BR": "Uma pessoa deve aprovar todo deploy em produção?",
+      "es": "¿Una persona debe aprobar cada despliegue a producción?"
+    },
+    "answer": {
+      "en": "It depends on what that person can see at that moment. An approval is useful when someone knows something that the pipeline does not: that a customer has an event today, that support must be warned, that the migration needs a window.\n\nIf the person only looks at green checks and presses the button, the approval adds waiting and no information. I saw a team with two mandatory approvals that took an average of thirty seconds.\n\nSo I ask what we fear, and look for a check that answers it. Fear of a useless service: one real operation after the deployment. Fear of not being able to return: a rollback that we practice. When those exist and the changes are small, I accept automatic deployments.\n\nI keep the person for what is hard to undo, such as data, prices or contracts, and where a rule of the sector demands two people. Then I make it worth something: who started it does not approve it, and the request shows the version, the changes and the way back.",
+      "pt-BR": "Depende do que essa pessoa consegue ver naquele momento. Uma aprovação é útil quando alguém sabe algo que o pipeline não sabe: que um cliente tem um evento hoje, que o suporte precisa ser avisado, que a migração precisa de uma janela.\n\nSe a pessoa só olha checks verdes e aperta o botão, a aprovação acrescenta espera e nenhuma informação. Vi um time com duas aprovações obrigatórias que levavam em média trinta segundos.\n\nEntão pergunto do que temos medo, e procuro uma verificação que responda. Medo de um serviço inútil: uma operação real depois do deploy. Medo de não conseguir voltar: um rollback que praticamos. Quando isso existe e as mudanças são pequenas, aceito deploys automáticos.\n\nDeixo a pessoa para o que é difícil de desfazer, como dados, preços ou contratos, e onde uma regra do setor exige duas pessoas. Aí faço valer alguma coisa: quem iniciou não aprova, e o pedido mostra a versão, as mudanças e o caminho de volta.",
+      "es": "Depende de lo que esa persona puede ver en ese momento. Una aprobación es útil cuando alguien sabe algo que el pipeline no sabe: que un cliente tiene un evento hoy, que hay que avisar a soporte, que la migración necesita una ventana.\n\nSi la persona solo mira checks en verde y pulsa el botón, la aprobación agrega espera y ninguna información. Vi un equipo con dos aprobaciones obligatorias que tardaban en promedio treinta segundos.\n\nAsí que pregunto a qué le tenemos miedo, y busco una comprobación que lo responda. Miedo a un servicio inútil: una operación real después del despliegue. Miedo a no poder volver: un rollback que practicamos. Cuando eso existe y los cambios son pequeños, acepto despliegues automáticos.\n\nDejo a la persona para lo que es difícil de deshacer, como datos, precios o contratos, y donde una regla del sector exige dos personas. Entonces hago que valga algo: quien lo inició no lo aprueba, y la solicitud muestra la versión, los cambios y el camino de vuelta."
+    },
+    "rubric": [
+      {
+        "en": "Asks what the person knows that the pipeline does not",
+        "pt-BR": "Pergunta o que a pessoa sabe que o pipeline não sabe",
+        "es": "Pregunta qué sabe la persona que el pipeline no sabe"
+      },
+      {
+        "en": "Describes an empty approval and its cost",
+        "pt-BR": "Descreve uma aprovação vazia e o custo dela",
+        "es": "Describe una aprobación vacía y su costo"
+      },
+      {
+        "en": "Replaces some approvals with checks and a practiced rollback",
+        "pt-BR": "Troca algumas aprovações por verificações e um rollback praticado",
+        "es": "Reemplaza algunas aprobaciones con comprobaciones y un rollback practicado"
+      },
+      {
+        "en": "Keeps a person where the change is hard to undo or a rule asks for it",
+        "pt-BR": "Mantém uma pessoa onde a mudança é difícil de desfazer ou uma regra exige",
+        "es": "Mantiene a una persona donde el cambio es difícil de deshacer o una regla lo exige"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-07",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m08.reusable-workflows",
+      "m08.keeping-a-pipeline-alive",
+      "m04.pinning-actions"
+    ],
+    "question": {
+      "en": "Twenty repositories have copies of the same pipeline, and each one is a little different. How do you bring them together?",
+      "pt-BR": "Vinte repositórios têm cópias do mesmo pipeline, e cada uma é um pouco diferente. Como você junta isso?",
+      "es": "Veinte repositorios tienen copias del mismo pipeline, y cada una es un poco diferente. ¿Cómo las unificas?"
+    },
+    "answer": {
+      "en": "First I find out why they are different. I compare the twenty files and put each difference in one of two groups: an accident, such as an old version of an action, or a real need, such as a database.\n\nThen I extract the smallest part that must be equal, usually the check of the image and the publication, as a reusable workflow in its own repository. The tests stay in each project, because that is where they really differ. I keep few inputs.\n\nI try it in two repositories, one simple and one strange, for some weeks. Only then I offer it to the others, with a pull request ready.\n\nAn error in the shared file stops twenty teams on the same morning. So each repository calls it by a full commit SHA, and receives the new version by a pull request that its own checks test.\n\nIt also needs an owner, a changelog and a place to ask for help.\n\nIf the repositories belong to teams that share nothing, a good template can be enough.",
+      "pt-BR": "Primeiro descubro por que são diferentes. Comparo os vinte arquivos e ponho cada diferença em um de dois grupos: um acidente, como uma versão antiga de uma action, ou uma necessidade real, como um banco.\n\nDepois extraio a menor parte que precisa ser igual, normalmente a verificação da imagem e a publicação, como um workflow reutilizável em um repositório próprio. Os testes ficam em cada projeto, porque é ali que eles realmente diferem. Mantenho poucas entradas.\n\nExperimento em dois repositórios, um simples e um estranho, por algumas semanas. Só então ofereço aos outros, com um pull request pronto.\n\nUm erro no arquivo compartilhado para vinte times na mesma manhã. Então cada repositório o chama por um SHA completo de commit, e recebe a versão nova por um pull request que os próprios checks testam.\n\nTambém precisa de uma pessoa responsável, de um changelog e de um lugar para pedir ajuda.\n\nSe os repositórios são de times que não dividem nada, um bom modelo pode bastar.",
+      "es": "Primero averiguo por qué son diferentes. Comparo los veinte archivos y pongo cada diferencia en uno de dos grupos: un accidente, como una versión antigua de una action, o una necesidad real, como una base de datos.\n\nDespués extraigo la parte más pequeña que debe ser igual, normalmente la comprobación de la imagen y la publicación, como un workflow reutilizable en su propio repositorio. Las pruebas se quedan en cada proyecto, porque ahí es donde realmente difieren. Mantengo pocas entradas.\n\nLo pruebo en dos repositorios, uno simple y uno extraño, durante algunas semanas. Solo entonces lo ofrezco a los demás, con un pull request listo.\n\nUn error en el archivo compartido detiene a veinte equipos la misma mañana. Así que cada repositorio lo llama por un SHA completo de commit, y recibe la versión nueva por un pull request que sus propios checks prueban.\n\nTambién necesita una persona responsable, un changelog y un lugar para pedir ayuda.\n\nSi los repositorios son de equipos que no comparten nada, una buena plantilla puede bastar."
+    },
+    "rubric": [
+      {
+        "en": "Classifies the differences before writing a shared file",
+        "pt-BR": "Classifica as diferenças antes de escrever um arquivo compartilhado",
+        "es": "Clasifica las diferencias antes de escribir un archivo compartido"
+      },
+      {
+        "en": "Shares a small part with few inputs, and tries it first",
+        "pt-BR": "Compartilha uma parte pequena com poucas entradas, e experimenta antes",
+        "es": "Comparte una parte pequeña con pocas entradas, y la prueba antes"
+      },
+      {
+        "en": "Controls the risk of one error for everyone, with fixed versions",
+        "pt-BR": "Controla o risco de um erro para todo mundo, com versões fixas",
+        "es": "Controla el riesgo de un error para todos, con versiones fijas"
+      },
+      {
+        "en": "Names an owner and support, or says when a template is enough",
+        "pt-BR": "Cita uma pessoa responsável e suporte, ou diz quando um modelo basta",
+        "es": "Nombra una persona responsable y soporte, o dice cuándo basta una plantilla"
+      }
+    ]
+  },
+  {
+    "id": "question-senior-08",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m05.provenance-attestations",
+      "m05.sharing-artifacts"
+    ],
+    "question": {
+      "en": "How can someone who downloads your package know that it came from your pipeline, and what does that not guarantee?",
+      "pt-BR": "Como alguém que baixa o seu pacote pode saber que ele veio do seu pipeline, e o que isso não garante?",
+      "es": "¿Cómo puede alguien que descarga tu paquete saber que salió de tu pipeline, y qué no garantiza eso?"
+    },
+    "answer": {
+      "en": "I would build it in layers, because each one answers a different question.\n\nA checksum beside the file finds a damaged download. It does not say who made the file: whoever can replace the package can replace the checksum on the same page.\n\nAn attestation goes further. The job signs, with its temporary identity, a sentence that says which repository, workflow and commit produced a file with this content. The person verifies it with one command, and must say which repository is expected.\n\nNone of them says that the program is good. An attestation of a commit with an error is true, and the package is still wrong. For example, if someone with write access puts bad code on `main` without a review, the pipeline signs it with pleasure.\n\nHow far I go depends on who receives it. For an internal tool, a checksum and a registry with access control may be enough. For a public library, I would sign and explain in the README how to verify, because a proof that nobody checks protects nobody.",
+      "pt-BR": "Eu montaria isso em camadas, porque cada uma responde uma pergunta diferente.\n\nUm checksum ao lado do arquivo acha um download danificado. Não diz quem fez o arquivo: quem consegue trocar o pacote consegue trocar o checksum na mesma página.\n\nUm atestado vai além. O job assina, com a identidade temporária dele, uma frase que diz qual repositório, workflow e commit produziu um arquivo com esse conteúdo. A pessoa verifica com um comando, e precisa dizer qual repositório espera.\n\nNenhum deles diz que o programa é bom. O atestado de um commit com um erro é verdadeiro, e o pacote continua errado. Por exemplo, se alguém com acesso de escrita põe código ruim em `main` sem revisão, o pipeline assina com prazer.\n\nAté onde vou depende de quem recebe. Para uma ferramenta interna, um checksum e um registry com controle de acesso podem bastar. Para uma biblioteca pública, eu assinaria e explicaria no README como verificar, porque uma prova que ninguém confere não protege ninguém.",
+      "es": "Lo armaría en capas, porque cada una responde una pregunta diferente.\n\nUn checksum al lado del archivo encuentra una descarga dañada. No dice quién hizo el archivo: quien puede reemplazar el paquete puede reemplazar el checksum en la misma página.\n\nUna atestación va más lejos. El job firma, con su identidad temporal, una frase que dice qué repositorio, workflow y commit produjo un archivo con este contenido. La persona la verifica con un comando, y debe decir qué repositorio espera.\n\nNinguno dice que el programa es bueno. La atestación de un commit con un error es verdadera, y el paquete sigue mal. Por ejemplo, si alguien con acceso de escritura pone código malo en `main` sin revisión, el pipeline lo firma con gusto.\n\nHasta dónde llego depende de quién lo recibe. Para una herramienta interna, un checksum y un registry con control de acceso pueden bastar. Para una biblioteca pública, firmaría y explicaría en el README cómo verificar, porque una prueba que nadie comprueba no protege a nadie."
+    },
+    "rubric": [
+      {
+        "en": "Says what a checksum proves and why it does not prove the origin",
+        "pt-BR": "Diz o que um checksum prova e por que não prova a origem",
+        "es": "Dice qué demuestra un checksum y por qué no demuestra el origen"
+      },
+      {
+        "en": "Explains an attestation and the need to name the expected repository",
+        "pt-BR": "Explica um atestado e a necessidade de citar o repositório esperado",
+        "es": "Explica una atestación y la necesidad de nombrar el repositorio esperado"
+      },
+      {
+        "en": "Separates origin from quality, with an example",
+        "pt-BR": "Separa origem de qualidade, com um exemplo",
+        "es": "Separa origen de calidad, con un ejemplo"
+      },
+      {
+        "en": "Adapts the effort to who receives the package, and thinks of who verifies",
+        "pt-BR": "Adapta o esforço a quem recebe o pacote, e pensa em quem verifica",
+        "es": "Adapta el esfuerzo a quien recibe el paquete, y piensa en quién verifica"
+      }
+    ]
+  }
+]

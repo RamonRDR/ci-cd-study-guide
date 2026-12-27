@@ -1,0 +1,65 @@
+name: Sites
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      packages: read
+    outputs:
+      image: ${{ steps.digest.outputs.image }}
+    steps:
+      - name: Log in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Read the digest once for every site
+        id: digest
+        run: |
+          name="ghcr.io/${GITHUB_REPOSITORY,,}"
+          digest="$(docker buildx imagetools inspect "$name:$GITHUB_SHA" --format '{{.Manifest.Digest}}')"
+          echo "image=$name@$digest" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: true
+      max-parallel: 1
+      matrix:
+        site: [north, south]
+    permissions:
+      contents: read
+      packages: read
+    environment: ${{ matrix.site }}
+    concurrency:
+      group: stockline-${{ matrix.site }}
+      cancel-in-progress: false
+    env:
+      STOCKLINE_IMAGE: ${{ needs.image.outputs.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Log in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Put the image to run
+        run: docker compose up --detach --wait --wait-timeout 60
+      - name: Check it from outside
+        run: |
+          version="$(python3 -c 'import app; print(app.__version__)')"
+          python3 tools/check_deployment.py http://127.0.0.1:8090 "$version"
+      - name: Show the log of the container
+        if: failure()
+        run: docker compose logs
+      - name: Remove the container and its data
+        if: always()
+        run: docker compose down --volumes

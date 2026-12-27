@@ -1,0 +1,30 @@
+# This file has problems on purpose. Find and repair them.
+name: Size
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Count the lines
+        id: count
+        run: |
+          total="$(cat app/*.py | wc -l)"
+          if [ "$total" -gt "$LIMIT" ]; then big=true; else big=false; fi
+          echo "total=$total" >> "$GITHUB_OUTPUT"
+          echo "big=$big" > "$GITHUB_OUTPUT"
+      - name: Show the size
+        env:
+          LIMIT: "150"
+        run: echo "Stockline has $total lines, and the limit is $LIMIT" >> "$GITHUB_STEP_SUMMARY"
+      - name: Warn the reviewer
+        if: steps.count.outputs.big == true
+        run: echo "::warning title=Size::Stockline passed the limit of $LIMIT lines"

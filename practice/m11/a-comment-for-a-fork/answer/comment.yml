@@ -1,0 +1,33 @@
+name: Comment
+on:
+  workflow_run: # zizmor: ignore[dangerous-triggers] runs no code of the pull request, only reads two numbers
+    workflows: [Measure]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  comment:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      pull-requests: write
+    steps:
+      - name: Bring the file
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: facts
+          path: facts
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Accept only numbers
+        run: |
+          [[ "$(cat facts/size)" =~ ^[0-9]{1,9}:[0-9]{1,9}$ ]]
+      - name: Comment in the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          IFS=: read -r number total < facts/size
+          gh pr comment "$number" --repo "$GITHUB_REPOSITORY" --body "With this change, Stockline has $total lines."

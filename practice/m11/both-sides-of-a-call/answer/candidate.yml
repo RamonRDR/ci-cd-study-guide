@@ -1,0 +1,27 @@
+name: Candidate database
+on:
+  push:
+    branches: ["release/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  database:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.14"]
+    uses: ./.github/workflows/database-check.yml # zizmor: ignore[self-repository]
+    with:
+      python-version: ${{ matrix.python }}
+
+  report:
+    needs: database
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Record the server
+        env:
+          SERVER: ${{ needs.database.outputs.server }}
+        run: echo "The tests passed on PostgreSQL $SERVER" >> "$GITHUB_STEP_SUMMARY"
