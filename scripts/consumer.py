@@ -33,6 +33,8 @@ LOCK_VERSION = 1
 SHA1 = re.compile(r"[0-9a-f]{40}\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 SAFE_PATH = re.compile(r"[A-Za-z0-9._/-]+\Z")
+# Windows allows 260 in a full path: this leaves room for the store and the SHA.
+MAX_PATH_LENGTH = 150
 MODES = {"100644", "100755"}
 MAX_FILES = 5000
 MAX_FILE_BYTES = 2_000_000
@@ -60,7 +62,7 @@ def git(repository, *arguments):
 def path_error(path):
     """Accept only plain relative paths that work on every system."""
     parts = path.split("/")
-    return (not SAFE_PATH.match(path) or "" in parts
+    return (not SAFE_PATH.match(path) or len(path) > MAX_PATH_LENGTH or "" in parts
             or any(part.endswith(".") for part in parts)  # also "." and ".."; Windows removes a final dot
             or ".git" in [part.lower() for part in parts]
             or windows_reserved_component(path) is not None)

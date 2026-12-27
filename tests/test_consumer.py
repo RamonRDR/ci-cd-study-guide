@@ -139,6 +139,7 @@ class ConsumerTests(unittest.TestCase):
         for path, message in (("modules/con.md", "unsafe path"), ("modules/a b.md", "unsafe path"),
                               ("modules/a:b.md", "unsafe path"), ("modules/extra.", "unsafe path"),
                               ("modules/m99./README.md", "unsafe path"),
+                              ("modules/" + "a" * 143, "unsafe path"),
                               ("Modules/M00/ANSWERS/readme.md", None),
                               ("modules/M00/answers/README.md", "capital letters"),
                               ("modules/M00/extra.txt", "capital letters"),
@@ -154,6 +155,7 @@ class ConsumerTests(unittest.TestCase):
         for path in ("../a", "/a", "a//b", "a/./b", "a\\b", ".git/config", "a/.GIT/b", ""):
             with self.subTest(path=path):
                 self.assertTrue(consumer.path_error(path))
+        self.assertFalse(consumer.path_error("modules/" + "a" * 142))
 
     def test_large_snapshots_are_refused_before_the_content_is_read(self):
         largest = max(entry["size"] for entry in self.lock["files"].values())
