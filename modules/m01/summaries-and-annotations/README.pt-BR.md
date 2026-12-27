@@ -18,7 +18,7 @@ Um log responde "o que aconteceu, linha por linha". Uma pessoa com um pull reque
 - **Anotação:** uma mensagem ligada a um arquivo e a uma linha. Uma etapa imprime uma linha em um formato especial, e o GitHub a mostra na página da execução e ao lado daquela linha no pull request. Existem três níveis: `error`, `warning` e `notice`.
 
 ```text
-::error file=app/stock.py,line=5,title=Wrong limit::Use 1_000_000
+::error file=app/stock.py,line=6,title=Wrong limit::Use 1_000_000
 ```
 
 Uma anotação é só uma mensagem. Nem mesmo `::error` faz a etapa falhar; quem faz isso é o código de saída. Escreva a mensagem e depois termine com `exit 1`.
@@ -50,7 +50,7 @@ A primeira aula deste guia tinha um erro de digitação, `100_000`, que nenhum t
 Com `LIMIT = 100_000` no código, o act mostrou a anotação, a etapa vermelha e o resumo:
 
 ```text
-::error file=app/stock.py,line=5,title=Wrong limit::Use 1_000_000
+::error file=app/stock.py,line=6,title=Wrong limit::Use 1_000_000
 Failure - Main Check the limit
 Summary - ### Limit of a movement
 LIMIT = 100_000
@@ -92,7 +92,7 @@ echo $?
 cat summary.md
 ```
 
-3. Conserte os três erros, para que uma pessoa ache a linha errada sem o log. A versão está na linha 2 de `app/__init__.py`. Apague `summary.md` e repita; no fim, apague os dois arquivos.
+3. Conserte os três erros, para que uma pessoa ache a linha errada sem o log. A versão está na linha 3 de `app/__init__.py`. Apague `summary.md` e repita; no fim, apague os dois arquivos.
 
 Compare com a [resposta](../answers/README.pt-BR.md#resumos-e-anotações).
 

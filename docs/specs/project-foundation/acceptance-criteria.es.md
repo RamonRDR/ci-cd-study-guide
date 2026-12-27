@@ -23,8 +23,20 @@ Un elemento marcado tiene evidencia en el repositorio; los demás dependen de Gi
 - [x] AC-02.01 · Siete lecciones de M00 en tres idiomas, con el mismo código, respuestas y navegación
 - [x] AC-02.02 · Toda salida mostrada se observó en Linux o en una ejecución de GitHub, y cada límite de la verificación está escrito en la lección
 - [x] AC-02.03 · El verificador acepta cada respuesta y rechaza el inicio y todo defecto plantado
-- [ ] AC-02.04 · actionlint y zizmor, con versión fija y hash verificado, aceptan todo workflow correcto
-- [ ] AC-02.05 · Los comandos de cada respuesta pasan en Ubuntu y Windows
-- [ ] AC-02.06 · CI aprobado en Ubuntu y Windows, con logs leídos
-- [ ] AC-02.07 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-02.08 · Squash autorizado y verificación de main después del merge
+- [x] AC-02.04 · actionlint y zizmor, con versión fija y hash verificado, aceptan todo workflow correcto
+- [x] AC-02.05 · Los comandos de cada respuesta pasan en Ubuntu y Windows
+- [x] AC-02.06 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [x] AC-02.07 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-02.08 · Squash autorizado y verificación de main después del merge
+
+## Sprint 3
+
+- [x] AC-03.01 · Veinticuatro lecciones de M01, M02 y M03 en tres idiomas, con el mismo código, respuestas y navegación
+- [x] AC-03.02 · Toda salida mostrada se observó en Linux o en una imitación local de GitHub Actions, y cada límite de la verificación está escrito en la lección
+- [x] AC-03.03 · El verificador acepta cada respuesta y rechaza el inicio y todo defecto plantado
+- [x] AC-03.04 · Stockline 0.2.0 pasa las mismas pruebas con SQLite, y sus pruebas con PostgreSQL pasan en un servidor real
+- [ ] AC-03.05 · actionlint y zizmor aceptan todo workflow correcto, en Ubuntu y Windows
+- [ ] AC-03.06 · Los comandos de cada respuesta pasan en Ubuntu, y en Windows cuando el ejercicio lo pide
+- [ ] AC-03.07 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [ ] AC-03.08 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-03.09 · Squash autorizado y verificación de main después del merge

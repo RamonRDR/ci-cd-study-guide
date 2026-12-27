@@ -18,7 +18,7 @@ A log answers "what happened, line by line". A person with a red pull request ha
 - **Annotation:** a message tied to a file and a line. A step prints one line in a special format, and GitHub shows it on the page of the run and beside that line in the pull request. There are three levels: `error`, `warning` and `notice`.
 
 ```text
-::error file=app/stock.py,line=5,title=Wrong limit::Use 1_000_000
+::error file=app/stock.py,line=6,title=Wrong limit::Use 1_000_000
 ```
 
 An annotation is only a message. Even `::error` does not make the step fail; the exit code does. Write the message and then end with `exit 1`.
@@ -50,7 +50,7 @@ The first lesson of this guide had a typing error, `100_000`, that no test notic
 With `LIMIT = 100_000` in the code, act showed the annotation, the red step and the summary:
 
 ```text
-::error file=app/stock.py,line=5,title=Wrong limit::Use 1_000_000
+::error file=app/stock.py,line=6,title=Wrong limit::Use 1_000_000
 Failure - Main Check the limit
 Summary - ### Limit of a movement
 LIMIT = 100_000
@@ -92,7 +92,7 @@ echo $?
 cat summary.md
 ```
 
-3. Repair the three errors, so that a person finds the wrong line without the log. The version is on line 2 of `app/__init__.py`. Delete `summary.md` and repeat; at the end, delete both files.
+3. Repair the three errors, so that a person finds the wrong line without the log. The version is on line 3 of `app/__init__.py`. Delete `summary.md` and repeat; at the end, delete both files.
 
 Compare with the [answer](../answers/README.md#summaries-and-annotations).
 

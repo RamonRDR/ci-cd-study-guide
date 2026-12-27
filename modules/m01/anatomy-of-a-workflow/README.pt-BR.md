@@ -69,10 +69,10 @@ jobs:
 
 ## Resultados esperados
 
-Estas linhas vêm de uma execução com o [act](https://github.com/nektos/act), um programa que imita o GitHub Actions em contêineres. Elas estão reduzidas, e nada rodou no GitHub:
+Estas linhas vêm de uma execução com o [act](https://github.com/nektos/act), um programa que imita o GitHub Actions em containers. Elas estão reduzidas, e nada rodou no GitHub:
 
 ```text
-[Anatomy/version]   | stockline 0.1.0
+[Anatomy/version]   | stockline 0.2.0
 [Anatomy/version]   Job succeeded
 [Anatomy/test   ]   | Ran 9 tests in 1.124s
 [Anatomy/test   ]   Job succeeded

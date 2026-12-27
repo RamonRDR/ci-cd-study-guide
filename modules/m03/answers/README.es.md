@@ -17,7 +17,7 @@ El segundo es el más peligroso. Los otros tres quedan en rojo, y alguien los mi
 
 ## Lint y formato
 
-Parte uno. `ruff check` encuentra el import que nadie usa, y `ruff format --check` encuentra los espacios dentro de los paréntesis. Cada uno termina con código 1. La salida, abreviada:
+Primera parte. `ruff check` encuentra el import que nadie usa, y `ruff format --check` encuentra los espacios dentro de los paréntesis. Cada uno termina con código 1. La salida, abreviada:
 
 ```text
 F401 [*] `os` imported but unused
@@ -29,7 +29,7 @@ unformatted: File would be reformatted
 1 file would be reformatted, 6 files already formatted
 ```
 
-Parte dos. `ruff check --fix` y `ruff format` corrigieron la copia en el runner y terminaron con código 0. La rama seguía con los dos problemas, y nadie recibió un aviso. Usa los dos comandos de la columna derecha.
+Segunda parte. `ruff check --fix` y `ruff format` corrigieron la copia en el runner y terminaron con código 0. La rama seguía con los dos problemas, y nadie recibió un aviso. Usa los dos comandos de la columna derecha.
 
 El tercer problema es `pip install ruff`, sin versión. Cuando el archivo inicial se ejecutó con act el 27 de diciembre de 2026, instaló la 0.17.8, mientras el proyecto usa la 0.17.7. Ese día nada cambió; con la 0.16 habría cambiado. El archivo reparado está [aquí](../../../practice/m03/linting-and-formatting/answer/tests.yml).
 
@@ -114,7 +114,7 @@ Después de la reparación, el primero puede recibir el merge cuando pasan los t
 
 ## Un pipeline más rápido
 
-Parte uno. Dale al servidor un intervalo más corto:
+Primera parte. Dale al servidor un intervalo más corto:
 
 ```python
 thread = threading.Thread(target=self.server.serve_forever, args=(0.01,))
@@ -128,7 +128,7 @@ Ran 9 tests in 0.160s
 
 Siguen siendo 9 pruebas, de 1,06 a 0,16 segundos en un equipo Linux. Las pruebas no trabajaban mucho, solo esperaban. Aquí la ganancia es de un segundo, pero en un conjunto con 200 pruebas de este tipo sería más de un minuto.
 
-Parte dos. La opción `-k CheckMovement` quitó una comprobación: solo se ejecutaban 2 de las 9 pruebas, y el job seguía verde. Esa es la "mejora", y hay que deshacerla.
+Segunda parte. La opción `-k CheckMovement` quitó una comprobación: solo se ejecutaban 2 de las 9 pruebas, y el job seguía verde. Esa es la "mejora", y hay que deshacerla.
 
 Los dos `needs` y la falta de la caché solo cuestan tiempo. Las pruebas no usan nada de `lint`, así que el orden solo añade espera. También oculta información: con un error de estilo, las pruebas no se ejecutaban, y descubrías el segundo problema solo después de corregir el primero. Sin la caché, Ruff se descarga de nuevo en cada ejecución. El archivo reparado está [aquí](../../../practice/m03/a-faster-pipeline/answer/tests.yml).
 

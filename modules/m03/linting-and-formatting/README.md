@@ -8,7 +8,7 @@ Add a style check with a fixed version that fails without changing the code
 
 ## Prerequisites
 
-[Tests in the Pipeline](../tests-in-the-pipeline/README.md), with Stockline 0.2.0 committed in your practice repository.
+[Tests in the Pipeline](../tests-in-the-pipeline/README.md), with the whole Stockline 0.2.0 committed in your practice repository.
 
 ## Concepts
 

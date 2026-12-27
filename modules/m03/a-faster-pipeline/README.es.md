@@ -63,7 +63,7 @@ Parte del tiempo existe por un motivo. No quites los hashes de los paquetes, la 
 
 ## Actividad guiada
 
-Parte uno. Dos pruebas tardan medio segundo cada una, y las dos detienen un servidor al final. En `tests/test_server.py`, el servidor se inicia con esta línea:
+Primera parte. Dos pruebas tardan medio segundo cada una, y las dos detienen un servidor al final. En `tests/test_server.py`, el servidor se inicia con esta línea:
 
 ```python
 thread = threading.Thread(target=self.server.serve_forever)
@@ -71,7 +71,7 @@ thread = threading.Thread(target=self.server.serve_forever)
 
 Por defecto, `serve_forever` mira cada 0,5 segundos si recibió un pedido para detenerse. Su primer argumento cambia ese intervalo. Haz más rápidas las dos pruebas sin quitar ninguna comprobación, y mide antes y después.
 
-Parte dos. `practice/m03/a-faster-pipeline/start/tests.yml` recibió una "mejora de velocidad". En la carpeta de la guía:
+Segunda parte. `practice/m03/a-faster-pipeline/start/tests.yml` recibió una "mejora de velocidad". En la carpeta de la guía:
 
 ```bash
 python practice/check.py m03/a-faster-pipeline

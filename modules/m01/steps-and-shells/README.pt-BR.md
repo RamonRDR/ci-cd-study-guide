@@ -61,7 +61,7 @@ A primeira ficaria verde. Para a etapa do Windows, os mesmos dois comandos rodar
 
 ```text
 ImportError: Start directory is not importable: 'test'
-stockline 0.1.0
+stockline 0.2.0
 code 0
 ```
 

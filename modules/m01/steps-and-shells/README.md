@@ -61,7 +61,7 @@ The first one would be green. For the Windows step, the same two commands ran in
 
 ```text
 ImportError: Start directory is not importable: 'test'
-stockline 0.1.0
+stockline 0.2.0
 code 0
 ```
 

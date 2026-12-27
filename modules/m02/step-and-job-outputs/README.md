@@ -77,6 +77,8 @@ same job, stockline-92c5a33
 other job, stockline-92c5a33
 ```
 
+The PowerShell line was run separately, with PowerShell 7 on Linux, and wrote the same text.
+
 ## Common errors
 
 Printing the value and expecting it to travel: `echo` without `>> "$GITHUB_OUTPUT"` only writes in the log. Writing with one `>`: it erases what the step had already written. Reading `steps` of another job: a job sees only its own steps. Copying `::set-output` from an old tutorial: GitHub marked that command as deprecated in 2022.

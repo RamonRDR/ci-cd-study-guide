@@ -101,7 +101,7 @@ The repaired file is [here](../../../practice/m01/manual-and-scheduled-runs/answ
 ```text
 ::error::Wrong version
 0
-stockline 0.1.0
+stockline 0.2.0
 ```
 
 3. The three errors:
@@ -117,7 +117,7 @@ stockline 0.1.0
           echo "### Stockline" >> "$GITHUB_STEP_SUMMARY"
           echo "Found: $version" >> "$GITHUB_STEP_SUMMARY"
           if [ "$version" != "stockline 9.9.9" ]; then
-            echo "::error file=app/__init__.py,line=2,title=Wrong version::Expected stockline 9.9.9, found $version"
+            echo "::error file=app/__init__.py,line=3,title=Wrong version::Expected stockline 9.9.9, found $version"
             exit 1
           fi
 ```
@@ -125,10 +125,10 @@ stockline 0.1.0
 Now the same three commands show:
 
 ```text
-::error file=app/__init__.py,line=2,title=Wrong version::Expected stockline 9.9.9, found stockline 0.1.0
+::error file=app/__init__.py,line=3,title=Wrong version::Expected stockline 9.9.9, found stockline 0.2.0
 1
 ### Stockline
-Found: stockline 0.1.0
+Found: stockline 0.2.0
 ```
 
 [Back to the lesson](../summaries-and-annotations/README.md)

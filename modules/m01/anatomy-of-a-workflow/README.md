@@ -72,7 +72,7 @@ jobs:
 These lines come from one run with [act](https://github.com/nektos/act), a program that imitates GitHub Actions in containers. They are shortened, and nothing ran on GitHub:
 
 ```text
-[Anatomy/version]   | stockline 0.1.0
+[Anatomy/version]   | stockline 0.2.0
 [Anatomy/version]   Job succeeded
 [Anatomy/test   ]   | Ran 9 tests in 1.124s
 [Anatomy/test   ]   Job succeeded

@@ -27,7 +27,7 @@ Avisos são outro caso silencioso. Uma chamada que um Python futuro vai remover 
 
 ## Exemplos
 
-Este módulo usa o Stockline 0.2.0, que também aceita PostgreSQL. Copie o projeto inteiro por cima do seu, na pasta que contém os dois repositórios. No Bash:
+Este módulo usa o projeto Stockline inteiro, na versão 0.2.0: agora também os testes com PostgreSQL, as listas de pacotes e a configuração do Ruff. Copie tudo por cima do seu, na pasta que contém os dois repositórios. No Bash:
 
 ```bash
 cp -R ci-cd-study-guide/stockline/. stockline-practice

@@ -8,7 +8,7 @@ Añadir una comprobación de estilo con versión fijada que falla sin cambiar el
 
 ## Prerrequisitos
 
-[Pruebas en el pipeline](../tests-in-the-pipeline/README.es.md), con Stockline 0.2.0 ya en un commit en tu repositorio de práctica.
+[Pruebas en el pipeline](../tests-in-the-pipeline/README.es.md), con Stockline 0.2.0 completo ya en un commit en tu repositorio de práctica.
 
 ## Conceptos
 
@@ -84,7 +84,7 @@ Un job que solo juzga necesita solo leer. Si el pipeline enviara sus reparacione
 
 ## Actividad guiada
 
-Parte uno. Crea el archivo `app/report.py` con este contenido, que funciona pero tiene dos problemas:
+Primera parte. Crea el archivo `app/report.py` con este contenido, que funciona pero tiene dos problemas:
 
 ```python
 import os
@@ -96,7 +96,7 @@ def total( values ):
 
 Predice qué comando encuentra cada problema: `ruff check` o `ruff format --check`. Ejecuta los dos, después repara con los dos comandos de la columna izquierda y borra el archivo.
 
-Parte dos. El job en `practice/m03/linting-and-formatting/start/tests.yml` quedaba siempre verde, incluso con ese archivo. En la carpeta de la guía:
+Segunda parte. El job en `practice/m03/linting-and-formatting/start/tests.yml` quedaba siempre verde, incluso con ese archivo. En la carpeta de la guía:
 
 ```bash
 python practice/check.py m03/linting-and-formatting

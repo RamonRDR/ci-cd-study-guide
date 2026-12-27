@@ -25,3 +25,16 @@ Conferido localmente em 27/12/2026 no Linux, com Python 3.13:
 - O actionlint 1.7.12 e o zizmor 1.33.1 não apontam nada nos workflows corretos. O actionlint acha dois dos três erros do exercício sobre conferência local, como a aula diz.
 
 Não verificado: os workflows de exemplo não foram iniciados no GitHub, as etapas nas páginas do GitHub foram lidas na documentação e não testadas com uma conta nova, e os comandos PowerShell das aulas foram executados com o PowerShell 7 no Linux, não no Windows.
+
+## Sprint 3
+
+O Sprint 2 foi encerrado em 27/12/2026: o PR 3 entrou por squash como `6d8d395`, com os quatro checks obrigatórios verdes na `main`.
+
+Conferido localmente em 27/12/2026 no Linux:
+
+- O verificador aceita as 18 respostas e recusa os 18 inícios e os 115 defeitos plantados, 92 deles novos.
+- Os workflows de exemplo das aulas rodaram com o act 0.2.99, que imita o GitHub Actions em containers, exceto onde a aula diz o contrário. As saídas mostradas vêm dessas execuções ou dos comandos locais.
+- O Stockline 0.2.0 passa nos 9 testes com SQLite e nos 5 testes com PostgreSQL 17. Sem a trava, o teste de retiradas simultâneas falha na maioria das execuções, mas não em todas.
+- Todo pacote de `stockline/requirements` tem versão exata e hashes.
+
+Não verificado: nada destes módulos foi iniciado no GitHub. O act não imita grupos de concorrência, rulesets, as páginas de uma execução nem runners Windows, e não conseguiu concluir o envio de um artefato; essas partes vêm da documentação lida em dezembro de 2026. Os comandos PowerShell foram executados com o PowerShell 7 no Linux.

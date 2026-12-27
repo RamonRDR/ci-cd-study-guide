@@ -27,7 +27,7 @@ Warnings are another silent case. A call that a future Python will remove still 
 
 ## Examples
 
-This module uses Stockline 0.2.0, which also accepts PostgreSQL. Copy the whole project over yours, from the folder that contains the two repositories. In Bash:
+This module uses the whole Stockline project, version 0.2.0: now also the PostgreSQL tests, the lists of packages and the configuration of Ruff. Copy everything over yours, from the folder that contains the two repositories. In Bash:
 
 ```bash
 cp -R ci-cd-study-guide/stockline/. stockline-practice

@@ -8,7 +8,7 @@ Adicionar uma verificação de estilo com versão fixada que falha sem alterar o
 
 ## Pré-requisitos
 
-[Testes no pipeline](../tests-in-the-pipeline/README.pt-BR.md), com o Stockline 0.2.0 já em um commit no seu repositório de prática.
+[Testes no pipeline](../tests-in-the-pipeline/README.pt-BR.md), com o Stockline 0.2.0 inteiro já em um commit no seu repositório de prática.
 
 ## Conceitos
 

@@ -76,7 +76,7 @@ Then make the commit and send it, and open the Actions tab of the repository. Pr
 
 ```bash
 git add .gitignore app tests
-git commit -m "feat: add Stockline 0.1.0"
+git commit -m "feat: add Stockline"
 git push
 ```
 
