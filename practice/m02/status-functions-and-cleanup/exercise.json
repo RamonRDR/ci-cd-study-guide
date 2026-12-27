@@ -1,0 +1,72 @@
+{
+  "file": "smoke.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "curl -sS -f --retry 10 --retry-delay 1 --retry-connrefused http://127.0.0.1:8092/health",
+    "kill \"$(cat server.pid)\""
+  ],
+  "values": {
+    "jobs.smoke.steps.4.if": "failure() && steps.health.outcome == 'failure'",
+    "jobs.smoke.steps.5.if": "${{ !cancelled() }}",
+    "jobs.smoke.steps.6.if": "always() && steps.start.outcome == 'success'"
+  },
+  "notRun": {
+    "smoke.5": "this step runs only after a failure"
+  },
+  "startErrors": [
+    "job smoke, step 7: the command ignores its own failure",
+    "missing command: kill \"$(cat server.pid)\"",
+    "jobs.smoke.steps.4.if: expected failure() && steps.health.outcome == 'failure', found steps.health.outcome == 'failure'",
+    "jobs.smoke.steps.5.if: expected ${{ !cancelled() }}, found (nothing)",
+    "jobs.smoke.steps.6.if: expected always() && steps.start.outcome == 'success', found success()"
+  ],
+  "defects": [
+    {
+      "name": "log kept only after success",
+      "find": "        if: ${{ !cancelled() }}\n",
+      "replace": "",
+      "errors": [
+        "jobs.smoke.steps.5.if: expected ${{ !cancelled() }}, found (nothing)"
+      ]
+    },
+    {
+      "name": "condition without a status function",
+      "find": "if: failure() && steps",
+      "replace": "if: steps",
+      "errors": [
+        "jobs.smoke.steps.4.if: expected failure() && steps.health.outcome == 'failure', found steps.health.outcome == 'failure'"
+      ]
+    },
+    {
+      "name": "API left running after a failure",
+      "find": "        if: always() && steps.start.outcome == 'success'\n",
+      "replace": "",
+      "errors": [
+        "jobs.smoke.steps.6.if: expected always() && steps.start.outcome == 'success', found (nothing)"
+      ]
+    },
+    {
+      "name": "failure of the check allowed",
+      "find": "        id: health\n",
+      "replace": "        id: health\n        continue-on-error: true\n",
+      "errors": [
+        "job smoke, step 4: continue-on-error hides a failure"
+      ]
+    },
+    {
+      "name": "cleanup that ignores its own failure",
+      "find": "run: kill \"$(cat server.pid)\"",
+      "replace": "run: kill \"$(cat server.pid)\" || true",
+      "errors": [
+        "job smoke, step 7: the command ignores its own failure",
+        "missing command: kill \"$(cat server.pid)\""
+      ]
+    }
+  ]
+}

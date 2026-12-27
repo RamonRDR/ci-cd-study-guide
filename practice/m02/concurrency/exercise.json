@@ -1,0 +1,73 @@
+{
+  "file": "delivery.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m unittest discover -s tests",
+    "python -m app.server --version"
+  ],
+  "values": {
+    "concurrency.group": "${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}",
+    "concurrency.cancel-in-progress": "${{ github.event_name == 'pull_request' }}",
+    "jobs.deploy.concurrency.group": "stockline-production",
+    "jobs.deploy.concurrency.cancel-in-progress": "false",
+    "jobs.deploy.if": "github.event_name == 'push'"
+  },
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
+  "startErrors": [
+    "concurrency.group: expected ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}, found stockline",
+    "concurrency.cancel-in-progress: expected ${{ github.event_name == 'pull_request' }}, found true",
+    "jobs.deploy.concurrency.group: expected stockline-production, found (nothing)",
+    "jobs.deploy.concurrency.cancel-in-progress: expected false, found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "one group for the whole repository",
+      "find": "${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}",
+      "replace": "stockline",
+      "errors": [
+        "concurrency.group: expected ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}, found stockline"
+      ]
+    },
+    {
+      "name": "every run cancels the previous one",
+      "find": "cancel-in-progress: ${{ github.event_name == 'pull_request' }}",
+      "replace": "cancel-in-progress: true",
+      "errors": [
+        "concurrency.cancel-in-progress: expected ${{ github.event_name == 'pull_request' }}, found true"
+      ]
+    },
+    {
+      "name": "main shares one group",
+      "find": "${{ github.event_name == 'pull_request' && github.ref || github.run_id }}",
+      "replace": "${{ github.ref }}",
+      "errors": [
+        "concurrency.group: expected ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}, found ${{ github.workflow }}-${{ github.ref }}"
+      ]
+    },
+    {
+      "name": "deployment that can be interrupted",
+      "find": "cancel-in-progress: false",
+      "replace": "cancel-in-progress: true",
+      "errors": [
+        "jobs.deploy.concurrency.cancel-in-progress: expected false, found true"
+      ]
+    },
+    {
+      "name": "a different deployment group for each run",
+      "find": "group: stockline-production",
+      "replace": "group: stockline-${{ github.run_id }}",
+      "errors": [
+        "jobs.deploy.concurrency.group: expected stockline-production, found stockline-${{ github.run_id }}"
+      ]
+    }
+  ]
+}

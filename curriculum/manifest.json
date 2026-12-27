@@ -606,7 +606,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/variables-and-contexts/README.md",
             "pt-BR": "modules/m02/variables-and-contexts/README.pt-BR.md",
@@ -639,7 +639,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/expressions-and-conditions/README.md",
             "pt-BR": "modules/m02/expressions-and-conditions/README.pt-BR.md",
@@ -672,7 +672,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/step-and-job-outputs/README.md",
             "pt-BR": "modules/m02/step-and-job-outputs/README.pt-BR.md",
@@ -705,7 +705,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/job-dependencies/README.md",
             "pt-BR": "modules/m02/job-dependencies/README.pt-BR.md",
@@ -738,7 +738,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/matrix-builds/README.md",
             "pt-BR": "modules/m02/matrix-builds/README.pt-BR.md",
@@ -771,7 +771,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/timeouts-and-failures/README.md",
             "pt-BR": "modules/m02/timeouts-and-failures/README.pt-BR.md",
@@ -804,7 +804,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/concurrency/README.md",
             "pt-BR": "modules/m02/concurrency/README.pt-BR.md",
@@ -837,7 +837,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m02/status-functions-and-cleanup/README.md",
             "pt-BR": "modules/m02/status-functions-and-cleanup/README.pt-BR.md",
