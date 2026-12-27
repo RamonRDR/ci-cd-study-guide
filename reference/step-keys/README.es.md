@@ -99,7 +99,7 @@ Da valores a las entradas de una action. Los nombres válidos están en su `acti
 
 ## id
 
-Da un identificador a un paso, para que los pasos siguientes lean sus salidas y su resultado.
+Da un identificador a un paso, para que los pasos siguientes lean sus outputs y su resultado.
 
 **Sintaxis**
 

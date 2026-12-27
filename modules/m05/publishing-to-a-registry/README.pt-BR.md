@@ -93,7 +93,7 @@ O `docker login` escreve o token em um arquivo do runner, e o próprio Docker av
 
 ## Atividade guiada
 
-O arquivo `practice/m05/publishing-to-a-registry/start/image.yml` publica de outro jeito. Na pasta do guia:
+O arquivo `practice/m05/publishing-to-a-registry/start/image.yml` publica de outro jeito. O arquivo é vulnerável de propósito: não copie para um repositório antes de consertar. Na pasta do guia:
 
 ```bash
 python practice/check.py m05/publishing-to-a-registry

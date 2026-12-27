@@ -120,7 +120,7 @@ python tools/check_deployment.py http://127.0.0.1:8090 0.2.1
 
 Agora volte para `stockline:local` e verifique se ela responde 0.2.0. Antes de abrir o `/stock`, preveja o número de parafusos. Ele está certo? O que você faz a respeito?
 
-Segunda parte. Alguém da equipe escreveu um rollback "para emergências". Na pasta do guia:
+Segunda parte. Alguém da equipe escreveu um rollback "para emergências". O arquivo é vulnerável de propósito: não copie para um repositório antes de consertar. Na pasta do guia:
 
 ```bash
 python practice/check.py m07/rolling-back

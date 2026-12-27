@@ -1,4 +1,4 @@
-# This file has problems on purpose. Do not use it.
+# Bad example: a vulnerable file. An input enters a command. Repair it before you copy it to a repository.
 name: Stockline package
 description: Build the Stockline package and give its checksum
 inputs:

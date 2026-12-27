@@ -1,4 +1,4 @@
-# This file has problems on purpose. Repair it with the lesson.
+# Bad example: a vulnerable file. The token enters a command. Repair it before you copy it to a repository.
 name: Image
 on:
   push:

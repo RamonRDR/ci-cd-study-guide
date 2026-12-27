@@ -153,7 +153,7 @@ Os três jobs rodaram com act e um registro na nossa própria máquina, com o en
 ## Decisões
 
 - **De onde vem cada resposta.** O arquivo inicial preenchia a linha do commit com `$GITHUB_SHA`. Esse é o commit da execução, não o da imagem. Quando o rodamos, os três jobs ficaram verdes e a tabela mostrava um commit perfeito, enquanto o label da imagem dizia `unknown`. Agora o valor vem do label, e só a última linha o compara com a execução.
-- **O digest tem o seu próprio teste.** `[[ "$image" == *@sha256:* ]]` para o job se alguém trocar a saída de volta por uma tag. A tag é para pessoas, o digest é para máquinas.
+- **O digest tem o seu próprio teste.** `[[ "$image" == *@sha256:* ]]` para o job se alguém trocar o output de volta por uma tag. A tag é para pessoas, o digest é para máquinas.
 - **Uma tag que não se repete.** Primeiro pensamos em perguntar ao registro se `0.2.0` já existe. Mas "não existe" e "não consegui perguntar" são ambos erros, e duas execuções podem perguntar no mesmo momento. O número da execução e o da tentativa evitam a pergunta e também levam ao log.
 - **Um job separado para `trace`.** Ele começa em uma máquina limpa, sem o código e sem a imagem local. Se a imagem publicada estivesse incompleta ou inacessível para outros, só um job assim perceberia.
 

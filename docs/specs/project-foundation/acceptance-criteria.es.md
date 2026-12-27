@@ -73,7 +73,19 @@ Un elemento marcado tiene evidencia en el repositorio; los demás dependen de Gi
 - [x] AC-06.03 · El verificador acepta la respuesta de cada proyecto y desafío, y rechaza el inicio y todo defecto plantado
 - [x] AC-06.04 · Las páginas de las evaluaciones son iguales a sus datos, y 13 quizzes se demuestran con comandos
 - [x] AC-06.05 · Las pruebas fallan cuando falta una cantidad, un idioma, una respuesta o un enlace a una lección
-- [ ] AC-06.06 · actionlint y zizmor aceptan todo workflow correcto, en Ubuntu y Windows
-- [ ] AC-06.07 · CI aprobado en Ubuntu y Windows, con logs leídos
-- [ ] AC-06.08 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-06.09 · Squash autorizado y verificación de main después del merge
+- [x] AC-06.06 · actionlint y zizmor aceptan todo workflow correcto, en Ubuntu y Windows
+- [x] AC-06.07 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [x] AC-06.08 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-06.09 · Squash autorizado y verificación de main después del merge
+
+## Sprint 7
+
+- [x] AC-07.01 · Las lecciones, las respuestas y la referencia se leyeron completas en portugués, los proyectos y las evaluaciones se leyeron en inglés, y las demás páginas se leyeron por muestra
+- [x] AC-07.02 · Los tres idiomas tienen el mismo código, los mismos títulos, listas y tablas en todas las páginas publicadas, y cada diferencia restante se revisó
+- [x] AC-07.03 · El contrato, el lock externo y las rutas congeladas están definidos, y la página de handoff existe en los tres idiomas
+- [x] AC-07.04 · El consumidor de referencia rechaza versiones flotantes, enlaces, submódulos, rutas inseguras, archivos cambiados, ausentes o de más, y contenido inválido
+- [x] AC-07.05 · El consumidor no ejecuta nada del snapshot, y la vuelta al snapshot anterior está probada
+- [x] AC-07.06 · Todo ejercicio que pone texto de fuera o un secreto en un comando, o ejecuta el código de un fork con confianza, está marcado en su archivo y junto a su comando
+- [ ] AC-07.07 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [ ] AC-07.08 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-07.09 · Squash autorizado y verificación de main después del merge

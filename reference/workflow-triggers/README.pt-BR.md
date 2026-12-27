@@ -54,7 +54,7 @@ on:
 
 ## pull_request_target
 
-Inicia o workflow da branch padrão para um pull request, com acesso ao repositório. Ele existe para colocar um rótulo ou um comentário em uma contribuição.
+Inicia o workflow da branch padrão para um pull request, com acesso ao repositório. Ele existe para colocar uma etiqueta ou um comentário em uma contribuição.
 
 **Sintaxe**
 

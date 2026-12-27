@@ -93,7 +93,7 @@ En GitHub, abre el paquete desde tu perfil, en la pestaña Packages, y mira su v
 
 ## Actividad guiada
 
-El archivo `practice/m05/publishing-to-a-registry/start/image.yml` publica de otra forma. En la carpeta de la guía:
+El archivo `practice/m05/publishing-to-a-registry/start/image.yml` publica de otra forma. El archivo es vulnerable a propósito: no lo copies a un repositorio antes de corregirlo. En la carpeta de la guía:
 
 ```bash
 python practice/check.py m05/publishing-to-a-registry

@@ -77,3 +77,17 @@ Conferido localmente em 27/12/2026 no Linux:
 - Os casos das entrevistas são fictícios. Os logs vêm de execuções reais e foram encurtados; os tempos da entrevista Mid-level são inventados, e o texto diz isso.
 
 Não verificado: nenhum destes workflows foi iniciado no GitHub. Ambientes, aprovações, a ordem de uma matriz, permissões, o registry, o `runner.temp` no Windows e o Dependabot vêm da documentação lida em dezembro de 2026. Duas versões do Python e o Windows do projeto da matriz não foram vistos verdes. O verificador do projeto da imagem não percebe dois defeitos, e o enunciado diz isso. Nenhuma outra pessoa fez os projetos do início ao fim, e nenhuma pessoa externa revisou as respostas-modelo.
+
+## Sprint 7
+
+O Sprint 6 foi encerrado em 27/12/2026: o PR 7 entrou por squash como `ef3e44f`, com os quatro checks obrigatórios verdes na `main`.
+
+Conferido localmente em 27/12/2026 no Linux:
+
+- Lidos em português: as aulas e respostas do M00 ao M08 e a referência. Os exemplos de código mais longos foram cortados nesta leitura, porque os verificadores e as execuções dos sprints anteriores os cobrem. Lidos em inglês durante o Sprint 6 e terminados agora: os projetos, quizzes, desafios, perguntas e entrevistas simuladas. Lidos por amostra: cinco aulas, um projeto, um quiz e a maior parte dos desafios em espanhol, e cinco aulas em inglês.
+- Uma comparação das 142 páginas que existem em três idiomas encontrou o mesmo código, os mesmos títulos, listas e tabelas. As 16 diferenças que restam são nomes de exemplo traduzidos, páginas oficiais em outro idioma e uma palavra marcada como código. Todas foram revisadas.
+- Corrigido: quatro exercícios que colocam texto de fora ou um token em um comando não eram chamados de vulneráveis no arquivo, e cinco páginas não diziam isso ao lado do exercício. Agora um teste exige as duas marcas. As páginas em português e espanhol usam uma só palavra, "output", para os valores de etapas e jobs.
+- Os 69 links para outros guias de estudo apontam para arquivos que existem na tag publicada de cada guia.
+- O consumidor de referência aceita os arquivos congelados desta versão e recusa cada caso inválido dos testes. Ele lê o conteúdo e nunca o executa.
+
+Não verificado: os links externos de documentação foram lidos nos sprints anteriores e não foram abertos de novo. Nenhum site usa o conteúdo ainda, então ninguém o viu lá. Nenhuma pessoa seguiu o guia do início ao fim, e podem restar erros nas páginas em espanhol e inglês que não foram relidas. O ensaio no GitHub, com ambientes, aprovação e rollback, está planejado para o Sprint 9.

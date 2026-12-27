@@ -164,7 +164,7 @@ matrix.NAME
 
 ## steps.ID.outputs.NAME
 
-Lê uma saída de uma etapa anterior do mesmo job. O resultado dessa etapa está em `steps.ID.outcome`.
+Lê um output de uma etapa anterior do mesmo job. O resultado dessa etapa está em `steps.ID.outcome`.
 
 **Sintaxe**
 

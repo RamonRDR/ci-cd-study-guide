@@ -34,7 +34,7 @@ Termina con la prueba de las dos horas. En tu computadora, inicia la imagen publ
 python practice/check.py m09/versioned-image
 ```
 
-Lee la construcción, la comprobación, la etiqueta, el origen de la imagen publicada y los permisos de cada job. El archivo inicial da 6 problemas. No puede saber si la tabla dice la verdad ni si la salida tiene un digest: tu `trace` debe detener esos casos por sí mismo. Superar el verificador no demuestra que un workflow sea seguro.
+Lee la construcción, la comprobación, la etiqueta, el origen de la imagen publicada y los permisos de cada job. El archivo inicial da 6 problemas. No puede saber si la tabla dice la verdad ni si el output tiene un digest: tu `trace` debe detener esos casos por sí mismo. Superar el verificador no demuestra que un workflow sea seguro.
 
 ## Rúbrica
 

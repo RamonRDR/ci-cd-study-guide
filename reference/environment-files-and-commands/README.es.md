@@ -6,7 +6,7 @@ Archivos, variables y líneas especiales que un paso usa para hablar con GitHub.
 
 ## GITHUB_OUTPUT
 
-Tiene la ruta del archivo donde un paso escribe sus salidas, un `nombre=valor` por línea.
+Tiene la ruta del archivo donde un paso escribe sus outputs, un `nombre=valor` por línea.
 
 **Sintaxis**
 
@@ -22,7 +22,7 @@ echo "NAME=VALUE" >> "$GITHUB_OUTPUT"
   run: echo "name=stockline-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 ```
 
-**Cuidado:** Usa `>>`; un solo `>` borra lo que el paso ya escribió. En PowerShell, la ruta es `$env:GITHUB_OUTPUT`. Nunca pongas una contraseña en una salida.
+**Cuidado:** Usa `>>`; un solo `>` borra lo que el paso ya escribió. En PowerShell, la ruta es `$env:GITHUB_OUTPUT`. Nunca pongas una contraseña en un output.
 
 **Aprende:** [Outputs de steps y jobs](../../modules/m02/step-and-job-outputs/README.es.md) · [Documentación](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#setting-an-output-parameter)
 

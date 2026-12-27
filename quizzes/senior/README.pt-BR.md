@@ -6,7 +6,7 @@ Escreva suas respostas antes de abrir a página de respostas. Compare de forma e
 
 ## Questão 1
 
-`postgres` só roda quando o job `changes` diz que o código do banco mudou. Em um pull request que muda esse código, o nome da saída tem um erro de escrita, então `postgres` é pulado. Os outros dois jobs têm sucesso. A verificação obrigatória é `result`, abaixo. O que ela mostra?
+`postgres` só roda quando o job `changes` diz que o código do banco mudou. Em um pull request que muda esse código, o nome do output tem um erro de escrita, então `postgres` é pulado. Os outros dois jobs têm sucesso. A verificação obrigatória é `result`, abaixo. O que ela mostra?
 
 ```yaml
   result:

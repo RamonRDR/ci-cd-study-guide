@@ -97,7 +97,7 @@ Qualquer pessoa com acesso de escrita pode apertar o botão e escolher a branch,
 
 ## Atividade guiada
 
-O workflow `practice/m01/manual-and-scheduled-runs/start/python-check.yml` testa o Stockline com outra versão do Python. A equipe quer:
+O workflow `practice/m01/manual-and-scheduled-runs/start/python-check.yml` testa o Stockline com outra versão do Python. O arquivo é vulnerável de propósito: não copie para um repositório antes de consertar. A equipe quer:
 
 1. À mão, uma escolha entre 3.12, 3.13 e 3.14, e um texto com o motivo.
 2. Sozinho, uma vez por semana, na segunda-feira às 03:17 em Brasília (UTC-3), sem `timezone`.

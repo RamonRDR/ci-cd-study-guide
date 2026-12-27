@@ -108,7 +108,7 @@ Uma entrada é texto de fora. Dentro da action, `${{ inputs.requirements }}` esc
 
 ## Atividade guiada
 
-`practice/m08/composite-actions/start/action.yml` monta o pacote do Stockline e deveria dar o checksum dele ao job. Na pasta do guia:
+`practice/m08/composite-actions/start/action.yml` monta o pacote do Stockline e deveria dar o checksum dele ao job. O arquivo é vulnerável de propósito: não copie para um repositório antes de consertar. Na pasta do guia:
 
 ```bash
 python practice/check.py m08/composite-actions

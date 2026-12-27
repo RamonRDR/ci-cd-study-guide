@@ -44,7 +44,7 @@ VALUE != 'TEXT'
 if: vars.SHOW_VERSION == 'true'
 ```
 
-**Cuidado:** Valores de `env`, `vars` e saídas são texto, então compare com `'true'`, nunca com `true`. Sozinho, o texto `'false'` conta como verdadeiro.
+**Cuidado:** Valores de `env`, `vars` e outputs são texto, então compare com `'true'`, nunca com `true`. Sozinho, o texto `'false'` conta como verdadeiro.
 
 **Aprenda:** [Expressões e condições](../../modules/m02/expressions-and-conditions/README.pt-BR.md) · [Documentação](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#operators)
 

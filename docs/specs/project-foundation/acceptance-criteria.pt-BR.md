@@ -73,7 +73,19 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-06.03 · O verificador aceita a resposta de cada projeto e desafio, e recusa o início e todo defeito plantado
 - [x] AC-06.04 · As páginas das avaliações são iguais aos dados, e 13 quizzes são provados com comandos
 - [x] AC-06.05 · Os testes falham quando falta uma contagem, um idioma, uma resposta ou um link para uma aula
-- [ ] AC-06.06 · actionlint e zizmor aceitam todo workflow correto, no Ubuntu e no Windows
-- [ ] AC-06.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-06.08 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-06.09 · Squash autorizado e conferência da main depois do merge
+- [x] AC-06.06 · actionlint e zizmor aceitam todo workflow correto, no Ubuntu e no Windows
+- [x] AC-06.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-06.08 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-06.09 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 7
+
+- [x] AC-07.01 · As aulas, as respostas e a referência foram lidas por inteiro em português, os projetos e as avaliações foram lidos em inglês, e as outras páginas foram lidas por amostra
+- [x] AC-07.02 · Os três idiomas têm o mesmo código, os mesmos títulos, listas e tabelas em todas as páginas publicadas, e cada diferença restante foi revisada
+- [x] AC-07.03 · O contrato, o lock externo e os caminhos congelados estão definidos, e a página de handoff existe nos três idiomas
+- [x] AC-07.04 · O consumidor de referência recusa versões flutuantes, links, submódulos, caminhos inseguros, arquivos alterados, ausentes ou a mais, e conteúdo inválido
+- [x] AC-07.05 · O consumidor não executa nada do snapshot, e a volta ao snapshot anterior é testada
+- [x] AC-07.06 · Todo exercício que coloca texto de fora ou um segredo em um comando, ou executa o código de um fork com confiança, está marcado no arquivo e ao lado do comando dele
+- [ ] AC-07.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-07.08 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-07.09 · Squash autorizado e conferência da main depois do merge

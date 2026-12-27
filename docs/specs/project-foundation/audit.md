@@ -77,3 +77,17 @@ Checked locally on 2026-12-27 on Linux:
 - The cases of the interviews are fictional. Their logs come from real runs and were shortened; the times of the Mid-level mock are invented, and its text says so.
 
 Not verified: none of these workflows was started on GitHub. Environments, approvals, the order of a matrix, permissions, the registry, `runner.temp` on Windows and Dependabot come from the documentation read in December 2026. Two Python versions and Windows of the matrix project were not seen green. The checker of the image project misses two defects, and its statement says so. Nobody else has followed the projects from start to end, and no external person reviewed the model answers.
+
+## Sprint 7
+
+Sprint 6 closed on 2026-12-27: PR 7 squashed as `ef3e44f`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-27 on Linux:
+
+- Read in Portuguese: the lessons and answers of M00 to M08 and the reference. The longest code examples were cut in this reading, because the checkers and the runs of the earlier sprints cover them. Read in English during Sprint 6 and finished now: the projects, quizzes, challenges, questions and mock interviews. Read as samples: five lessons, a project, a quiz and most of the challenges in Spanish, and five lessons in English.
+- A comparison of the 142 pages that exist in three languages found the same code, headings, lists and tables. The 16 differences left are translated placeholders, official pages in another language and one word marked as code. All were reviewed.
+- Corrected: four exercises that put text from outside or a token in a command were not called vulnerable in the file, and five pages did not say it beside the exercise. A test now requires both marks. The Portuguese and Spanish pages use one word, "output", for the values of steps and jobs.
+- The 69 links to other study guides point to files that exist in the published tag of each guide.
+- The reference consumer accepts the frozen files of this version and refuses each invalid case in the tests. It reads the content and never executes it.
+
+Not verified: the external documentation links were read in the earlier sprints and were not opened again. A site does not use the content yet, so nobody saw it there. No person has followed the guide from start to end, and mistakes may remain in the Spanish and English pages that were not read again. The rehearsal on GitHub, with environments, approval and rollback, is planned for Sprint 9.

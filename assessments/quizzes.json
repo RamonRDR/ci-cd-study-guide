@@ -930,8 +930,8 @@
     "type": "choice",
     "prompt": {
       "en": "`postgres` runs only when the job `changes` says that the database code changed. In a pull request that changes it, the name of the output has a spelling error, so `postgres` is skipped. The other two jobs succeed. The required check is `result`, below. What does it show?",
-      "pt-BR": "`postgres` só roda quando o job `changes` diz que o código do banco mudou. Em um pull request que muda esse código, o nome da saída tem um erro de escrita, então `postgres` é pulado. Os outros dois jobs têm sucesso. A verificação obrigatória é `result`, abaixo. O que ela mostra?",
-      "es": "`postgres` se ejecuta solo cuando el job `changes` dice que cambió el código de la base de datos. En un pull request que lo cambia, el nombre de la salida tiene un error de escritura, así que `postgres` se omite. Los otros dos jobs tienen éxito. La comprobación obligatoria es `result`, abajo. ¿Qué muestra?"
+      "pt-BR": "`postgres` só roda quando o job `changes` diz que o código do banco mudou. Em um pull request que muda esse código, o nome do output tem um erro de escrita, então `postgres` é pulado. Os outros dois jobs têm sucesso. A verificação obrigatória é `result`, abaixo. O que ela mostra?",
+      "es": "`postgres` se ejecuta solo cuando el job `changes` dice que cambió el código de la base de datos. En un pull request que lo cambia, el nombre del output tiene un error de escritura, así que `postgres` se omite. Los otros dos jobs tienen éxito. La comprobación obligatoria es `result`, abajo. ¿Qué muestra?"
     },
     "language": "yaml",
     "code": "  result:\n    needs: [changes, test, postgres]\n    if: always()\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - name: Refuse a failure\n        if: contains(needs.*.result, 'failure')\n        run: exit 1",
