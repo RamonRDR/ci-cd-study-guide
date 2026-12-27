@@ -11,6 +11,10 @@
     "python -m unittest discover -s tests",
     "python -m app.server --version"
   ],
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
   "startErrors": [
     "job test: unknown key: timeout-minute",
     "job test: no timeout-minutes",

@@ -10,6 +10,10 @@
   "commands": [
     "python -m unittest discover -s tests"
   ],
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
   "startErrors": [
     "missing trigger: pull_request",
     "permissions are not declared",

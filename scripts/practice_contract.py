@@ -4,6 +4,8 @@
     python -m scripts.practice_contract --run    also runs the commands of each answer on a copy of Stockline
 """
 import os
+import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -12,6 +14,9 @@ from pathlib import Path
 
 from practice.check import PRACTICE, ROOT, file_errors, read_exercise
 from scripts.workflow import load, workflow_errors
+
+SHELLS = {"bash": ["bash", "--noprofile", "--norc", "-e", "-o", "pipefail", "-c"],
+          "pwsh": ["pwsh", "-NoProfile", "-Command"]}
 
 
 def names():
@@ -43,22 +48,48 @@ def contract_errors(name):
     return problems
 
 
+def fill(text, expressions):
+    """Replace each ${{ expression }} by the value that the exercise gives for it."""
+    def value(match):
+        if match[1] not in expressions:
+            raise ValueError("exercise.json gives no value for the expression: " + match[1])
+        return expressions[match[1]]
+    return re.sub(r"\$\{\{\s*(.*?)\s*\}\}", value, text)
+
+
 def run_errors(name):
-    """Run each command of the answer, as its job would, with the shell that the runner uses by default."""
-    shell = ["pwsh", "-NoProfile", "-Command"] if os.name == "nt" else ["bash", "-e", "-c"]
-    workflow = load((PRACTICE / name / "answer" / read_exercise(name)["file"]).read_text(encoding="utf-8"))
-    for job in workflow["jobs"].values():
+    """Run the commands of the answer as its jobs would, in order, on a clean copy of Stockline for each job.
+
+    exercise.json decides what can run here: "systems" (Linux by default), "expressions" (values for
+    ${{ }}) and "notRun" (job or job.position of the steps that only GitHub can run, with the reason).
+    """
+    exercise = read_exercise(name)
+    if platform.system() not in exercise.get("systems", ["Linux"]):
+        return []
+    default = "pwsh" if os.name == "nt" else "bash"
+    skipped = exercise.get("notRun", {})
+    workflow = load((PRACTICE / name / "answer" / exercise["file"]).read_text(encoding="utf-8"))
+    for job_name, job in workflow["jobs"].items():
         with tempfile.TemporaryDirectory() as folder:
-            # Every job starts on a clean machine.
             copy = shutil.copytree(ROOT / "stockline", Path(folder) / "stockline",
                                    ignore=shutil.ignore_patterns("__pycache__", "*.db"))
-            for step in job["steps"]:
-                if "run" not in step:
+            environment = dict(os.environ)
+            for variable in ("GITHUB_OUTPUT", "GITHUB_ENV", "GITHUB_STEP_SUMMARY"):
+                environment[variable] = str(Path(folder) / variable)
+                Path(environment[variable]).touch()
+            environment["RUNNER_TEMP"] = folder
+            for number, step in enumerate(job["steps"], 1):
+                if "run" not in step or job_name in skipped or "%s.%d" % (job_name, number) in skipped:
                     continue
-                result = subprocess.run(shell + [step["run"]], cwd=copy, capture_output=True, text=True,
-                                        encoding="utf-8", errors="replace", timeout=120)
+                expressions = exercise.get("expressions", {})
+                for scope in (workflow, job, step):
+                    environment.update({key: fill(value, expressions) for key, value in scope.get("env", {}).items()})
+                script = fill(step["run"], expressions)
+                result = subprocess.run(SHELLS[step.get("shell", default)] + [script],
+                                        cwd=copy / step.get("working-directory", "."), env=environment,
+                                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
                 if result.returncode:
-                    return ["%s: %r failed:\n%s" % (name, step["run"], (result.stdout + result.stderr)[-2000:])]
+                    return ["%s: %r failed:\n%s" % (name, script, (result.stdout + result.stderr)[-2000:])]
     return []
 
 

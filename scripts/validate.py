@@ -12,6 +12,8 @@ ROOT_DOCS = ("README", "AGENTS", "AUTHORS", "CHANGELOG", "CODE_OF_CONDUCT",
 SPEC_DOCS = ("constitution", "specification", "implementation-plan",
              "acceptance-criteria", "audit", "overlap-map")
 LOCALES = (".pt-BR", ".es")
+# Modules whose lessons are all published; each one also has its answers in three languages.
+PUBLISHED_MODULES = (0,)
 ADR_SLUGS = (
     "independent-guide", "localization", "dependency-policy",
     "safe-execution", "stockline-project", "assessment-model",
@@ -30,7 +32,8 @@ PRIVATE_DRIVE = re.compile(r"https://(?:drive|docs)\.google\.com/")
 def required_groups():
     for name in ROOT_DOCS:
         yield [name + ".md"] + ["docs/localized/" + name + s + ".md" for s in LOCALES]
-    for base in ["docs/roadmap", "docs/adr/README", "modules/m00/answers/README"] + [
+    for base in ["docs/roadmap", "docs/adr/README"] + [
+        "modules/m%02d/answers/README" % n for n in PUBLISHED_MODULES] + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/specs/project-foundation/contracts/README"] + [
         "docs/adr/%04d-%s" % (i, n) for i, n in enumerate(ADR_SLUGS, 1)]:
