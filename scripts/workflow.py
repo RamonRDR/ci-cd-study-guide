@@ -1,4 +1,4 @@
-"""Read a workflow file and list its problems. Standard library only; nothing is executed.
+"""Read a workflow or a composite action and list its problems. Standard library only; nothing is executed.
 
 The reader accepts the part of YAML that this guide uses: indented mappings and lists, plain and
 quoted values, [flow, lists], {} and text blocks with |. It refuses the rest instead of guessing.
@@ -13,9 +13,12 @@ JOB_KEYS = {"name", "permissions", "needs", "if", "runs-on", "snapshot", "enviro
             "services", "uses", "with", "secrets"}
 STEP_KEYS = {"id", "if", "name", "uses", "run", "working-directory", "shell", "with", "env", "continue-on-error",
              "timeout-minutes", "background", "wait", "wait-all", "cancel", "parallel"}
+# A job that calls a reusable workflow accepts only these keys, and a composite action has its own.
+CALL_KEYS = {"name", "uses", "with", "secrets", "strategy", "needs", "if", "concurrency", "cache-mode", "permissions"}
+ACTION_KEYS = {"name", "author", "description", "inputs", "outputs", "runs", "branding"}
 ACTIONS = ("uses", "run", "wait", "wait-all", "cancel", "parallel")
 IMAGE = re.compile(r"[a-z0-9./_-]+:[A-Za-z0-9._-]+@sha256:[0-9a-f]{64}")
-OUTSIDE = re.compile(r"\b(?:github\.event\.[\w.]+|github\.head_ref|github\.ref_name|secrets\.\w+)")
+OUTSIDE = re.compile(r"\b(?:github\.event\.[\w.]+|github\.head_ref|github\.ref_name|inputs\.[\w-]+|secrets\.\w+)")
 # These triggers run with the permissions and the secrets of the repository, even for a fork.
 TRUSTED_TRIGGERS = ("pull_request_target", "workflow_run")
 PROPOSED = re.compile(r"github\.(?:event\.(?:pull_request|workflow_run)\.(?:head|merge)|head_ref)|refs/pull/")
@@ -247,10 +250,28 @@ def step_errors(step, where):
     return errors + outside_errors(step, where)
 
 
+def call_errors(where, job, jobs):
+    """A job that calls a reusable workflow: the time limit and the runner belong to the called file."""
+    errors = ["%s: this key does not work together with uses: %s" % (where, key) for key in job if key not in CALL_KEYS]
+    called = job["uses"]
+    if not (isinstance(called, str) and (called.startswith("./") or PINNED.fullmatch(called))):
+        errors.append("%s: reusable workflow without a full commit SHA: %s" % (where, called))
+    if job.get("secrets") == "inherit":
+        errors.append(where + ": secrets: inherit gives every secret")
+    return errors + need_errors(where, job, jobs)
+
+
+def need_errors(where, job, jobs):
+    return ["%s: needs a job that does not exist: %s" % (where, needed)
+            for needed in names(job.get("needs", [])) if needed not in jobs]
+
+
 def job_errors(name, job, jobs):
     where = "job " + name
     if not isinstance(job, dict):
         return [where + ": a job must be a mapping"]
+    if "uses" in job:
+        return call_errors(where, job, jobs)
     errors = ["%s: unknown key: %s" % (where, key) for key in job if key not in JOB_KEYS]
     if not job.get("runs-on"):
         errors.append(where + ": no runs-on")
@@ -259,8 +280,7 @@ def job_errors(name, job, jobs):
         errors.append(where + ": no timeout-minutes")
     elif not (isinstance(timeout, str) and re.fullmatch(r"[1-9][0-9]{0,2}", timeout)):
         errors.append(where + ": timeout-minutes must be a whole number of minutes")
-    errors.extend("%s: needs a job that does not exist: %s" % (where, needed)
-                  for needed in names(job.get("needs", [])) if needed not in jobs)
+    errors.extend(need_errors(where, job, jobs))
     if job.get("continue-on-error") == "true":
         errors.append(where + ": continue-on-error hides a failure")
     errors.extend(image_errors(job, where))
@@ -289,6 +309,22 @@ def command_errors(command, jobs):
     return [] if found else ["missing command: " + command]
 
 
+def action_errors(action, exercise):
+    """A composite action has no triggers and no permissions: it receives those of the job that uses it."""
+    errors = ["unknown key: " + key for key in action if key not in ACTION_KEYS]
+    errors.extend("missing key: " + key for key in ("name", "description") if not action.get(key))
+    runs = action["runs"]
+    if not isinstance(runs, dict) or runs.get("using") != "composite" or not isinstance(runs.get("steps"), list):
+        return errors + ["runs: expected using: composite and a list of steps"]
+    for number, step in enumerate(runs["steps"], 1):
+        errors.extend(step_errors(step, "action, step %d" % number))
+        if isinstance(step, dict) and "run" in step and not step.get("shell"):
+            errors.append("action, step %d: a run of an action needs a shell" % number)
+    written = [line for step in runs["steps"] if isinstance(step, dict) for line in commands(step)]
+    errors.extend("missing command: " + command for command in exercise.get("commands", ()) if command not in written)
+    return errors + value_errors(action, exercise.get("values", {}))
+
+
 def workflow_errors(text, exercise=None):
     """List the problems of a workflow. An exercise adds triggers, commands, permissions and exact values."""
     exercise = exercise or {}
@@ -296,6 +332,8 @@ def workflow_errors(text, exercise=None):
         workflow = load(text)
     except Unreadable as error:
         return [str(error)]
+    if "runs" in workflow:
+        return action_errors(workflow, exercise)
     errors = ["unknown key: " + key for key in workflow if key not in WORKFLOW_KEYS]
     triggers = names(workflow.get("on", []))
     if not triggers:

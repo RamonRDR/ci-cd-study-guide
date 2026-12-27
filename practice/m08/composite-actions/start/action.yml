@@ -1,0 +1,24 @@
+# This file has problems on purpose. Do not use it.
+name: Stockline package
+description: Build the Stockline package and give its checksum
+inputs:
+  python-version:
+    description: Python that builds the package
+    required: true
+outputs:
+  checksum:
+    description: SHA-256 of dist/stockline.pyz
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Build the package
+      id: build
+      run: |
+        python tools/package.py
+        echo "checksum=$(cut -d ' ' -f 1 dist/SHA256SUMS)" >> "$GITHUB_OUTPUT"
+    - name: Show what was built
+      shell: bash
+      run: echo "Asked for Python ${{ inputs.python-version }}, built with $(python --version)"

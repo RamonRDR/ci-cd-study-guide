@@ -1,0 +1,94 @@
+{
+  "file": "action.yml",
+  "commands": [
+    "python tools/package.py"
+  ],
+  "values": {
+    "inputs.python-version.default": "3.12",
+    "outputs.checksum.value": "${{ steps.build.outputs.checksum }}",
+    "runs.steps.0.with.python-version": "${{ inputs.python-version }}",
+    "runs.steps.1.id": "build",
+    "runs.steps.2.env.ASKED": "${{ inputs.python-version }}"
+  },
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
+  "expressions": {
+    "inputs.python-version": "3.12"
+  },
+  "startErrors": [
+    "action, step 1: action without a full commit SHA: actions/setup-python@v7",
+    "action, step 2: a run of an action needs a shell",
+    "action, step 3: text from outside inside the command: inputs.python-version",
+    "inputs.python-version.default: expected 3.12, found (nothing)",
+    "outputs.checksum.value: expected ${{ steps.build.outputs.checksum }}, found (nothing)",
+    "runs.steps.2.env.ASKED: expected ${{ inputs.python-version }}, found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "a step without a shell",
+      "find": "      id: build\n      shell: bash\n",
+      "replace": "      id: build\n",
+      "errors": [
+        "action, step 2: a run of an action needs a shell"
+      ]
+    },
+    {
+      "name": "the output reads a step that does not exist",
+      "find": "steps.build.outputs",
+      "replace": "steps.package.outputs",
+      "errors": [
+        "outputs.checksum.value: expected ${{ steps.build.outputs.checksum }}, found ${{ steps.package.outputs.checksum }}"
+      ]
+    },
+    {
+      "name": "the step that gives the output lost its id",
+      "find": "      id: build\n",
+      "replace": "",
+      "errors": [
+        "runs.steps.1.id: expected build, found (nothing)"
+      ]
+    },
+    {
+      "name": "the input is written inside the command",
+      "find": "Asked for Python $ASKED",
+      "replace": "Asked for Python ${{ inputs.python-version }}",
+      "errors": [
+        "action, step 3: text from outside inside the command: inputs.python-version"
+      ]
+    },
+    {
+      "name": "the input exists and nothing uses it",
+      "find": "        python-version: ${{ inputs.python-version }}\n",
+      "replace": "        python-version: \"3.12\"\n",
+      "errors": [
+        "runs.steps.0.with.python-version: expected ${{ inputs.python-version }}, found 3.12"
+      ]
+    },
+    {
+      "name": "no default",
+      "find": "    default: \"3.12\"\n",
+      "replace": "    required: true\n",
+      "errors": [
+        "inputs.python-version.default: expected 3.12, found (nothing)"
+      ]
+    },
+    {
+      "name": "permissions, as in a workflow",
+      "find": "runs:\n",
+      "replace": "permissions:\n  contents: read\nruns:\n",
+      "errors": [
+        "unknown key: permissions"
+      ]
+    },
+    {
+      "name": "action by tag",
+      "find": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "replace": "actions/setup-python@v7",
+      "errors": [
+        "action, step 1: action without a full commit SHA: actions/setup-python@v7"
+      ]
+    }
+  ]
+}

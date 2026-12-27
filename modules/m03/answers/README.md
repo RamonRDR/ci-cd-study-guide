@@ -26,7 +26,7 @@ Found 1 error.
 
 unformatted: File would be reformatted
  --> app/report.py:4:11
-1 file would be reformatted, 9 files already formatted
+1 file would be reformatted, 10 files already formatted
 ```
 
 Part two. `ruff check --fix` and `ruff format` corrected the copy on the runner and ended with code 0. The branch still had the two problems, and nobody was warned. Use the two commands of the right column.

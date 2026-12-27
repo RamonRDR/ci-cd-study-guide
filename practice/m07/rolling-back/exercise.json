@@ -1,0 +1,84 @@
+{
+  "file": "rollback.yml",
+  "triggers": [
+    "workflow_dispatch"
+  ],
+  "permissions": {
+    "contents": "read",
+    "packages": "read"
+  },
+  "commands": [
+    "python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\""
+  ],
+  "values": {
+    "on.workflow_dispatch.inputs.version.required": "true",
+    "jobs.request.steps.0.run": "[[ \"$DIGEST\" =~ ^sha256:[0-9a-f]{64}$ ]]",
+    "jobs.production.needs": "request",
+    "jobs.production.environment": "production",
+    "jobs.production.concurrency.group": "stockline-production"
+  },
+  "expressions": {
+    "inputs.digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "inputs.version": "0.2.0"
+  },
+  "notRun": {
+    "production": "needs a published image, and deployment_smoke makes the same rollback"
+  },
+  "startErrors": [
+    "job request, step 1: text from outside inside the command: inputs.digest",
+    "missing command: python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\"",
+    "jobs.request.steps.0.run: expected [[ \"$DIGEST\" =~ ^sha256:[0-9a-f]{64}$ ]], found echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}@${{ inputs.digest }}\" >> \"$GITHUB_OUTPUT\"",
+    "jobs.production.environment: expected production, found (nothing)",
+    "jobs.production.concurrency.group: expected stockline-production, found rollback"
+  ],
+  "defects": [
+    {
+      "name": "any text is accepted as a digest",
+      "find": "      - name: Accept only sha256 and 64 characters\n        env:\n          DIGEST: ${{ inputs.digest }}\n        run: |\n          [[ \"$DIGEST\" =~ ^sha256:[0-9a-f]{64}$ ]]\n",
+      "replace": "",
+      "errors": [
+        "jobs.request.steps.0.run: expected [[ \"$DIGEST\" =~ ^sha256:[0-9a-f]{64}$ ]], found echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}@$DIGEST\" >> \"$GITHUB_OUTPUT\""
+      ]
+    },
+    {
+      "name": "a digest inside a longer text is accepted",
+      "find": "=~ ^sha256:[0-9a-f]{64}$ ]]",
+      "replace": "=~ sha256:[0-9a-f]{64} ]]",
+      "errors": [
+        "jobs.request.steps.0.run: expected [[ \"$DIGEST\" =~ ^sha256:[0-9a-f]{64}$ ]], found [[ \"$DIGEST\" =~ sha256:[0-9a-f]{64} ]]"
+      ]
+    },
+    {
+      "name": "the input goes straight into the command",
+      "find": "@$DIGEST\" >>",
+      "replace": "@${{ inputs.digest }}\" >>",
+      "errors": [
+        "job request, step 2: text from outside inside the command: inputs.digest"
+      ]
+    },
+    {
+      "name": "a rollback without approval",
+      "find": "    environment: production\n",
+      "replace": "",
+      "errors": [
+        "jobs.production.environment: expected production, found (nothing)"
+      ]
+    },
+    {
+      "name": "a rollback and a deployment can run together",
+      "find": "group: stockline-production",
+      "replace": "group: rollback",
+      "errors": [
+        "jobs.production.concurrency.group: expected stockline-production, found rollback"
+      ]
+    },
+    {
+      "name": "nobody proves that the service works again",
+      "find": "      - name: Check it from outside\n        env:\n          VERSION: ${{ inputs.version }}\n        run: python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\"\n",
+      "replace": "",
+      "errors": [
+        "missing command: python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\""
+      ]
+    }
+  ]
+}

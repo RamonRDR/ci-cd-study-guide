@@ -9,8 +9,8 @@ Cada sprint es un PR, con su propia revisión y autorización de squash.
 | 1 | Fundación, CI, currículo planificado, Stockline 0.1.0 y mapa de superposición | Completado |
 | 2 | M00 y el verificador de workflows con defectos | Completado |
 | 3 | M01, M02 y M03 | Completado |
-| 4 | M04, M05 y M06 | En curso |
-| 5 | M07, M08 y M10 | Planificado |
+| 4 | M04, M05 y M06 | Completado |
+| 5 | M07, M08 y M10 | En curso |
 | 6 | Proyectos de M09 y evaluaciones de M11 | Planificado |
 | 7 | QA final del currículo y contrato de integración | Planificado |
 | 8 | Identidad visual y README | Planificado |

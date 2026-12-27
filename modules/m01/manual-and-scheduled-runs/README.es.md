@@ -111,13 +111,14 @@ python practice/check.py m01/manual-and-scheduled-runs
 
 ```text
 Checking practice/m01/manual-and-scheduled-runs/start/python-check.yml
+problem: job test, step 3: text from outside inside the command: inputs.reason
 problem: missing command: echo "Reason: $REASON"
 problem: on.workflow_dispatch.inputs.python.type: expected choice, found string
 problem: on.workflow_dispatch.inputs.python.options: expected ["3.12", "3.13", "3.14"], found (nothing)
 problem: on.schedule.0.cron: expected 17 6 * * 1, found 17 3 * * *
 problem: jobs.test.steps.1.with.python-version: expected ${{ inputs.python || '3.12' }}, found ${{ inputs.python }}
 problem: jobs.test.steps.2.env.REASON: expected ${{ inputs.reason || 'scheduled run' }}, found (nothing)
-Result: 6 problem(s).
+Result: 7 problem(s).
 ```
 
 Repáralo. Compara con la [respuesta](../answers/README.es.md#ejecuciones-manuales-y-programadas).

@@ -1,0 +1,102 @@
+{
+  "file": "compatibility.yml",
+  "triggers": [
+    "push",
+    "pull_request",
+    "schedule"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -W error -m unittest discover -s tests",
+    "python tools/package.py"
+  ],
+  "values": {
+    "on.push.branches": [
+      "main"
+    ],
+    "on.schedule.0.cron": "17 6 * * 1",
+    "concurrency.group": "${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}",
+    "concurrency.cancel-in-progress": "${{ github.event_name == 'pull_request' }}",
+    "jobs.test.strategy.matrix.os": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "jobs.test.strategy.matrix.python": [
+      "3.12",
+      "3.13",
+      "3.14"
+    ],
+    "jobs.test.steps.4.with.retention-days": "7"
+  },
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
+  "startErrors": [
+    "on.push.branches: expected [\"main\"], found (nothing)",
+    "on.schedule.0.cron: expected 17 6 * * 1, found 0 * * * *",
+    "concurrency.group: expected ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}, found (nothing)",
+    "concurrency.cancel-in-progress: expected ${{ github.event_name == 'pull_request' }}, found (nothing)",
+    "jobs.test.steps.4.with.retention-days: expected 7, found 90"
+  ],
+  "defects": [
+    {
+      "name": "each commit of a pull request runs twice",
+      "find": "  push:\n    branches: [main]\n",
+      "replace": "  push:\n",
+      "errors": [
+        "on.push.branches: expected [\"main\"], found (nothing)"
+      ]
+    },
+    {
+      "name": "every hour",
+      "find": "17 6 * * 1",
+      "replace": "17 * * * *",
+      "errors": [
+        "on.schedule.0.cron: expected 17 6 * * 1, found 17 * * * *"
+      ]
+    },
+    {
+      "name": "cancels the runs of main too",
+      "find": "cancel-in-progress: ${{ github.event_name == 'pull_request' }}",
+      "replace": "cancel-in-progress: true",
+      "errors": [
+        "concurrency.cancel-in-progress: expected ${{ github.event_name == 'pull_request' }}, found true"
+      ]
+    },
+    {
+      "name": "saves money by removing Windows",
+      "find": "[ubuntu-latest, windows-latest]",
+      "replace": "[ubuntu-latest]",
+      "errors": [
+        "jobs.test.strategy.matrix.os: expected [\"ubuntu-latest\", \"windows-latest\"], found [\"ubuntu-latest\"]"
+      ]
+    },
+    {
+      "name": "saves money by removing a version",
+      "find": "[\"3.12\", \"3.13\", \"3.14\"]",
+      "replace": "[\"3.12\"]",
+      "errors": [
+        "jobs.test.strategy.matrix.python: expected [\"3.12\", \"3.13\", \"3.14\"], found [\"3.12\"]"
+      ]
+    },
+    {
+      "name": "the package is kept for the longest time",
+      "find": "retention-days: 7",
+      "replace": "retention-days: 90",
+      "errors": [
+        "jobs.test.steps.4.with.retention-days: expected 7, found 90"
+      ]
+    },
+    {
+      "name": "saves time by not testing",
+      "find": "python -W error -m unittest discover -s tests",
+      "replace": "python -m app.server --version",
+      "errors": [
+        "missing command: python -W error -m unittest discover -s tests"
+      ]
+    }
+  ]
+}

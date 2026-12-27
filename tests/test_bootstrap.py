@@ -113,6 +113,8 @@ class BootstrapTests(unittest.TestCase):
                          "scripts/postgres_smoke.py", "tests/test_postgres_smoke.py",
                          "scripts/image_smoke.py", "tests/test_image_smoke.py", "stockline/tools/package.py",
                          "stockline/tools/check_release.py", "tests/test_check_release.py",
+                         "scripts/deployment_smoke.py", "stockline/tools/check_deployment.py",
+                         "tests/test_check_deployment.py", "tests/test_reference.py",
                          "practice/check.py", "tests/test_practice.py", "tests/test_lessons.py",
                          "stockline/app/stock.py", "stockline/app/server.py",
                          "stockline/tests/test_stock.py", "stockline/tests/test_server.py",

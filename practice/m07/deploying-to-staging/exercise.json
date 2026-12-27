@@ -1,0 +1,87 @@
+{
+  "file": "image.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "commands": [
+    "docker compose up --detach --wait --wait-timeout 60"
+  ],
+  "values": {
+    "permissions": {
+      "contents": "read"
+    },
+    "jobs.publish.outputs.image": "${{ steps.digest.outputs.image }}",
+    "jobs.staging.needs": "publish",
+    "jobs.staging.permissions": {
+      "contents": "read",
+      "packages": "read"
+    },
+    "jobs.staging.environment": "staging",
+    "jobs.staging.env.STOCKLINE_IMAGE": "${{ needs.publish.outputs.image }}",
+    "jobs.staging.steps.5.if": "always()"
+  },
+  "notRun": {
+    "image": "needs Docker, and image_smoke builds and tests the same image",
+    "publish": "would publish an image",
+    "staging": "needs the published image, and deployment_smoke makes the same deployment"
+  },
+  "startErrors": [
+    "missing command: docker compose up --detach --wait --wait-timeout 60",
+    "jobs.publish.outputs.image: expected ${{ steps.digest.outputs.image }}, found (nothing)",
+    "jobs.staging.permissions: expected {\"contents\": \"read\", \"packages\": \"read\"}, found {\"contents\": \"read\", \"packages\": \"write\"}",
+    "jobs.staging.environment: expected staging, found (nothing)",
+    "jobs.staging.env.STOCKLINE_IMAGE: expected ${{ needs.publish.outputs.image }}, found ghcr.io/ana/stockline-practice:main",
+    "jobs.staging.steps.5.if: expected always(), found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "the tag main can point to another image",
+      "find": "  staging:\n    needs: publish\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    permissions:\n      contents: read\n      packages: read\n    environment: staging\n    concurrency:\n      group: stockline-staging\n      cancel-in-progress: false\n    env:\n      STOCKLINE_IMAGE: ${{ needs.publish.outputs.image }}",
+      "replace": "  staging:\n    needs: publish\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    permissions:\n      contents: read\n      packages: read\n    environment: staging\n    concurrency:\n      group: stockline-staging\n      cancel-in-progress: false\n    env:\n      STOCKLINE_IMAGE: ghcr.io/ana/stockline-practice:main",
+      "errors": [
+        "jobs.staging.env.STOCKLINE_IMAGE: expected ${{ needs.publish.outputs.image }}, found ghcr.io/ana/stockline-practice:main"
+      ]
+    },
+    {
+      "name": "the digest never leaves its job",
+      "find": "    outputs:\n      image: ${{ steps.digest.outputs.image }}\n",
+      "replace": "",
+      "errors": [
+        "jobs.publish.outputs.image: expected ${{ steps.digest.outputs.image }}, found (nothing)"
+      ]
+    },
+    {
+      "name": "the deployment does not wait for the health",
+      "find": " --wait --wait-timeout 60",
+      "replace": "",
+      "errors": [
+        "missing command: docker compose up --detach --wait --wait-timeout 60"
+      ]
+    },
+    {
+      "name": "the job can publish images",
+      "find": "      packages: read",
+      "replace": "      packages: write",
+      "errors": [
+        "jobs.staging.permissions: expected {\"contents\": \"read\", \"packages\": \"read\"}, found {\"contents\": \"read\", \"packages\": \"write\"}"
+      ]
+    },
+    {
+      "name": "GitHub does not record a deployment",
+      "find": "    environment: staging\n",
+      "replace": "",
+      "errors": [
+        "jobs.staging.environment: expected staging, found (nothing)"
+      ]
+    },
+    {
+      "name": "a failure leaves the container behind",
+      "find": "  staging:\n    needs: publish\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    permissions:\n      contents: read\n      packages: read\n    environment: staging\n    concurrency:\n      group: stockline-staging\n      cancel-in-progress: false\n    env:\n      STOCKLINE_IMAGE: ${{ needs.publish.outputs.image }}\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n      - name: Log in to the registry\n        env:\n          TOKEN: ${{ github.token }}\n        run: echo \"$TOKEN\" | docker login ghcr.io --username \"$GITHUB_ACTOR\" --password-stdin\n      - name: Put the image to run\n        run: docker compose up --detach --wait --wait-timeout 60\n      - name: Record what is running\n        run: |\n          container=\"$(docker compose ps --quiet api)\"\n          image=\"$(docker inspect --format '{{.Config.Image}}' \"$container\")\"\n          commit=\"$(docker inspect --format '{{index .Config.Labels \"org.opencontainers.image.revision\"}}' \"$container\")\"\n          version=\"$(curl -sS -f http://127.0.0.1:8090/version)\"\n          echo \"### Running in staging\" >> \"$GITHUB_STEP_SUMMARY\"\n          echo \"- Image: $image\" >> \"$GITHUB_STEP_SUMMARY\"\n          echo \"- Commit: $commit\" >> \"$GITHUB_STEP_SUMMARY\"\n          echo \"- Version: $version\" >> \"$GITHUB_STEP_SUMMARY\"\n      - name: Show the log of the container\n        if: failure()\n        run: docker compose logs\n      - name: Remove the container and its data\n        if: always()\n",
+      "replace": "  staging:\n    needs: publish\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    permissions:\n      contents: read\n      packages: read\n    environment: staging\n    concurrency:\n      group: stockline-staging\n      cancel-in-progress: false\n    env:\n      STOCKLINE_IMAGE: ${{ needs.publish.outputs.image }}\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n      - name: Log in to the registry\n        env:\n          TOKEN: ${{ github.token }}\n        run: echo \"$TOKEN\" | docker login ghcr.io --username \"$GITHUB_ACTOR\" --password-stdin\n      - name: Put the image to run\n        run: docker compose up --detach --wait --wait-timeout 60\n      - name: Record what is running\n        run: |\n          container=\"$(docker compose ps --quiet api)\"\n          image=\"$(docker inspect --format '{{.Config.Image}}' \"$container\")\"\n          commit=\"$(docker inspect --format '{{index .Config.Labels \"org.opencontainers.image.revision\"}}' \"$container\")\"\n          version=\"$(curl -sS -f http://127.0.0.1:8090/version)\"\n          echo \"### Running in staging\" >> \"$GITHUB_STEP_SUMMARY\"\n          echo \"- Image: $image\" >> \"$GITHUB_STEP_SUMMARY\"\n          echo \"- Commit: $commit\" >> \"$GITHUB_STEP_SUMMARY\"\n          echo \"- Version: $version\" >> \"$GITHUB_STEP_SUMMARY\"\n      - name: Show the log of the container\n        if: failure()\n        run: docker compose logs\n      - name: Remove the container and its data\n",
+      "errors": [
+        "jobs.staging.steps.5.if: expected always(), found (nothing)"
+      ]
+    }
+  ]
+}

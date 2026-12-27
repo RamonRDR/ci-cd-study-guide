@@ -1,0 +1,100 @@
+{
+  "file": "image.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "commands": [
+    "python3 -W error -m unittest discover -s tests"
+  ],
+  "values": {
+    "on.workflow_dispatch": null,
+    "on.push.branches": [
+      "main",
+      "hotfix/*"
+    ],
+    "jobs.image.steps.1.if": null,
+    "jobs.publish.if": "github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/hotfix/')",
+    "jobs.publish.steps.4.if": "github.ref == 'refs/heads/main'",
+    "jobs.staging.steps.3.if": null,
+    "jobs.production.needs": [
+      "image",
+      "publish",
+      "staging"
+    ],
+    "jobs.production.environment": "production",
+    "jobs.production.steps.3.if": null
+  },
+  "notRun": {
+    "image.4": "needs Docker, and image_smoke builds and tests the same image",
+    "image.5": "needs Docker, and image_smoke builds and tests the same image",
+    "image.6": "needs Docker, and image_smoke builds and tests the same image",
+    "image.7": "needs Docker, and image_smoke builds and tests the same image",
+    "image.8": "needs Docker, and image_smoke builds and tests the same image",
+    "image.9": "needs Docker, and image_smoke builds and tests the same image",
+    "image.10": "needs Docker, and image_smoke builds and tests the same image",
+    "publish": "would publish an image",
+    "staging": "needs the published image, and deployment_smoke makes the same deployment",
+    "production": "needs the published image, and deployment_smoke makes the same deployment"
+  },
+  "expressions": {},
+  "startErrors": [
+    "on.workflow_dispatch: expected (nothing), found {\"inputs\": {\"hurry\": {\"description\": \"Skip what takes time\", \"type\": \"boolean\"}}}",
+    "jobs.image.steps.1.if: expected (nothing), found ${{ !inputs.hurry }}",
+    "jobs.publish.if: expected github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/hotfix/'), found (nothing)",
+    "jobs.publish.steps.4.if: expected github.ref == 'refs/heads/main', found (nothing)",
+    "jobs.staging.steps.3.if: expected (nothing), found ${{ !inputs.hurry }}",
+    "jobs.production.needs: expected [\"image\", \"publish\", \"staging\"], found [\"image\", \"publish\"]",
+    "jobs.production.environment: expected production, found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "the tests are missing",
+      "find": "      - name: Run the tests\n        run: python3 -W error -m unittest discover -s tests\n",
+      "replace": "",
+      "errors": [
+        "missing command: python3 -W error -m unittest discover -s tests"
+      ]
+    },
+    {
+      "name": "any branch can publish",
+      "find": "    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/hotfix/')\n",
+      "replace": "",
+      "errors": [
+        "jobs.publish.if: expected github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/hotfix/'), found (nothing)"
+      ]
+    },
+    {
+      "name": "the tag main points to the urgent fix",
+      "find": "      - name: Move the tag main\n        if: github.ref == 'refs/heads/main'\n",
+      "replace": "      - name: Move the tag main\n",
+      "errors": [
+        "jobs.publish.steps.4.if: expected github.ref == 'refs/heads/main', found (nothing)"
+      ]
+    },
+    {
+      "name": "production does not wait for staging",
+      "find": "needs: [image, publish, staging]",
+      "replace": "needs: [image, publish]",
+      "errors": [
+        "jobs.production.needs: expected [\"image\", \"publish\", \"staging\"], found [\"image\", \"publish\"]"
+      ]
+    },
+    {
+      "name": "production without approval",
+      "find": "    environment: production\n",
+      "replace": "",
+      "errors": [
+        "jobs.production.environment: expected production, found (nothing)"
+      ]
+    },
+    {
+      "name": "the branch of the urgent fix starts nothing",
+      "find": "branches: [main, \"hotfix/*\"]",
+      "replace": "branches: [main]",
+      "errors": [
+        "on.push.branches: expected [\"main\", \"hotfix/*\"], found [\"main\"]"
+      ]
+    }
+  ]
+}

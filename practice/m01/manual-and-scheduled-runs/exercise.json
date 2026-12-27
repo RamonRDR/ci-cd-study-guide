@@ -26,6 +26,7 @@
     "inputs.reason || 'scheduled run'": "scheduled run"
   },
   "startErrors": [
+    "job test, step 3: text from outside inside the command: inputs.reason",
     "missing command: echo \"Reason: $REASON\"",
     "on.workflow_dispatch.inputs.python.type: expected choice, found string",
     "on.workflow_dispatch.inputs.python.options: expected [\"3.12\", \"3.13\", \"3.14\"], found (nothing)",
@@ -71,6 +72,7 @@
       "find": "echo \"Reason: $REASON\"",
       "replace": "echo \"Reason: ${{ inputs.reason }}\"",
       "errors": [
+        "job test, step 3: text from outside inside the command: inputs.reason",
         "missing command: echo \"Reason: $REASON\""
       ]
     },

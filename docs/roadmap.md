@@ -9,8 +9,8 @@ Each sprint is one PR with its own review and squash authorization.
 | 1 | Foundation, CI, planned curriculum, Stockline 0.1.0 and overlap map | Done |
 | 2 | M00 and the checker for broken workflows | Done |
 | 3 | M01, M02 and M03 | Done |
-| 4 | M04, M05 and M06 | In progress |
-| 5 | M07, M08 and M10 | Planned |
+| 4 | M04, M05 and M06 | Done |
+| 5 | M07, M08 and M10 | In progress |
 | 6 | M09 projects and M11 assessments | Planned |
 | 7 | Final curriculum QA and integration contract | Planned |
 | 8 | Visual identity and README | Planned |

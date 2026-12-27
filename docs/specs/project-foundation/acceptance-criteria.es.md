@@ -47,8 +47,21 @@ Un elemento marcado tiene evidencia en el repositorio; los demás dependen de Gi
 - [x] AC-04.02 · Toda salida mostrada se observó en Linux o en una imitación local de GitHub Actions, y cada límite de la verificación está escrito en la lección
 - [x] AC-04.03 · El verificador acepta cada respuesta, rechaza el inicio y todo defecto plantado, y rechaza texto externo en comandos
 - [x] AC-04.04 · El paquete de Stockline tiene el mismo checksum en las lecciones y en las pruebas, y su imagen queda sana y responde desde fuera
-- [ ] AC-04.05 · actionlint y zizmor aceptan todo workflow correcto, en Ubuntu y Windows
-- [ ] AC-04.06 · Los comandos de cada respuesta pasan en Ubuntu, y en Windows cuando el ejercicio lo pide
-- [ ] AC-04.07 · CI aprobado en Ubuntu y Windows, con logs leídos
-- [ ] AC-04.08 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-04.09 · Squash autorizado y verificación de main después del merge
+- [x] AC-04.05 · actionlint y zizmor aceptan todo workflow correcto, en Ubuntu y Windows
+- [x] AC-04.06 · Los comandos de cada respuesta pasan en Ubuntu, y en Windows cuando el ejercicio lo pide
+- [x] AC-04.07 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [x] AC-04.08 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-04.09 · Squash autorizado y verificación de main después del merge
+
+## Sprint 5
+
+- [x] AC-05.01 · Quince lecciones de M07 y M08 en tres idiomas, con el mismo código, respuestas y navegación
+- [x] AC-05.02 · La referencia tiene 12 categorías y 100 registros con los mismos campos y código en tres idiomas, cada uno con su lección y su página oficial
+- [x] AC-05.03 · Toda salida mostrada se observó en Linux o en una imitación local de GitHub Actions, y cada límite de la verificación está escrito en la lección
+- [x] AC-05.04 · El verificador acepta cada respuesta y rechaza el inicio y todo defecto plantado, también en actions compuestas y llamadas a workflows reutilizables
+- [x] AC-05.05 · Despliegue, versión mala y rollback probados con Compose
+- [ ] AC-05.06 · actionlint y zizmor aceptan todo workflow correcto, en Ubuntu y Windows
+- [ ] AC-05.07 · Los comandos de cada respuesta pasan en Ubuntu, y en Windows cuando el ejercicio lo pide
+- [ ] AC-05.08 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [ ] AC-05.09 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-05.10 · Squash autorizado y verificación de main después del merge

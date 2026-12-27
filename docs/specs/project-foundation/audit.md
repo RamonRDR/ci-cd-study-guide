@@ -51,3 +51,16 @@ Checked locally on 2026-12-27 on Linux:
 - The changelog says that a SQLite file of 0.1.0 works with 0.2.0. That was tried with both versions.
 
 Not verified: nothing of these modules was started on GitHub. Forks, Dependabot, the lockfile extension, the signature and its verification, the publication in `ghcr.io`, a real release, immutable releases, tag rulesets and concurrency groups come from the documentation and the source code read in December 2026. The PowerShell commands were run with PowerShell 7 on Linux.
+
+## Sprint 5
+
+Sprint 4 closed on 2026-12-27: PR 5 squashed as `9190f8a`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-27 on Linux:
+
+- The checker accepts the 40 answers and rejects the 40 starts and the 241 planted defects, 51 of them new.
+- `scripts/deployment_smoke.py` deployed Stockline with Compose, deployed a version that was healthy and useless, refused it with the check, rolled back and found the data of before.
+- The workflows of the lessons ran with act 0.2.99, except where the lesson says otherwise. The registry of GitHub was replaced by a local one, and the transfer of artifacts by copies.
+- The 100 entries of the reference have the same code in the three languages. Their YAML examples were accepted by actionlint, inside complete workflows.
+
+Not verified: nothing of these modules was started on GitHub. Environments, approvals, the Deployments page, re-runs, concurrency groups, permissions, billing and schedules come from the documentation read in December 2026. The new form `$/` for local actions and workflows is explained and not used, because actionlint 1.7.12 and act 0.2.99 refuse it. The commands of `gh` in the reference were compared with its manual.

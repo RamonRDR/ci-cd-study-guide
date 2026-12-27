@@ -1,0 +1,97 @@
+{
+  "file": "warehouse.yml",
+  "triggers": [
+    "push"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "values": {
+    "jobs.warehouse.uses": "./.github/workflows/warehouse-check.yml",
+    "jobs.warehouse.with": {
+      "python-version": "3.12"
+    },
+    "jobs.warehouse.secrets": {
+      "WAREHOUSE_KEY": "${{ secrets.WAREHOUSE_KEY }}"
+    },
+    "jobs.report.needs": "warehouse",
+    "jobs.report.steps.0.env.VERSION": "${{ needs.warehouse.outputs.python-version }}"
+  },
+  "expressions": {
+    "needs.warehouse.outputs.python-version": "3.12.3"
+  },
+  "actionlint": [
+    "when a reusable workflow is called with \"uses\", \"timeout-minutes\" is not available"
+  ],
+  "startErrors": [
+    "permission not needed: contents: write",
+    "job warehouse: this key does not work together with uses: timeout-minutes",
+    "job warehouse: reusable workflow without a full commit SHA: ana/stockline-practice/.github/workflows/warehouse-check.yml@main",
+    "job warehouse: secrets: inherit gives every secret",
+    "jobs.warehouse.uses: expected ./.github/workflows/warehouse-check.yml, found ana/stockline-practice/.github/workflows/warehouse-check.yml@main",
+    "jobs.warehouse.with: expected {\"python-version\": \"3.12\"}, found (nothing)",
+    "jobs.warehouse.secrets: expected {\"WAREHOUSE_KEY\": \"${{ secrets.WAREHOUSE_KEY }}\"}, found inherit",
+    "jobs.report.steps.0.env.VERSION: expected ${{ needs.warehouse.outputs.python-version }}, found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "every secret",
+      "find": "    secrets:\n      WAREHOUSE_KEY: ${{ secrets.WAREHOUSE_KEY }}\n",
+      "replace": "    secrets: inherit\n",
+      "errors": [
+        "job warehouse: secrets: inherit gives every secret",
+        "jobs.warehouse.secrets: expected {\"WAREHOUSE_KEY\": \"${{ secrets.WAREHOUSE_KEY }}\"}, found inherit"
+      ]
+    },
+    {
+      "name": "write permission for the called file",
+      "find": "contents: read",
+      "replace": "contents: write",
+      "errors": [
+        "permission not needed: contents: write"
+      ]
+    },
+    {
+      "name": "the file of main instead of the one of this commit",
+      "find": "./.github/workflows/warehouse-check.yml",
+      "replace": "ana/stockline-practice/.github/workflows/warehouse-check.yml@main",
+      "errors": [
+        "job warehouse: reusable workflow without a full commit SHA: ana/stockline-practice/.github/workflows/warehouse-check.yml@main",
+        "jobs.warehouse.uses: expected ./.github/workflows/warehouse-check.yml, found ana/stockline-practice/.github/workflows/warehouse-check.yml@main"
+      ]
+    },
+    {
+      "name": "a runner in the caller",
+      "find": "    with:\n",
+      "replace": "    runs-on: ubuntu-latest\n    with:\n",
+      "errors": [
+        "job warehouse: this key does not work together with uses: runs-on"
+      ]
+    },
+    {
+      "name": "the value goes by env and never arrives",
+      "find": "    with:\n",
+      "replace": "    env:\n",
+      "errors": [
+        "job warehouse: this key does not work together with uses: env",
+        "jobs.warehouse.with: expected {\"python-version\": \"3.12\"}, found (nothing)"
+      ]
+    },
+    {
+      "name": "the report does not wait",
+      "find": "    needs: warehouse\n",
+      "replace": "",
+      "errors": [
+        "jobs.report.needs: expected warehouse, found (nothing)"
+      ]
+    },
+    {
+      "name": "the name of the output is wrong",
+      "find": "outputs.python-version",
+      "replace": "outputs.version",
+      "errors": [
+        "jobs.report.steps.0.env.VERSION: expected ${{ needs.warehouse.outputs.python-version }}, found ${{ needs.warehouse.outputs.version }}"
+      ]
+    }
+  ]
+}

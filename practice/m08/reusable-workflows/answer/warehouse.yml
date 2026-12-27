@@ -1,0 +1,25 @@
+name: Warehouse
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  warehouse:
+    uses: ./.github/workflows/warehouse-check.yml # zizmor: ignore[self-repository]
+    with:
+      python-version: "3.12"
+    secrets:
+      WAREHOUSE_KEY: ${{ secrets.WAREHOUSE_KEY }}
+
+  report:
+    needs: warehouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Write the version in the summary
+        env:
+          VERSION: ${{ needs.warehouse.outputs.python-version }}
+        run: echo "Checked with Python $VERSION" >> "$GITHUB_STEP_SUMMARY"

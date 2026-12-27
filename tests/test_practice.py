@@ -118,6 +118,31 @@ class RuleTests(unittest.TestCase):
                 self.assertEqual(step_errors(step, "here"), ["here: %s inside the command: %s" % (problem, value)])
                 self.assertEqual(step_errors({"run": 'echo "$VALUE"', "env": {"VALUE": "${{ %s }}" % value}}, "here"), [])
 
+    def test_inputs_and_reusable_workflows(self):
+        text = ("on: push\npermissions: {}\njobs:\n  check:\n    uses: %s\n    with:\n      system: ubuntu-latest\n%s"
+                "  after:\n    needs: check\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - run: %s\n")
+        fixed = "ana/shared/.github/workflows/check.yml@" + "a" * 40
+        for called in ("./.github/workflows/check.yml", fixed):
+            self.assertEqual(workflow_errors(text % (called, "", "echo done")), [])
+        self.assertEqual(workflow_errors(text % ("ana/shared/.github/workflows/check.yml@v1", "    secrets: inherit\n    timeout-minutes: 5\n",
+                                                 "echo ${{ inputs.a-name }}")),
+                         ["job check: this key does not work together with uses: timeout-minutes",
+                          "job check: reusable workflow without a full commit SHA: ana/shared/.github/workflows/check.yml@v1",
+                          "job check: secrets: inherit gives every secret",
+                          "job after, step 1: text from outside inside the command: inputs.a-name"])
+
+    def test_composite_actions(self):
+        text = ("name: Check\ndescription: One check\nruns:\n  using: composite\n  steps:\n    - shell: bash\n"
+                "      env:\n        NAME: ${{ inputs.name }}\n      run: echo \"$NAME\"\n")
+        self.assertEqual(workflow_errors(text, {"commands": ['echo "$NAME"']}), [])
+        self.assertEqual(workflow_errors(text.replace("description: One check", "on: push").replace("shell: bash", "id: check")
+                                         .replace('"$NAME"', "${{ inputs.name }}"), {"commands": ["ls"]}),
+                         ["unknown key: on", "missing key: description",
+                          "action, step 1: text from outside inside the command: inputs.name",
+                          "action, step 1: a run of an action needs a shell", "missing command: ls"])
+        self.assertEqual(workflow_errors("name: A\ndescription: B\nruns:\n  using: node24\n"),
+                         ["runs: expected using: composite and a list of steps"])
+
     def test_a_trusted_trigger_does_not_download_the_code_of_a_pull_request(self):
         text = ("on: %s\npermissions: {}\njobs:\n  one:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n"
                 "      - uses: actions/checkout@" + "a" * 40 + "\n        with:\n          ref: ${{ %s }}\n")

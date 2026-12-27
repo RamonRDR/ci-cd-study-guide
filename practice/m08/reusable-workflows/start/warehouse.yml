@@ -1,0 +1,25 @@
+# This file has problems on purpose. Do not use it.
+name: Warehouse
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  warehouse:
+    uses: ana/stockline-practice/.github/workflows/warehouse-check.yml@main
+    timeout-minutes: 5
+    secrets: inherit
+
+  report:
+    needs: warehouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Write the version in the summary
+        run: echo "Checked with Python $PYTHON_VERSION" >> "$GITHUB_STEP_SUMMARY"

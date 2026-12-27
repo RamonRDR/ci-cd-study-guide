@@ -1,0 +1,27 @@
+name: Stockline package
+description: Build the Stockline package and give its checksum
+inputs:
+  python-version:
+    description: Python that builds the package
+    default: "3.12"
+outputs:
+  checksum:
+    description: SHA-256 of dist/stockline.pyz
+    value: ${{ steps.build.outputs.checksum }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Build the package
+      id: build
+      shell: bash
+      run: |
+        python tools/package.py
+        echo "checksum=$(cut -d ' ' -f 1 dist/SHA256SUMS)" >> "$GITHUB_OUTPUT"
+    - name: Show what was built
+      shell: bash
+      env:
+        ASKED: ${{ inputs.python-version }}
+      run: echo "Asked for Python $ASKED, built with $(python --version)"

@@ -1,0 +1,67 @@
+# This file has problems on purpose. Repair it; do not copy it.
+name: Rollback
+run-name: Roll back production to ${{ inputs.version }}
+on:
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: Digest of the image, sha256 and 64 characters
+        type: string
+        required: true
+      version:
+        description: Version that this image must answer, like 0.2.0
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      image: ${{ steps.image.outputs.image }}
+    steps:
+      - name: Name the image
+        id: image
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}@${{ inputs.digest }}" >> "$GITHUB_OUTPUT"
+
+  production:
+    needs: request
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: read
+    concurrency:
+      group: rollback
+      cancel-in-progress: false
+    env:
+      STOCKLINE_IMAGE: ${{ needs.request.outputs.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Log in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Put the image to run
+        run: docker compose up --detach --wait --wait-timeout 60
+      - name: Record what is running
+        run: |
+          container="$(docker compose ps --quiet api)"
+          image="$(docker inspect --format '{{.Config.Image}}' "$container")"
+          commit="$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$container")"
+          version="$(curl -sS -f http://127.0.0.1:8090/version)"
+          echo "### Rolled back in production" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Image: $image" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Commit: $commit" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Version: $version" >> "$GITHUB_STEP_SUMMARY"
+      - name: Show the log of the container
+        if: failure()
+        run: docker compose logs
+      - name: Remove the container and its data
+        if: always()
+        run: docker compose down --volumes
