@@ -11,10 +11,21 @@ class CheckMovementTests(unittest.TestCase):
         self.assertEqual(check_movement({"sku": "BOLT-M8", "change": -3}), ("BOLT-M8", -3))
 
     def test_invalid(self):
-        for data in (None, [], {}, {"sku": "A"}, {"sku": "A", "change": 1, "x": 1},
-                     {"sku": "", "change": 1}, {"sku": "A" * 41, "change": 1}, {"sku": "A\n", "change": 1},
-                     {"sku": 1, "change": 1}, {"sku": "A", "change": 0}, {"sku": "A", "change": True},
-                     {"sku": "A", "change": 1.0}, {"sku": "A", "change": 1_000_001}):
+        for data in (
+            None,
+            [],
+            {},
+            {"sku": "A"},
+            {"sku": "A", "change": 1, "x": 1},
+            {"sku": "", "change": 1},
+            {"sku": "A" * 41, "change": 1},
+            {"sku": "A\n", "change": 1},
+            {"sku": 1, "change": 1},
+            {"sku": "A", "change": 0},
+            {"sku": "A", "change": True},
+            {"sku": "A", "change": 1.0},
+            {"sku": "A", "change": 1_000_001},
+        ):
             with self.subTest(data=data), self.assertRaises(InvalidMovement):
                 check_movement(data)
 

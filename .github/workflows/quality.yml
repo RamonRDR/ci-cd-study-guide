@@ -61,6 +61,9 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Package, run and verify Stockline
         run: python -m scripts.pipeline_smoke
+      - name: Stockline with PostgreSQL in a disposable container
+        if: runner.os == 'Linux'
+        run: python -m scripts.postgres_smoke
       - name: Exercises, planted defects and the commands of each answer
         run: python -m scripts.practice_contract --run
       - name: External workflow checkers (fixed versions, verified hashes)
