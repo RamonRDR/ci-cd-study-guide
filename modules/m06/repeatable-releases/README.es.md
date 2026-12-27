@@ -20,8 +20,8 @@ Un paso seguro no dice "crea". Dice "asegúrate de que existe" y mira antes de a
 |---|---|
 | Nada | Crea el borrador y envía los archivos |
 | Un borrador, completo o no | Envía todos los archivos otra vez |
-| Una release publicada con los mismos checksums | Nada, y termina verde |
-| Una release publicada con otros checksums | No cambia nada, y termina en rojo |
+| Una release publicada con los mismos archivos | Nada, y termina verde |
+| Una release publicada con otros archivos | No cambia nada, y termina en rojo |
 
 El borrador es el espacio donde repetir no cuesta nada. Después de la publicación, las personas pueden tener ya el archivo, así que no debe cambiar. GitHub puede garantizarlo: con las [releases inmutables](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases), los archivos y la etiqueta de una release publicada quedan bloqueados, mientras que el título y las notas todavía se pueden editar.
 
@@ -70,8 +70,9 @@ Dos ejecuciones de la misma etiqueta ahora se esperan, y ninguna se corta a la m
       - name: A published release must have the same files
         if: steps.state.outputs.draft == 'false'
         run: |
-          gh release download "$TAG" --pattern SHA256SUMS --output published.txt
-          cmp published.txt dist/SHA256SUMS
+          gh release download "$TAG" --pattern stockline.pyz --pattern SHA256SUMS --dir published
+          cmp published/SHA256SUMS dist/SHA256SUMS
+          cmp published/stockline.pyz dist/stockline.pyz
 ```
 
 ¿Por qué no `gh release view "$TAG"`? Termina con error cuando la release no existe y también cuando falla la red, y los dos casos necesitan respuestas distintas. La lista da un texto vacío solo cuando pudo mirar y no encontró nada entre las 100 releases más nuevas. El valor va a una variable antes de `echo`, porque un error dentro de `echo "$( )"` no detendría el paso.
@@ -92,10 +93,10 @@ release.yml of this lesson
 
 Con `--draft`, `gh release create` no busca un borrador anterior, así que la primera versión deja dos con el mismo nombre. Uno está incompleto, y una persona cansada puede publicar justo ese.
 
-Después de marcar el borrador como publicado, una tercera ejecución terminó en verde sin modificarlo. act no hace que dos ejecuciones se esperen, así que el grupo viene de la documentación. Con otro checksum en la página, la tercera ejecución terminó en rojo:
+Después de marcar el borrador como publicado, una tercera ejecución terminó en verde sin modificarlo. act no hace que dos ejecuciones se esperen, así que el grupo viene de la documentación. Con otro checksum en la página, la tercera ejecución terminó en rojo. Lo mismo ocurrió con la lista correcta y un paquete modificado o ausente, y por eso el paso compara los dos archivos. Este es el primer caso:
 
 ```text
-published.txt dist/SHA256SUMS differ: byte 1, line 1
+published/SHA256SUMS dist/SHA256SUMS differ: byte 1, line 1
 ```
 
 ## Errores comunes

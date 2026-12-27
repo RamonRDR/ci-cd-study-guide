@@ -20,8 +20,8 @@ Uma etapa segura não diz "crie". Ela diz "garanta que existe" e olha antes de a
 |---|---|
 | Nada | Cria o rascunho e envia os arquivos |
 | Um rascunho, completo ou não | Envia todos os arquivos de novo |
-| Uma release publicada com os mesmos checksums | Nada, e termina verde |
-| Uma release publicada com outros checksums | Não muda nada, e termina vermelha |
+| Uma release publicada com os mesmos arquivos | Nada, e termina verde |
+| Uma release publicada com outros arquivos | Não muda nada, e termina vermelha |
 
 O rascunho é o espaço em que repetir não custa nada. Depois da publicação, as pessoas podem já ter o arquivo, então ele não deve mudar. O GitHub pode garantir isso: com as [releases imutáveis](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases), os arquivos e a tag de uma release publicada ficam travados, enquanto o título e as notas ainda podem ser editados.
 
@@ -70,8 +70,9 @@ Duas execuções da mesma tag agora esperam uma pela outra, e nenhuma é cortada
       - name: A published release must have the same files
         if: steps.state.outputs.draft == 'false'
         run: |
-          gh release download "$TAG" --pattern SHA256SUMS --output published.txt
-          cmp published.txt dist/SHA256SUMS
+          gh release download "$TAG" --pattern stockline.pyz --pattern SHA256SUMS --dir published
+          cmp published/SHA256SUMS dist/SHA256SUMS
+          cmp published/stockline.pyz dist/stockline.pyz
 ```
 
 Por que não `gh release view "$TAG"`? Ele termina com erro quando a release não existe e também quando a rede falha, e os dois casos precisam de respostas diferentes. A lista só dá um texto vazio quando conseguiu olhar e não achou nada entre as 100 releases mais novas. O valor vai para uma variável antes do `echo`, porque um erro dentro de `echo "$( )"` não pararia a etapa.
@@ -92,10 +93,10 @@ release.yml of this lesson
 
 Com `--draft`, o `gh release create` não procura um rascunho anterior, então a primeira versão deixa dois com o mesmo nome. Um está incompleto, e uma pessoa cansada pode publicar justamente esse.
 
-Depois que o rascunho foi marcado como publicado, uma terceira execução terminou verde sem alterá-lo. O act não faz duas execuções esperarem uma pela outra, então o grupo vem da documentação. Com outro checksum na página, a terceira execução terminou vermelha:
+Depois que o rascunho foi marcado como publicado, uma terceira execução terminou verde sem alterá-lo. O act não faz duas execuções esperarem uma pela outra, então o grupo vem da documentação. Com outro checksum na página, a terceira execução terminou vermelha. O mesmo aconteceu com a lista certa e um pacote alterado ou ausente, e por isso a etapa compara os dois arquivos. Este é o primeiro caso:
 
 ```text
-published.txt dist/SHA256SUMS differ: byte 1, line 1
+published/SHA256SUMS dist/SHA256SUMS differ: byte 1, line 1
 ```
 
 ## Erros comuns

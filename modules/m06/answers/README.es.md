@@ -100,7 +100,7 @@ Después de la reparación, producción necesita ambos jobs: `staging` por el or
 
 1. Archivo inicial: el grupo `release` es el mismo para todas las etiquetas, y `cancel-in-progress: true` corta la ejecución de v0.2.0. Queda un borrador a medias, y nadie ve un fallo, solo una ejecución cancelada. Corregido: cada etiqueta tiene su propio grupo, y ambas terminan.
 2. Archivo inicial: crea un segundo borrador. Después, la subida encuentra uno de los dos borradores por el nombre de la etiqueta, y tú no eliges cuál. Si es el viejo, se detiene, porque sin `--clobber` un archivo que ya existe es un error. Corregido: mantiene el único borrador y envía los dos archivos otra vez.
-3. Archivo inicial: intenta crear y enviar otra vez, para una release que la gente ya usa, y nunca compara nada. Corregido: compara los checksums y no cambia nada. Verde significa "la página ya tiene exactamente estos archivos".
+3. Archivo inicial: intenta crear y enviar otra vez, para una release que la gente ya usa, y nunca compara nada. Corregido: compara los dos archivos y no cambia nada. Verde significa "la página ya tiene exactamente estos archivos".
 
 La comparación del caso 3 funciona porque la construcción es reproducible. En un proyecto donde cada construcción da otros bytes, estaría en rojo sin un problema real, y sería mejor detenerse con un mensaje. El archivo corregido está [aquí](../../../practice/m06/repeatable-releases/answer/release.yml).
 

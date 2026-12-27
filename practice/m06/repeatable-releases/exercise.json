@@ -80,7 +80,7 @@
     },
     {
       "name": "a published release is never compared",
-      "find": "      - name: A published release must have the same files\n        if: steps.state.outputs.draft == 'false'\n        run: |\n          gh release download \"$TAG\" --pattern SHA256SUMS --output published.txt\n          cmp published.txt dist/SHA256SUMS\n",
+      "find": "      - name: A published release must have the same files\n        if: steps.state.outputs.draft == 'false'\n        run: |\n          gh release download \"$TAG\" --pattern stockline.pyz --pattern SHA256SUMS --dir published\n          cmp published/SHA256SUMS dist/SHA256SUMS\n          cmp published/stockline.pyz dist/stockline.pyz\n",
       "replace": "",
       "errors": [
         "jobs.release.steps.5.if: expected steps.state.outputs.draft == 'false', found (nothing)"

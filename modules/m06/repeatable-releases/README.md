@@ -20,8 +20,8 @@ A safe step does not say "create". It says "make sure that it exists", and looks
 |---|---|
 | Nothing | Creates the draft and sends the files |
 | A draft, complete or not | Sends all the files again |
-| A published release with the same checksums | Nothing, and ends green |
-| A published release with other checksums | Changes nothing, and ends red |
+| A published release with the same files | Nothing, and ends green |
+| A published release with other files | Changes nothing, and ends red |
 
 The draft is the space where repeating is free. After publication, people may already have the file, so it must not change. GitHub can enforce that: with [immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases), the files and the tag of a published release are locked, while the title and the notes can still be edited.
 
@@ -70,8 +70,9 @@ Two runs of the same tag now wait for each other, and none is cut halfway. Two d
       - name: A published release must have the same files
         if: steps.state.outputs.draft == 'false'
         run: |
-          gh release download "$TAG" --pattern SHA256SUMS --output published.txt
-          cmp published.txt dist/SHA256SUMS
+          gh release download "$TAG" --pattern stockline.pyz --pattern SHA256SUMS --dir published
+          cmp published/SHA256SUMS dist/SHA256SUMS
+          cmp published/stockline.pyz dist/stockline.pyz
 ```
 
 Why not `gh release view "$TAG"`? It ends with an error when the release does not exist and also when the network fails, and the two cases need different answers. The list gives an empty text only when it could look and found nothing among the 100 newest releases. The value goes to a variable before `echo`, because an error inside `echo "$( )"` would not stop the step.
@@ -92,10 +93,10 @@ release.yml of this lesson
 
 With `--draft`, `gh release create` does not look for an earlier draft, so the first version leaves two with the same name. One is incomplete, and a tired person can publish that one.
 
-After the draft was marked as published, a third run ended green without changing it. act does not make two runs wait for each other, so the group comes from the documentation. With another checksum on the page, the third run ended red:
+After the draft was marked as published, a third run ended green without changing it. act does not make two runs wait for each other, so the group comes from the documentation. With another checksum on the page, the third run ended red. It also did with the right list and a package that was changed or missing, which is why the step compares both files. This is the first case:
 
 ```text
-published.txt dist/SHA256SUMS differ: byte 1, line 1
+published/SHA256SUMS dist/SHA256SUMS differ: byte 1, line 1
 ```
 
 ## Common errors

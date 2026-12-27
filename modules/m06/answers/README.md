@@ -100,7 +100,7 @@ After the repair, production needs both jobs: `staging` for the order, and `pack
 
 1. Start file: the group `release` is the same for every tag, and `cancel-in-progress: true` cuts the run of v0.2.0. A half draft remains, and nobody sees a failure, only a cancelled run. Repaired: each tag has its own group, and both finish.
 2. Start file: it creates a second draft. Then the upload finds one of the two drafts by the name of the tag, and you do not choose which. If it is the old one, it stops, because without `--clobber` a file that already exists is an error. Repaired: it keeps the only draft and sends the two files again.
-3. Start file: it tries to create and to send again, for a release that people already use, and never compares anything. Repaired: it compares the checksums and changes nothing. Green means "the page already has exactly these files".
+3. Start file: it tries to create and to send again, for a release that people already use, and never compares anything. Repaired: it compares the two files and changes nothing. Green means "the page already has exactly these files".
 
 The comparison of case 3 works because the build is reproducible. In a project where each build gives other bytes, it would be red without any real problem, and it would be better to stop with a message. The repaired file is [here](../../../practice/m06/repeatable-releases/answer/release.yml).
 

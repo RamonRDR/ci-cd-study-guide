@@ -67,5 +67,6 @@ jobs:
       - name: A published release must have the same files
         if: steps.state.outputs.draft == 'false'
         run: |
-          gh release download "$TAG" --pattern SHA256SUMS --output published.txt
-          cmp published.txt dist/SHA256SUMS
+          gh release download "$TAG" --pattern stockline.pyz --pattern SHA256SUMS --dir published
+          cmp published/SHA256SUMS dist/SHA256SUMS
+          cmp published/stockline.pyz dist/stockline.pyz

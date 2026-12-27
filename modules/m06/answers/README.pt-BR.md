@@ -100,7 +100,7 @@ Depois do conserto, a produção precisa dos dois jobs: `staging` pela ordem, e 
 
 1. Arquivo inicial: o grupo `release` é o mesmo para toda tag, e `cancel-in-progress: true` corta a execução da v0.2.0. Fica um rascunho pela metade, e ninguém vê uma falha, só uma execução cancelada. Corrigido: cada tag tem o próprio grupo, e as duas terminam.
 2. Arquivo inicial: ele cria um segundo rascunho. Depois, o envio encontra um dos dois rascunhos pelo nome da tag, e você não escolhe qual. Se for o antigo, ele para, porque sem `--clobber` um arquivo que já existe é um erro. Corrigido: ele mantém o único rascunho e envia os dois arquivos de novo.
-3. Arquivo inicial: ele tenta criar e enviar de novo, para uma release que as pessoas já usam, e nunca compara nada. Corrigido: ele compara os checksums e não muda nada. Verde significa "a página já tem exatamente estes arquivos".
+3. Arquivo inicial: ele tenta criar e enviar de novo, para uma release que as pessoas já usam, e nunca compara nada. Corrigido: ele compara os dois arquivos e não muda nada. Verde significa "a página já tem exatamente estes arquivos".
 
 A comparação do caso 3 funciona porque o build é reproduzível. Em um projeto em que cada build dá outros bytes, ela ficaria vermelha sem um problema real, e seria melhor parar com uma mensagem. O arquivo corrigido está [aqui](../../../practice/m06/repeatable-releases/answer/release.yml).
 
