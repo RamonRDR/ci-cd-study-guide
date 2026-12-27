@@ -3,6 +3,7 @@ import re
 
 from practice.check import exercise_files
 from scripts.assessments import LOCALES, exercise_of, from_disk
+from scripts.pages import FENCE, format_errors
 
 SECTIONS = {
     "en": ("Context", "Requirements", "Start", "What the checker sees", "Rubric", "Extensions"),
@@ -14,7 +15,6 @@ SOLUTION = {
     "pt-BR": ("Arquivos", "Verificação", "Decisões", "O que ficou de fora", "Extensões"),
     "es": ("Archivos", "Verificación", "Decisiones", "Lo que quedó fuera", "Extensiones"),
 }
-FENCE = re.compile(r"^```([a-z]*)\n(.*?)^```$", re.MULTILINE | re.DOTALL)
 
 
 def headings(text):
@@ -29,6 +29,7 @@ def project_errors(slug, read=from_disk):
     for locale, suffix in LOCALES.items():
         statement, solution = ("projects/%s/%sREADME%s.md" % (slug, folder, suffix) for folder in ("", "solution/"))
         for path, sections in ((statement, SECTIONS[locale]), (solution, SOLUTION[locale])):
+            errors += format_errors(path, read)
             if headings(read(path)) != sections:
                 errors.append("%s: expected the sections %s" % (path, ", ".join(sections)))
             codes.setdefault(path.replace(suffix + ".md", ".md"), []).append(FENCE.findall(read(path)))

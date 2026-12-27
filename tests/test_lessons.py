@@ -3,7 +3,7 @@ import re
 import unittest
 
 from scripts.assessments import from_disk
-from scripts.pages import FENCE, SUFFIX, answers_path, lesson_page_errors, published
+from scripts.pages import FENCE, SUFFIX, answers_path, format_errors, lesson_page_errors, published
 from scripts.practice_contract import names, read_exercise
 from scripts.validate import unpinned_actions
 from scripts.validate_curriculum import LOCALES, MANIFEST, parse_json
@@ -27,6 +27,13 @@ class LessonTests(unittest.TestCase):
                     return from_disk(name).replace(old, new, 1) if name == path else from_disk(name)
                 self.assertIn(old, from_disk(path))
                 self.assertIn(expected, "\n".join(lesson_page_errors(self.manifest, read)))
+
+    def test_code_in_another_format_is_found(self):
+        for code in ("~~~bash\nls\n~~~", "````bash\nls\n````", "``` bash\nls\n```", "- ```bash\n  ls\n  ```",
+                     "> ~~~\n> ls\n> ~~~", "    ls", "\tls", "  \tls", "<pre>ls</pre>", "Run <code>ls</code>.", "```bash\nls"):
+            with self.subTest(code=code):
+                self.assertTrue(format_errors("page", lambda _: "Text.\n\n" + code + "\n"))
+        self.assertEqual(format_errors("page", lambda _: "Text.\n\n```bash\n    ls <a ~~~\n```\n\n- `ls`\n"), [])
 
     def test_shown_workflows_follow_the_rules_of_the_guide(self):
         # ADR-0004: a complete workflow in a lesson is a correct example; a fragment still pins its actions.

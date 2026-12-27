@@ -9,12 +9,21 @@ from scripts.workflow import PINNED, load, step_errors
 
 SUFFIX = {"en": "", "pt-BR": ".pt-BR", "es": ".es"}
 FENCE = re.compile(r"^```(\w*)\n(.*?)^```$", re.MULTILINE | re.DOTALL)
+# Other ways to write code in Markdown: other fences, indented lines and HTML.
+OTHER_CODE = re.compile(r"```|~~~|^(?: {4}| {0,3}\t)|^\s*<|<(?:pre|code)\b", re.MULTILINE | re.IGNORECASE)
 ANSWER = re.compile(r"\(\.\./answers/(README[^)#]*)#([^)]+)\)")
 LABELS = {"en": ("Syntax", "Example", "Caution", "Learn", "Documentation"),
           "pt-BR": ("Sintaxe", "Exemplo", "Cuidado", "Aprenda", "Documentação"),
           "es": ("Sintaxis", "Ejemplo", "Cuidado", "Aprende", "Documentación")}
 LANGUAGES = {"yaml", "bash", "powershell", "text"}
 DOCUMENTATION = re.compile(r"https://(?:docs\.github\.com/en/|cli\.github\.com/manual/|github\.com/[\w.-]+/[\w.-]+(?:$|[/#]))")
+
+
+def format_errors(path, read):
+    """Accept one format of code block, so the comparison between languages sees all the code."""
+    if OTHER_CODE.search(FENCE.sub("", read(path))):
+        return [path + ": code blocks need three backticks at the start of the line"]
+    return []
 
 
 def published(manifest, kind):
@@ -35,6 +44,7 @@ def lesson_page_errors(manifest, read):
     errors = []
     for entry in published(manifest, "lesson"):
         for paths in (entry["localizedPaths"], {locale: answers_path(entry, locale) for locale in LOCALES}):
+            errors += [error for path in paths.values() for error in format_errors(path, read)]
             english = FENCE.findall(read(paths["en"]))
             errors += [paths[locale] + ": the code differs from the English page" for locale in LOCALES[1:]
                        if FENCE.findall(read(paths[locale])) != english]
@@ -100,6 +110,7 @@ def reference_errors(manifest, read):
         codes = {}
         for locale in LOCALES:
             path = category["localizedPaths"][locale]
+            errors += format_errors(path, read)
             found = reference_entries(read(path))
             if len(found) != category["targetEntries"]:
                 errors.append(path + ": wrong number of entries")
