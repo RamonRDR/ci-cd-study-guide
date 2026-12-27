@@ -1,0 +1,98 @@
+{
+  "file": "image.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read",
+    "packages": "write"
+  },
+  "values": {
+    "permissions.packages": null,
+    "jobs.publish.permissions.packages": "write",
+    "jobs.publish.needs": "image",
+    "jobs.publish.if": "github.ref == 'refs/heads/main'",
+    "jobs.publish.steps.1.run": "echo \"$TOKEN\" | docker login ghcr.io --username \"$GITHUB_ACTOR\" --password-stdin",
+    "jobs.publish.steps.2.run": "echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA\" >> \"$GITHUB_OUTPUT\""
+  },
+  "notRun": {
+    "image": "needs Docker, and image_smoke builds and tests the same image",
+    "publish": "would publish an image"
+  },
+  "startErrors": [
+    "job publish, step 2: secret inside the command: secrets.GITHUB_TOKEN",
+    "permissions.packages: expected (nothing), found write",
+    "jobs.publish.permissions.packages: expected write, found (nothing)",
+    "jobs.publish.if: expected github.ref == 'refs/heads/main', found (nothing)",
+    "jobs.publish.steps.1.run: expected echo \"$TOKEN\" | docker login ghcr.io --username \"$GITHUB_ACTOR\" --password-stdin, found docker login ghcr.io --username \"$GITHUB_ACTOR\" --password \"${{ secrets.GITHUB_TOKEN }}\"",
+    "jobs.publish.steps.2.run: expected echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA\" >> \"$GITHUB_OUTPUT\", found echo \"image=ghcr.io/$GITHUB_REPOSITORY:latest\" >> \"$GITHUB_OUTPUT\""
+  ],
+  "defects": [
+    {
+      "name": "every job can publish",
+      "find": "permissions:\n  contents: read\n",
+      "replace": "permissions:\n  contents: read\n  packages: write\n",
+      "errors": [
+        "permissions.packages: expected (nothing), found write"
+      ]
+    },
+    {
+      "name": "no permission to publish",
+      "find": "    permissions:\n      packages: write\n",
+      "replace": "",
+      "errors": [
+        "jobs.publish.permissions.packages: expected write, found (nothing)"
+      ]
+    },
+    {
+      "name": "an attempt in each pull request",
+      "find": "    if: github.ref == 'refs/heads/main'\n",
+      "replace": "",
+      "errors": [
+        "jobs.publish.if: expected github.ref == 'refs/heads/main', found (nothing)"
+      ]
+    },
+    {
+      "name": "published before the tests",
+      "find": "    needs: image\n",
+      "replace": "",
+      "errors": [
+        "jobs.publish.needs: expected image, found (nothing)"
+      ]
+    },
+    {
+      "name": "the token inside the command",
+      "find": "echo \"$TOKEN\"",
+      "replace": "echo \"${{ secrets.GITHUB_TOKEN }}\"",
+      "errors": [
+        "job publish, step 2: secret inside the command: secrets.GITHUB_TOKEN",
+        "jobs.publish.steps.1.run: expected echo \"$TOKEN\" | docker login ghcr.io --username \"$GITHUB_ACTOR\" --password-stdin, found echo \"${{ secrets.GITHUB_TOKEN }}\" | docker login ghcr.io --username \"$GITHUB_ACTOR\" --password-stdin"
+      ]
+    },
+    {
+      "name": "the password as an argument",
+      "find": "echo \"$TOKEN\" | docker login ghcr.io --username \"$GITHUB_ACTOR\" --password-stdin",
+      "replace": "docker login ghcr.io --username \"$GITHUB_ACTOR\" --password \"$TOKEN\"",
+      "errors": [
+        "jobs.publish.steps.1.run: expected echo \"$TOKEN\" | docker login ghcr.io --username \"$GITHUB_ACTOR\" --password-stdin, found docker login ghcr.io --username \"$GITHUB_ACTOR\" --password \"$TOKEN\""
+      ]
+    },
+    {
+      "name": "capital letters in the name",
+      "find": "${GITHUB_REPOSITORY,,}",
+      "replace": "$GITHUB_REPOSITORY",
+      "errors": [
+        "jobs.publish.steps.2.run: expected echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA\" >> \"$GITHUB_OUTPUT\", found echo \"image=ghcr.io/$GITHUB_REPOSITORY:$GITHUB_SHA\" >> \"$GITHUB_OUTPUT\""
+      ]
+    },
+    {
+      "name": "one tag for every commit",
+      "find": ":$GITHUB_SHA\"",
+      "replace": ":latest\"",
+      "errors": [
+        "jobs.publish.steps.2.run: expected echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA\" >> \"$GITHUB_OUTPUT\", found echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}:latest\" >> \"$GITHUB_OUTPUT\""
+      ]
+    }
+  ]
+}

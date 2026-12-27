@@ -1440,7 +1440,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/what-to-keep/README.md",
             "pt-BR": "modules/m05/what-to-keep/README.pt-BR.md",
@@ -1473,7 +1473,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/sharing-artifacts/README.md",
             "pt-BR": "modules/m05/sharing-artifacts/README.pt-BR.md",
@@ -1506,7 +1506,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/reproducible-builds/README.md",
             "pt-BR": "modules/m05/reproducible-builds/README.pt-BR.md",
@@ -1539,7 +1539,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/building-the-image/README.md",
             "pt-BR": "modules/m05/building-the-image/README.pt-BR.md",
@@ -1572,7 +1572,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/publishing-to-a-registry/README.md",
             "pt-BR": "modules/m05/publishing-to-a-registry/README.pt-BR.md",
@@ -1605,7 +1605,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/tags-digests-and-labels/README.md",
             "pt-BR": "modules/m05/tags-digests-and-labels/README.pt-BR.md",
@@ -1638,7 +1638,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m05/provenance-attestations/README.md",
             "pt-BR": "modules/m05/provenance-attestations/README.pt-BR.md",

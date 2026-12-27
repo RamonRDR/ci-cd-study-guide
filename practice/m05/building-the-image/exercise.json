@@ -1,0 +1,78 @@
+{
+  "file": "image.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "docker build --tag stockline:test --build-arg VERSION=\"$VERSION\" --build-arg REVISION=\"$GITHUB_SHA\" .",
+    "timeout 60 sh -c 'until docker inspect --format \"{{.State.Health.Status}}\" stockline | grep -x healthy; do sleep 1; done'",
+    "curl -sS -f http://127.0.0.1:8090/version | grep -F \"\\\"$VERSION\\\"\""
+  ],
+  "values": {
+    "jobs.image.steps.6.if": "failure()",
+    "jobs.image.steps.7.if": "always()"
+  },
+  "notRun": {
+    "image": "needs Docker, and image_smoke builds and tests the same image"
+  },
+  "startErrors": [
+    "missing command: docker build --tag stockline:test --build-arg VERSION=\"$VERSION\" --build-arg REVISION=\"$GITHUB_SHA\" .",
+    "missing command: timeout 60 sh -c 'until docker inspect --format \"{{.State.Health.Status}}\" stockline | grep -x healthy; do sleep 1; done'",
+    "missing command: curl -sS -f http://127.0.0.1:8090/version | grep -F \"\\\"$VERSION\\\"\"",
+    "jobs.image.steps.7.if: expected always(), found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "an image without version and commit",
+      "find": "docker build --tag stockline:test --build-arg VERSION=\"$VERSION\" --build-arg REVISION=\"$GITHUB_SHA\" .",
+      "replace": "docker build --tag stockline:test .",
+      "errors": [
+        "missing command: docker build --tag stockline:test --build-arg VERSION=\"$VERSION\" --build-arg REVISION=\"$GITHUB_SHA\" ."
+      ]
+    },
+    {
+      "name": "a fixed pause instead of the health",
+      "find": "timeout 60 sh -c 'until docker inspect --format \"{{.State.Health.Status}}\" stockline | grep -x healthy; do sleep 1; done'",
+      "replace": "sleep 10",
+      "errors": [
+        "missing command: timeout 60 sh -c 'until docker inspect --format \"{{.State.Health.Status}}\" stockline | grep -x healthy; do sleep 1; done'"
+      ]
+    },
+    {
+      "name": "a wait without a limit",
+      "find": "timeout 60 ",
+      "replace": "",
+      "errors": [
+        "missing command: timeout 60 sh -c 'until docker inspect --format \"{{.State.Health.Status}}\" stockline | grep -x healthy; do sleep 1; done'"
+      ]
+    },
+    {
+      "name": "the version is shown but not compared",
+      "find": " | grep -F \"\\\"$VERSION\\\"\"",
+      "replace": "",
+      "errors": [
+        "missing command: curl -sS -f http://127.0.0.1:8090/version | grep -F \"\\\"$VERSION\\\"\""
+      ]
+    },
+    {
+      "name": "the log only after a success",
+      "find": "if: failure()",
+      "replace": "if: success()",
+      "errors": [
+        "jobs.image.steps.6.if: expected failure(), found success()"
+      ]
+    },
+    {
+      "name": "the container stays after a failure",
+      "find": "        if: always()\n",
+      "replace": "",
+      "errors": [
+        "jobs.image.steps.7.if: expected always(), found (nothing)"
+      ]
+    }
+  ]
+}

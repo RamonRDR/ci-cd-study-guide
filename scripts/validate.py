@@ -13,7 +13,7 @@ SPEC_DOCS = ("constitution", "specification", "implementation-plan",
              "acceptance-criteria", "audit", "overlap-map")
 LOCALES = (".pt-BR", ".es")
 # Modules whose lessons are all published; each one also has its answers in three languages.
-PUBLISHED_MODULES = (0, 1, 2, 3, 4)
+PUBLISHED_MODULES = (0, 1, 2, 3, 4, 5)
 ADR_SLUGS = (
     "independent-guide", "localization", "dependency-policy",
     "safe-execution", "stockline-project", "assessment-model",
