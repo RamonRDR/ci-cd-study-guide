@@ -91,3 +91,18 @@ Conferido localmente em 27/12/2026 no Linux:
 - O consumidor de referência aceita os arquivos congelados desta versão e recusa cada caso inválido dos testes. Ele lê o conteúdo e nunca o executa.
 
 Não verificado: os links externos de documentação foram lidos nos sprints anteriores e não foram abertos de novo. Nenhum site usa o conteúdo ainda, então ninguém o viu lá. Nenhuma pessoa seguiu o guia do início ao fim, e podem restar erros nas páginas em espanhol e inglês que não foram relidas. O ensaio no GitHub, com ambientes, aprovação e rollback, está planejado para o Sprint 9.
+
+## Sprint 8
+
+O Sprint 7 foi encerrado em 27/12/2026: o PR 8 entrou por squash como `0a7aa00`, com os quatro checks obrigatórios verdes na `main`.
+
+Conferido localmente em 27/12/2026 no Linux:
+
+- O mantenedor escolheu o símbolo A, um laço contínuo com uma seta, e o cobre `#C26A2D` em uma prancha com quatro símbolos e três cores.
+- O cobre tem contraste de 4,87:1 com o fundo azul-marinho e de 3,55:1 com o claro, então serve para formas, não para texto pequeno. Em 24 pixels, a seta, o livro e o símbolo de código perdem detalhe.
+- Os 27 badges compartilhados são iguais, byte a byte, aos do Learning Hub no commit registrado na proveniência.
+- O README foi visto em uma simulação do GitHub, em larguras de computador e celular, claro e escuro. Os badges técnicos eram aproximações, porque o site deles não estava acessível dali.
+- Os números dos badges técnicos vêm dos logs da execução na `main` que o README indica: 98 testes do repositório, 60 exercícios, 13 quizzes provados e 17 conferências do pipeline, das quais seis são do pacote, seis da imagem e cinco do deploy.
+- O README não tem link para o guia de Docker, porque a versão 1.0.0 dele ainda não foi publicada.
+
+Este registro não verifica: o README no próprio GitHub, como cada site mostra a imagem de prévia, que o mantenedor envia nas configurações do GitHub, e o Windows e o Codex Review, que pertencem ao PR.

@@ -32,7 +32,8 @@ PRIVATE_DRIVE = re.compile(r"https://(?:drive|docs)\.google\.com/")
 def required_groups():
     for name in ROOT_DOCS:
         yield [name + ".md"] + ["docs/localized/" + name + s + ".md" for s in LOCALES]
-    for base in ["docs/roadmap", "docs/adr/README", "docs/learning-hub/handoff"] + [
+    for base in ["docs/roadmap", "docs/adr/README", "docs/learning-hub/handoff",
+                 "docs/curriculum", "docs/assets/learning-hub/README"] + [
         "modules/m%02d/answers/README" % n for n in PUBLISHED_MODULES] + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/specs/project-foundation/contracts/README"] + [
@@ -46,6 +47,7 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "scripts/workflow.py", "scripts/practice_contract.py", "scripts/external_checkers.py",
                   "scripts/postgres_smoke.py", "scripts/image_smoke.py", "scripts/deployment_smoke.py", "scripts/assessments.py", "scripts/projects.py",
                   "integration/contract.json", "scripts/consumer.py", "scripts/pages.py",
+                  "scripts/presentation.py", "scripts/validate_assets.py", "docs/assets/provenance.json",
                   "assessments/quizzes.json", "assessments/challenges.json", "assessments/questions.json", "assessments/mocks.json",
                   "stockline/tools/package.py", "stockline/Dockerfile",
                   "stockline/tools/check_release.py", "stockline/CHANGELOG.md", "stockline/compose.yaml", "stockline/tools/check_deployment.py", "stockline/requirements/postgres.txt", "stockline/requirements/dev.txt",
