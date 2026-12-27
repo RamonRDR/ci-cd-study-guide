@@ -91,3 +91,18 @@ Verificado localmente el 27/12/2026 en Linux:
 - El consumidor de referencia acepta los archivos congelados de esta versión y rechaza cada caso inválido de las pruebas. Lee el contenido y nunca lo ejecuta.
 
 No verificado: los enlaces externos de documentación se leyeron en los sprints anteriores y no se abrieron de nuevo. Ningún sitio usa el contenido todavía, así que nadie lo vio allí. Ninguna persona siguió la guía de principio a fin, y pueden quedar errores en las páginas en español e inglés que no se releyeron. El ensayo en GitHub, con entornos, aprobación y rollback, está planificado para el Sprint 9.
+
+## Sprint 8
+
+El Sprint 7 se cerró el 27/12/2026: el PR 8 entró por squash como `0a7aa00`, con los cuatro checks obligatorios en verde en `main`.
+
+Verificado localmente el 27/12/2026 en Linux:
+
+- El mantenedor eligió el símbolo A, un lazo continuo con una flecha, y el cobre `#C26A2D` en una lámina con cuatro símbolos y tres colores.
+- El cobre tiene un contraste de 4,87:1 con el fondo azul marino y de 3,55:1 con el claro, así que sirve para formas, no para texto pequeño. A 24 píxeles, la flecha, el libro y el símbolo de código pierden detalle.
+- Los 27 badges compartidos son iguales, byte a byte, a los de Learning Hub en el commit registrado en la procedencia.
+- El README se vio en una simulación de GitHub, en anchos de computadora y móvil, claro y oscuro. Los badges técnicos eran aproximaciones, porque su sitio no estaba accesible desde allí.
+- Los números de los badges técnicos vienen de los logs de la ejecución en `main` que indica el README: 98 pruebas del repositorio, 60 ejercicios, 13 quizzes comprobados y 17 comprobaciones del pipeline, de las cuales seis son del paquete, seis de la imagen y cinco del despliegue.
+- El README no enlaza la guía de Docker, porque su versión 1.0.0 todavía no se ha publicado.
+
+Este registro no verifica: el README en el propio GitHub, cómo muestra cada sitio la imagen de vista previa, que el mantenedor sube en la configuración de GitHub, ni Windows y Codex Review, que pertenecen al PR.

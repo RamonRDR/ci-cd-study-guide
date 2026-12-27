@@ -91,3 +91,18 @@ Checked locally on 2026-12-27 on Linux:
 - The reference consumer accepts the frozen files of this version and refuses each invalid case in the tests. It reads the content and never executes it.
 
 Not verified: the external documentation links were read in the earlier sprints and were not opened again. A site does not use the content yet, so nobody saw it there. No person has followed the guide from start to end, and mistakes may remain in the Spanish and English pages that were not read again. The rehearsal on GitHub, with environments, approval and rollback, is planned for Sprint 9.
+
+## Sprint 8
+
+Sprint 7 closed on 2026-12-27: PR 8 squashed as `0a7aa00`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-27 on Linux:
+
+- The maintainer chose the symbol A, a continuous loop with an arrow, and the copper `#C26A2D` from a sheet with four symbols and three colors.
+- The copper has a contrast of 4.87:1 with the navy background and 3.55:1 with the light one, so it is used in shapes, not in small text. At 24 pixels, the arrow, the book and the code symbol lose detail.
+- The 27 shared badges are equal, byte by byte, to the ones in the Learning Hub at the commit recorded in the provenance.
+- The README was seen in a simulation of GitHub, on desktop and mobile widths, light and dark. The technical badges were approximations, because their site was not reachable from there.
+- The numbers of the technical badges come from the logs of the run on `main` that the README links: 98 repository tests, 60 exercises, 13 proved quizzes and 17 pipeline checks, of which six are of the package, six of the image and five of the deployment.
+- The README does not link the Docker guide, because its version 1.0.0 is not published yet.
+
+Not verified by this record: the README on GitHub itself, how each site shows the preview image, which the maintainer uploads in the settings of GitHub, and Windows and Codex Review, which belong to the PR.
