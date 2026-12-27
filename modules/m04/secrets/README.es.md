@@ -86,7 +86,7 @@ Si un secreto aparece en un log o en un commit, cámbialo en el sistema que lo c
 
 ## Actividad guiada
 
-El workflow `practice/m04/secrets/start/warehouse.yml` muestra un secreto y lo entrega a demasiados pasos. En la carpeta de la guía:
+El workflow `practice/m04/secrets/start/warehouse.yml` muestra un secreto y lo entrega a demasiados pasos. El archivo es vulnerable a propósito: no lo copies a un repositorio antes de corregirlo. En la carpeta de la guía:
 
 ```bash
 python practice/check.py m04/secrets

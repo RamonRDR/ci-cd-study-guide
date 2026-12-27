@@ -20,7 +20,7 @@ class ProjectTests(unittest.TestCase):
     def test_a_changed_page_is_found(self):
         def changed(path):
             text = (ROOT / path).read_text(encoding="utf-8")
-            return text.replace("## Rubric\n", "## Notes\n").replace("timeout-minutes: ", "timeout-minutes: 1")
+            return text if path.startswith("practice/") else text.replace("## Rubric\n", "## Notes\n").replace("timeout-minutes: ", "timeout-minutes: 1")
         errors = "\n".join(project_errors(self.slugs[0], changed))
         self.assertIn("expected the sections", errors)
         self.assertIn("is not equal to the file of the answer", errors)

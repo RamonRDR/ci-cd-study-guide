@@ -120,7 +120,7 @@ python tools/check_deployment.py http://127.0.0.1:8090 0.2.1
 
 Ahora vuelve a `stockline:local` y comprueba que responde 0.2.0. Antes de abrir `/stock`, predice el número de tornillos. ¿Es correcto? ¿Qué haces al respecto?
 
-Segunda parte. Alguien del equipo escribió un rollback "para emergencias". En la carpeta de la guía:
+Segunda parte. Alguien del equipo escribió un rollback "para emergencias". El archivo es vulnerable a propósito: no lo copies a un repositorio antes de corregirlo. En la carpeta de la guía:
 
 ```bash
 python practice/check.py m07/rolling-back

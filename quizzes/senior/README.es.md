@@ -6,7 +6,7 @@ Escribe tus respuestas antes de abrir la página de respuestas. Compáralas de f
 
 ## Pregunta 1
 
-`postgres` se ejecuta solo cuando el job `changes` dice que cambió el código de la base de datos. En un pull request que lo cambia, el nombre de la salida tiene un error de escritura, así que `postgres` se omite. Los otros dos jobs tienen éxito. La comprobación obligatoria es `result`, abajo. ¿Qué muestra?
+`postgres` se ejecuta solo cuando el job `changes` dice que cambió el código de la base de datos. En un pull request que lo cambia, el nombre del output tiene un error de escritura, así que `postgres` se omite. Los otros dos jobs tienen éxito. La comprobación obligatoria es `result`, abajo. ¿Qué muestra?
 
 ```yaml
   result:

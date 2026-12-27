@@ -1,5 +1,6 @@
 import hashlib
 import io
+import re
 import tarfile
 import tempfile
 import unittest
@@ -7,7 +8,7 @@ import zipfile
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from practice.check import PRACTICE, ROOT, exercise_errors, main, read_exercise
+from practice.check import PRACTICE, ROOT, exercise_errors, exercise_files, main, read_exercise
 from scripts.external_checkers import DOWNLOADS, extract
 from scripts.practice_contract import contract_errors, fill, names
 from scripts.workflow import Unreadable, load, step_errors, workflow_errors
@@ -162,6 +163,32 @@ class RuleTests(unittest.TestCase):
         for name in names():
             with self.subTest(name=name):
                 self.assertEqual(contract_errors(name), [])
+
+
+class VulnerableExampleTests(unittest.TestCase):
+    """AGENTS.md: a vulnerable example is marked in the file and in the page that links it."""
+    ERRORS = re.compile("inside the command|downloads the code of a pull request")
+    FILE = re.compile("vulnerable|bad example", re.IGNORECASE)
+    PAGE = {"": "vulnerable|bad example", ".pt-BR": "vulnerável|exemplo ruim", ".es": "vulnerable|mal ejemplo"}
+
+    def test_vulnerable_starts_are_marked(self):
+        found = []
+        for name in names():
+            exercise, (module, slug) = read_exercise(name), name.split("/")
+            for file, expected in exercise_files(exercise):
+                text = (PRACTICE / name / "start" / file).read_text(encoding="utf-8")
+                if not self.ERRORS.search("\n".join(workflow_errors(text, expected))):
+                    continue
+                found.append(name)
+                with self.subTest(name=name, file=file):
+                    self.assertRegex(text.split("\n")[0], self.FILE)
+                folder = {"m09": "projects/" + slug, "m11": "challenges"}.get(module, "modules/" + name)
+                for language, mark in self.PAGE.items():
+                    page = (ROOT / folder / ("README%s.md" % language)).read_text(encoding="utf-8")
+                    start = page.index("practice/check.py " + name)
+                    with self.subTest(name=name, page=language or "en"):
+                        self.assertRegex(page[max(0, start - 1500):start].lower(), mark)
+        self.assertGreater(len(found), 8)
 
 
 class CommandTests(unittest.TestCase):

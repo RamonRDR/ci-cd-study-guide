@@ -99,7 +99,7 @@ Dá valores às entradas de uma action. Os nomes válidos estão no `action.yml`
 
 ## id
 
-Dá um identificador a uma etapa, para que as etapas seguintes leiam as saídas e o resultado dela.
+Dá um identificador a uma etapa, para que as etapas seguintes leiam os outputs e o resultado dela.
 
 **Sintaxe**
 

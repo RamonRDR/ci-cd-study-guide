@@ -11,8 +11,8 @@ Cada sprint é um PR, com revisão e autorização de squash próprias.
 | 3 | M01, M02 e M03 | Concluído |
 | 4 | M04, M05 e M06 | Concluído |
 | 5 | M07, M08 e M10 | Concluído |
-| 6 | Projetos do M09 e avaliações do M11 | Em andamento |
-| 7 | QA final do currículo e contrato de integração | Planejado |
+| 6 | Projetos do M09 e avaliações do M11 | Concluído |
+| 7 | QA final do currículo e contrato de integração | Em andamento |
 | 8 | Identidade visual e README | Planejado |
 | 9 | Release v1.0.0 | Planejado |
 

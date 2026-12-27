@@ -6,7 +6,7 @@ Arquivos, variáveis e linhas especiais que uma etapa usa para falar com o GitHu
 
 ## GITHUB_OUTPUT
 
-Traz o caminho do arquivo onde uma etapa escreve as saídas, um `nome=valor` por linha.
+Traz o caminho do arquivo onde uma etapa escreve os outputs, um `nome=valor` por linha.
 
 **Sintaxe**
 
@@ -22,7 +22,7 @@ echo "NAME=VALUE" >> "$GITHUB_OUTPUT"
   run: echo "name=stockline-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 ```
 
-**Cuidado:** Use `>>`; um único `>` apaga o que a etapa já escreveu. No PowerShell, o caminho é `$env:GITHUB_OUTPUT`. Nunca coloque uma senha em uma saída.
+**Cuidado:** Use `>>`; um único `>` apaga o que a etapa já escreveu. No PowerShell, o caminho é `$env:GITHUB_OUTPUT`. Nunca coloque uma senha em um output.
 
 **Aprenda:** [Outputs de steps e jobs](../../modules/m02/step-and-job-outputs/README.pt-BR.md) · [Documentação](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#setting-an-output-parameter)
 

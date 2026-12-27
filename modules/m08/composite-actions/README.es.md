@@ -108,7 +108,7 @@ Una entrada es texto de fuera. Dentro de la action, `${{ inputs.requirements }}`
 
 ## Actividad guiada
 
-`practice/m08/composite-actions/start/action.yml` construye el paquete de Stockline y debería dar su checksum al job. En la carpeta de la guía:
+`practice/m08/composite-actions/start/action.yml` construye el paquete de Stockline y debería dar su checksum al job. El archivo es vulnerable a propósito: no lo copies a un repositorio antes de corregirlo. En la carpeta de la guía:
 
 ```bash
 python practice/check.py m08/composite-actions

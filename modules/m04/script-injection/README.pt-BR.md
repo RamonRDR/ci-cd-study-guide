@@ -19,7 +19,7 @@ Se o valor é um texto que outra pessoa escolheu, essa pessoa pode escrever um p
 - o título e o texto de um pull request ou issue, comentários e mensagens de commit;
 - o nome de uma branch: o Git aceita nomes com `$`, parênteses e aspas;
 - uma entrada de `workflow_dispatch`, quando é um texto livre;
-- uma saída de uma etapa que leu um destes itens.
+- um output de uma etapa que leu um destes itens.
 
 A solução tem duas metades. Passe o texto por `env`, para ele nunca entrar no script. Depois use a variável do shell entre aspas duplas, `"$TITLE"`, para ela continuar sendo um único valor.
 

@@ -93,7 +93,7 @@ On GitHub, open the package from your profile, in the tab Packages, and look at 
 
 ## Guided activity
 
-The file `practice/m05/publishing-to-a-registry/start/image.yml` publishes in another way. In the folder of the guide:
+The file `practice/m05/publishing-to-a-registry/start/image.yml` publishes in another way. The file is vulnerable on purpose: do not copy it to a repository before you repair it. In the folder of the guide:
 
 ```bash
 python practice/check.py m05/publishing-to-a-registry

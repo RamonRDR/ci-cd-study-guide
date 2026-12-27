@@ -1,4 +1,4 @@
-# This file has problems on purpose. Repair it; do not copy it.
+# Bad example: a vulnerable file. The digest enters a command. Repair it before you copy it to a repository.
 name: Rollback
 run-name: Roll back production to ${{ inputs.version }}
 on:

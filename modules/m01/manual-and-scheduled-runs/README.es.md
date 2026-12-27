@@ -97,7 +97,7 @@ Cualquier persona con acceso de escritura puede pulsar el botón y elegir la ram
 
 ## Actividad guiada
 
-El workflow `practice/m01/manual-and-scheduled-runs/start/python-check.yml` prueba Stockline con otra versión de Python. El equipo quiere:
+El workflow `practice/m01/manual-and-scheduled-runs/start/python-check.yml` prueba Stockline con otra versión de Python. El archivo es vulnerable a propósito: no lo copies a un repositorio antes de corregirlo. El equipo quiere:
 
 1. A mano, una elección entre 3.12, 3.13 y 3.14, y un texto con el motivo.
 2. Por sí solo, una vez por semana, el lunes a las 03:17 en Brasilia (UTC-3), sin `timezone`.

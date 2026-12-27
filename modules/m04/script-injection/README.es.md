@@ -19,7 +19,7 @@ Si el valor es un texto que eligió otra persona, esa persona puede escribir una
 - el título y el texto de un pull request o una issue, los comentarios y los mensajes de commit;
 - el nombre de una rama: Git acepta nombres con `$`, paréntesis y comillas;
 - una entrada de `workflow_dispatch`, cuando es texto libre;
-- una salida de un paso que leyó uno de estos elementos.
+- un output de un paso que leyó uno de estos elementos.
 
 La solución tiene dos mitades. Pasa el texto por `env`, para que nunca entre en el script. Después usa la variable del shell entre comillas dobles, `"$TITLE"`, para que siga siendo un solo valor.
 

@@ -120,7 +120,7 @@ python tools/check_deployment.py http://127.0.0.1:8090 0.2.1
 
 Now go back to `stockline:local` and check that it answers 0.2.0. Before you open `/stock`, predict the number of bolts. Is it right? What do you do about it?
 
-Part two. A colleague wrote a rollback "for emergencies". In the folder of the guide:
+Part two. A colleague wrote a rollback "for emergencies". The file is vulnerable on purpose: do not copy it to a repository before you repair it. In the folder of the guide:
 
 ```bash
 python practice/check.py m07/rolling-back

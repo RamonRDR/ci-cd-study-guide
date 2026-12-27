@@ -1,4 +1,4 @@
-# Exercise: this workflow has problems on purpose. Repair it.
+# Bad example: a vulnerable file. The reason enters a command. Repair it before you copy it to a repository.
 name: Python check
 on:
   workflow_dispatch:

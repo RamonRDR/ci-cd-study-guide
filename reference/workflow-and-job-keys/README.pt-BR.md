@@ -184,7 +184,7 @@ runs-on: ubuntu-latest
 
 ## needs
 
-Indica os jobs que precisam ter sucesso antes de este começar e dá acesso às saídas deles.
+Indica os jobs que precisam ter sucesso antes de este começar e dá acesso aos outputs deles.
 
 **Sintaxe**
 
@@ -198,7 +198,7 @@ needs: [JOB, JOB]
 needs: [lint, test]
 ```
 
-**Cuidado:** Se um job da lista falha ou é pulado, este também é pulado. Ele leva ordem e saídas, não arquivos.
+**Cuidado:** Se um job da lista falha ou é pulado, este também é pulado. Ele leva ordem e outputs, não arquivos.
 
 **Aprenda:** [Dependências entre jobs](../../modules/m02/job-dependencies/README.pt-BR.md) · [Documentação](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds)
 

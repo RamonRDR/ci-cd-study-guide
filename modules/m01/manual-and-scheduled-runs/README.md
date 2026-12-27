@@ -97,7 +97,7 @@ Anyone with write access can press the button and choose the branch, so an input
 
 ## Guided activity
 
-The workflow `practice/m01/manual-and-scheduled-runs/start/python-check.yml` tests Stockline with another version of Python. The team wants:
+The workflow `practice/m01/manual-and-scheduled-runs/start/python-check.yml` tests Stockline with another version of Python. The file is vulnerable on purpose: do not copy it to a repository before you repair it. The team wants:
 
 1. By hand, a choice between 3.12, 3.13 and 3.14, and a text with the reason.
 2. By itself, once a week, on Monday at 03:17 in Brasilia (UTC-3), without `timezone`.

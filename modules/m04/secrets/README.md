@@ -86,7 +86,7 @@ If a secret appears in a log or in a commit, replace it in the system that creat
 
 ## Guided activity
 
-The workflow `practice/m04/secrets/start/warehouse.yml` shows a secret and gives it to too many steps. In the folder of the guide:
+The workflow `practice/m04/secrets/start/warehouse.yml` shows a secret and gives it to too many steps. The file is vulnerable on purpose: do not copy it to a repository before you repair it. In the folder of the guide:
 
 ```bash
 python practice/check.py m04/secrets
