@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import venv
 from pathlib import Path
 
 from practice.check import PRACTICE, ROOT, file_errors, read_exercise
@@ -78,6 +79,11 @@ def run_errors(name):
                 environment[variable] = str(Path(folder) / variable)
                 Path(environment[variable]).touch()
             environment["RUNNER_TEMP"] = folder
+            if any("pip install" in step.get("run", "") for step in job["steps"]):
+                # The packages of an exercise never go to the Python that runs this script.
+                venv.create(Path(folder) / "venv", with_pip=True)
+                programs = Path(folder) / "venv" / ("Scripts" if os.name == "nt" else "bin")
+                environment["PATH"] = str(programs) + os.pathsep + environment["PATH"]
             for number, step in enumerate(job["steps"], 1):
                 if "run" not in step or job_name in skipped or "%s.%d" % (job_name, number) in skipped:
                     continue
