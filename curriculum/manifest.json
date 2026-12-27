@@ -1,0 +1,3354 @@
+{
+  "schemaVersion": "0.1.0",
+  "guideId": "ci-cd-study-guide",
+  "status": "planned",
+  "locales": [
+    "en",
+    "pt-BR",
+    "es"
+  ],
+  "profile": "Standard",
+  "inventory": {
+    "quizzes": [
+      12,
+      12,
+      12
+    ],
+    "challenges": [
+      4,
+      4,
+      4
+    ],
+    "technicalQuestions": [
+      8,
+      8,
+      8
+    ],
+    "projects": [
+      3,
+      3,
+      2
+    ],
+    "mocks": [
+      1,
+      1,
+      1
+    ],
+    "mockMinutes": [
+      30,
+      45,
+      60
+    ],
+    "seniorityOrder": [
+      "junior",
+      "mid-level",
+      "senior"
+    ],
+    "assessmentRecords": 75,
+    "referenceEntries": 100,
+    "referenceCategories": 12
+  },
+  "modules": [
+    {
+      "id": "M00",
+      "order": 1,
+      "titles": {
+        "en": "Getting Started",
+        "pt-BR": "Primeiros passos",
+        "es": "Primeros pasos"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m00.why-automate",
+          "moduleId": "M00",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Why Automate",
+            "pt-BR": "Por que automatizar",
+            "es": "Por qué automatizar"
+          },
+          "objectives": {
+            "en": [
+              "Explain which problems a pipeline solves, which it does not and what it costs to maintain"
+            ],
+            "pt-BR": [
+              "Explicar quais problemas um pipeline resolve, quais não resolve e quanto custa mantê-lo"
+            ],
+            "es": [
+              "Explicar qué problemas resuelve un pipeline, cuáles no y cuánto cuesta mantenerlo"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/why-automate/README.md",
+            "pt-BR": "modules/m00/why-automate/README.pt-BR.md",
+            "es": "modules/m00/why-automate/README.es.md"
+          }
+        },
+        {
+          "id": "m00.integration-delivery-deployment",
+          "moduleId": "M00",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Integration, Delivery and Deployment",
+            "pt-BR": "Integração, entrega e deploy",
+            "es": "Integración, entrega y despliegue"
+          },
+          "objectives": {
+            "en": [
+              "Tell continuous integration, continuous delivery and continuous deployment apart in a real sequence of steps"
+            ],
+            "pt-BR": [
+              "Diferenciar integração contínua, entrega contínua e deploy contínuo em uma sequência real de etapas"
+            ],
+            "es": [
+              "Distinguir integración continua, entrega continua y despliegue continuo en una secuencia real de pasos"
+            ]
+          },
+          "prerequisites": [
+            "m00.why-automate"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/integration-delivery-deployment/README.md",
+            "pt-BR": "modules/m00/integration-delivery-deployment/README.pt-BR.md",
+            "es": "modules/m00/integration-delivery-deployment/README.es.md"
+          }
+        },
+        {
+          "id": "m00.the-stockline-project",
+          "moduleId": "M00",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "The Stockline Project",
+            "pt-BR": "O projeto Stockline",
+            "es": "El proyecto Stockline"
+          },
+          "objectives": {
+            "en": [
+              "Run Stockline and its tests on your own machine, with the commands that the pipeline will repeat"
+            ],
+            "pt-BR": [
+              "Executar o Stockline e os testes dele na sua máquina, com os comandos que o pipeline vai repetir"
+            ],
+            "es": [
+              "Ejecutar Stockline y sus pruebas en tu equipo, con los comandos que el pipeline repetirá"
+            ]
+          },
+          "prerequisites": [
+            "m00.integration-delivery-deployment"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/the-stockline-project/README.md",
+            "pt-BR": "modules/m00/the-stockline-project/README.pt-BR.md",
+            "es": "modules/m00/the-stockline-project/README.es.md"
+          }
+        },
+        {
+          "id": "m00.practice-repository",
+          "moduleId": "M00",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Your Practice Repository",
+            "pt-BR": "Seu repositório de prática",
+            "es": "Tu repositorio de práctica"
+          },
+          "objectives": {
+            "en": [
+              "Prepare a public practice repository with fictional data and check its Actions settings"
+            ],
+            "pt-BR": [
+              "Preparar um repositório público de prática com dados fictícios e conferir as configurações do Actions"
+            ],
+            "es": [
+              "Preparar un repositorio público de práctica con datos ficticios y comprobar su configuración de Actions"
+            ]
+          },
+          "prerequisites": [
+            "m00.the-stockline-project"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/practice-repository/README.md",
+            "pt-BR": "modules/m00/practice-repository/README.pt-BR.md",
+            "es": "modules/m00/practice-repository/README.es.md"
+          }
+        },
+        {
+          "id": "m00.first-workflow",
+          "moduleId": "M00",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Your First Workflow",
+            "pt-BR": "Seu primeiro workflow",
+            "es": "Tu primer workflow"
+          },
+          "objectives": {
+            "en": [
+              "Write a workflow that runs the Stockline tests and find its result on GitHub"
+            ],
+            "pt-BR": [
+              "Escrever um workflow que executa os testes do Stockline e encontrar o resultado no GitHub"
+            ],
+            "es": [
+              "Escribir un workflow que ejecuta las pruebas de Stockline y encontrar su resultado en GitHub"
+            ]
+          },
+          "prerequisites": [
+            "m00.practice-repository"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/first-workflow/README.md",
+            "pt-BR": "modules/m00/first-workflow/README.pt-BR.md",
+            "es": "modules/m00/first-workflow/README.es.md"
+          }
+        },
+        {
+          "id": "m00.checking-workflows-locally",
+          "moduleId": "M00",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Checking Workflows Locally",
+            "pt-BR": "Conferir workflows localmente",
+            "es": "Comprobar workflows localmente"
+          },
+          "objectives": {
+            "en": [
+              "Check a workflow on your own machine and state what a local check cannot prove"
+            ],
+            "pt-BR": [
+              "Conferir um workflow na sua máquina e dizer o que uma conferência local não prova"
+            ],
+            "es": [
+              "Comprobar un workflow en tu equipo y decir qué no demuestra una comprobación local"
+            ]
+          },
+          "prerequisites": [
+            "m00.first-workflow"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/checking-workflows-locally/README.md",
+            "pt-BR": "modules/m00/checking-workflows-locally/README.pt-BR.md",
+            "es": "modules/m00/checking-workflows-locally/README.es.md"
+          }
+        },
+        {
+          "id": "m00.a-failing-check",
+          "moduleId": "M00",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "From a Failing Check to a Fix",
+            "pt-BR": "De um check com falha à correção",
+            "es": "De un check fallido a la corrección"
+          },
+          "objectives": {
+            "en": [
+              "Follow a failing check from the pull request to its cause and prove the fix with a new run"
+            ],
+            "pt-BR": [
+              "Seguir um check com falha do pull request até a causa e provar a correção com uma nova execução"
+            ],
+            "es": [
+              "Seguir un check fallido desde el pull request hasta su causa y demostrar la corrección con una nueva ejecución"
+            ]
+          },
+          "prerequisites": [
+            "m00.checking-workflows-locally"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/a-failing-check/README.md",
+            "pt-BR": "modules/m00/a-failing-check/README.pt-BR.md",
+            "es": "modules/m00/a-failing-check/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "order": 2,
+      "titles": {
+        "en": "Workflows",
+        "pt-BR": "Workflows",
+        "es": "Workflows"
+      },
+      "prerequisites": [
+        "M00"
+      ],
+      "entries": [
+        {
+          "id": "m01.anatomy-of-a-workflow",
+          "moduleId": "M01",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Anatomy of a Workflow",
+            "pt-BR": "Anatomia de um workflow",
+            "es": "Anatomía de un workflow"
+          },
+          "objectives": {
+            "en": [
+              "Name the parts of a workflow file and predict the order in which they run"
+            ],
+            "pt-BR": [
+              "Nomear as partes de um arquivo de workflow e prever a ordem em que rodam"
+            ],
+            "es": [
+              "Nombrar las partes de un archivo de workflow y predecir el orden en que se ejecutan"
+            ]
+          },
+          "prerequisites": [
+            "m00.a-failing-check"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/anatomy-of-a-workflow/README.md",
+            "pt-BR": "modules/m01/anatomy-of-a-workflow/README.pt-BR.md",
+            "es": "modules/m01/anatomy-of-a-workflow/README.es.md"
+          }
+        },
+        {
+          "id": "m01.events-and-filters",
+          "moduleId": "M01",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Events and Filters",
+            "pt-BR": "Eventos e filtros",
+            "es": "Eventos y filtros"
+          },
+          "objectives": {
+            "en": [
+              "Choose the events, branches and paths that start a workflow and explain a run that did not start"
+            ],
+            "pt-BR": [
+              "Escolher os eventos, branches e caminhos que iniciam um workflow e explicar uma execução que não começou"
+            ],
+            "es": [
+              "Elegir los eventos, ramas y rutas que inician un workflow y explicar una ejecución que no empezó"
+            ]
+          },
+          "prerequisites": [
+            "m01.anatomy-of-a-workflow"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/events-and-filters/README.md",
+            "pt-BR": "modules/m01/events-and-filters/README.pt-BR.md",
+            "es": "modules/m01/events-and-filters/README.es.md"
+          }
+        },
+        {
+          "id": "m01.jobs-and-runners",
+          "moduleId": "M01",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Jobs and Runners",
+            "pt-BR": "Jobs e runners",
+            "es": "Jobs y runners"
+          },
+          "objectives": {
+            "en": [
+              "Explain what a job shares with another job and choose the runner of each one"
+            ],
+            "pt-BR": [
+              "Explicar o que um job compartilha com outro e escolher o runner de cada um"
+            ],
+            "es": [
+              "Explicar qué comparte un job con otro y elegir el runner de cada uno"
+            ]
+          },
+          "prerequisites": [
+            "m01.events-and-filters"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/jobs-and-runners/README.md",
+            "pt-BR": "modules/m01/jobs-and-runners/README.pt-BR.md",
+            "es": "modules/m01/jobs-and-runners/README.es.md"
+          }
+        },
+        {
+          "id": "m01.steps-and-shells",
+          "moduleId": "M01",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Steps and Shells",
+            "pt-BR": "Steps e shells",
+            "es": "Steps y shells"
+          },
+          "objectives": {
+            "en": [
+              "Write steps that stop at the first error on Ubuntu and on Windows"
+            ],
+            "pt-BR": [
+              "Escrever steps que param no primeiro erro no Ubuntu e no Windows"
+            ],
+            "es": [
+              "Escribir steps que se detienen en el primer error en Ubuntu y en Windows"
+            ]
+          },
+          "prerequisites": [
+            "m01.jobs-and-runners"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/steps-and-shells/README.md",
+            "pt-BR": "modules/m01/steps-and-shells/README.pt-BR.md",
+            "es": "modules/m01/steps-and-shells/README.es.md"
+          }
+        },
+        {
+          "id": "m01.using-actions",
+          "moduleId": "M01",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Using Actions",
+            "pt-BR": "Usar actions",
+            "es": "Usar actions"
+          },
+          "objectives": {
+            "en": [
+              "Decide between an action and a command, and read the inputs and the source of an action"
+            ],
+            "pt-BR": [
+              "Decidir entre uma action e um comando e ler as entradas e a origem de uma action"
+            ],
+            "es": [
+              "Decidir entre una action y un comando, y leer las entradas y el origen de una action"
+            ]
+          },
+          "prerequisites": [
+            "m01.steps-and-shells"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/using-actions/README.md",
+            "pt-BR": "modules/m01/using-actions/README.pt-BR.md",
+            "es": "modules/m01/using-actions/README.es.md"
+          }
+        },
+        {
+          "id": "m01.manual-and-scheduled-runs",
+          "moduleId": "M01",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Manual and Scheduled Runs",
+            "pt-BR": "Execuções manuais e agendadas",
+            "es": "Ejecuciones manuales y programadas"
+          },
+          "objectives": {
+            "en": [
+              "Start a workflow by hand with validated inputs and schedule one knowing the limits of the schedule"
+            ],
+            "pt-BR": [
+              "Iniciar um workflow à mão com entradas validadas e agendar outro conhecendo os limites do agendamento"
+            ],
+            "es": [
+              "Iniciar un workflow a mano con entradas validadas y programar otro conociendo los límites de la programación"
+            ]
+          },
+          "prerequisites": [
+            "m01.using-actions"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/manual-and-scheduled-runs/README.md",
+            "pt-BR": "modules/m01/manual-and-scheduled-runs/README.pt-BR.md",
+            "es": "modules/m01/manual-and-scheduled-runs/README.es.md"
+          }
+        },
+        {
+          "id": "m01.summaries-and-annotations",
+          "moduleId": "M01",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Summaries and Annotations",
+            "pt-BR": "Resumos e anotações",
+            "es": "Resúmenes y anotaciones"
+          },
+          "objectives": {
+            "en": [
+              "Publish a short summary and annotations that show the cause of a failure without opening the log"
+            ],
+            "pt-BR": [
+              "Publicar um resumo curto e anotações que mostram a causa de uma falha sem abrir o log"
+            ],
+            "es": [
+              "Publicar un resumen corto y anotaciones que muestran la causa de un fallo sin abrir el log"
+            ]
+          },
+          "prerequisites": [
+            "m01.manual-and-scheduled-runs"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/summaries-and-annotations/README.md",
+            "pt-BR": "modules/m01/summaries-and-annotations/README.pt-BR.md",
+            "es": "modules/m01/summaries-and-annotations/README.es.md"
+          }
+        },
+        {
+          "id": "m01.reviewing-a-workflow",
+          "moduleId": "M01",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Reviewing a Workflow",
+            "pt-BR": "Revisar um workflow",
+            "es": "Revisar un workflow"
+          },
+          "objectives": {
+            "en": [
+              "Review a workflow by its event, permissions, versions, time limit and result"
+            ],
+            "pt-BR": [
+              "Revisar um workflow pelo evento, permissões, versões, limite de tempo e resultado"
+            ],
+            "es": [
+              "Revisar un workflow por su evento, permisos, versiones, límite de tiempo y resultado"
+            ]
+          },
+          "prerequisites": [
+            "m01.summaries-and-annotations"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/reviewing-a-workflow/README.md",
+            "pt-BR": "modules/m01/reviewing-a-workflow/README.pt-BR.md",
+            "es": "modules/m01/reviewing-a-workflow/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "order": 3,
+      "titles": {
+        "en": "Data & Flow",
+        "pt-BR": "Dados e fluxo",
+        "es": "Datos y flujo"
+      },
+      "prerequisites": [
+        "M01"
+      ],
+      "entries": [
+        {
+          "id": "m02.variables-and-contexts",
+          "moduleId": "M02",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Variables and Contexts",
+            "pt-BR": "Variáveis e contextos",
+            "es": "Variables y contextos"
+          },
+          "objectives": {
+            "en": [
+              "Choose the right scope for a value and tell a shell variable from a workflow context"
+            ],
+            "pt-BR": [
+              "Escolher o escopo certo para um valor e diferenciar variável do shell e contexto do workflow"
+            ],
+            "es": [
+              "Elegir el alcance correcto de un valor y distinguir una variable del shell de un contexto del workflow"
+            ]
+          },
+          "prerequisites": [
+            "m01.reviewing-a-workflow"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/variables-and-contexts/README.md",
+            "pt-BR": "modules/m02/variables-and-contexts/README.pt-BR.md",
+            "es": "modules/m02/variables-and-contexts/README.es.md"
+          }
+        },
+        {
+          "id": "m02.expressions-and-conditions",
+          "moduleId": "M02",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Expressions and Conditions",
+            "pt-BR": "Expressões e condições",
+            "es": "Expresiones y condiciones"
+          },
+          "objectives": {
+            "en": [
+              "Write conditions that run a step only when it should and predict their result"
+            ],
+            "pt-BR": [
+              "Escrever condições que executam um step só quando devem e prever o resultado delas"
+            ],
+            "es": [
+              "Escribir condiciones que ejecutan un step solo cuando corresponde y predecir su resultado"
+            ]
+          },
+          "prerequisites": [
+            "m02.variables-and-contexts"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/expressions-and-conditions/README.md",
+            "pt-BR": "modules/m02/expressions-and-conditions/README.pt-BR.md",
+            "es": "modules/m02/expressions-and-conditions/README.es.md"
+          }
+        },
+        {
+          "id": "m02.step-and-job-outputs",
+          "moduleId": "M02",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Step and Job Outputs",
+            "pt-BR": "Outputs de steps e jobs",
+            "es": "Outputs de steps y jobs"
+          },
+          "objectives": {
+            "en": [
+              "Pass a small value from one step to another and from one job to another"
+            ],
+            "pt-BR": [
+              "Passar um valor pequeno de um step para outro e de um job para outro"
+            ],
+            "es": [
+              "Pasar un valor pequeño de un step a otro y de un job a otro"
+            ]
+          },
+          "prerequisites": [
+            "m02.expressions-and-conditions"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/step-and-job-outputs/README.md",
+            "pt-BR": "modules/m02/step-and-job-outputs/README.pt-BR.md",
+            "es": "modules/m02/step-and-job-outputs/README.es.md"
+          }
+        },
+        {
+          "id": "m02.job-dependencies",
+          "moduleId": "M02",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Job Dependencies",
+            "pt-BR": "Dependências entre jobs",
+            "es": "Dependencias entre jobs"
+          },
+          "objectives": {
+            "en": [
+              "Order jobs by what they need and explain what happens after a failed or skipped job"
+            ],
+            "pt-BR": [
+              "Ordenar jobs pelo que precisam e explicar o que acontece depois de um job que falhou ou foi pulado"
+            ],
+            "es": [
+              "Ordenar jobs por lo que necesitan y explicar qué ocurre después de un job fallido u omitido"
+            ]
+          },
+          "prerequisites": [
+            "m02.step-and-job-outputs"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/job-dependencies/README.md",
+            "pt-BR": "modules/m02/job-dependencies/README.pt-BR.md",
+            "es": "modules/m02/job-dependencies/README.es.md"
+          }
+        },
+        {
+          "id": "m02.matrix-builds",
+          "moduleId": "M02",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Matrix Builds",
+            "pt-BR": "Matriz de execuções",
+            "es": "Matriz de ejecuciones"
+          },
+          "objectives": {
+            "en": [
+              "Run the same checks on several systems and versions without repeating the job"
+            ],
+            "pt-BR": [
+              "Executar as mesmas verificações em vários sistemas e versões sem repetir o job"
+            ],
+            "es": [
+              "Ejecutar las mismas comprobaciones en varios sistemas y versiones sin repetir el job"
+            ]
+          },
+          "prerequisites": [
+            "m02.job-dependencies"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/matrix-builds/README.md",
+            "pt-BR": "modules/m02/matrix-builds/README.pt-BR.md",
+            "es": "modules/m02/matrix-builds/README.es.md"
+          }
+        },
+        {
+          "id": "m02.timeouts-and-failures",
+          "moduleId": "M02",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Timeouts and Failures",
+            "pt-BR": "Timeouts e falhas",
+            "es": "Timeouts y fallos"
+          },
+          "objectives": {
+            "en": [
+              "Limit the time of a job and decide which failures stop the pipeline"
+            ],
+            "pt-BR": [
+              "Limitar o tempo de um job e decidir quais falhas param o pipeline"
+            ],
+            "es": [
+              "Limitar el tiempo de un job y decidir qué fallos detienen el pipeline"
+            ]
+          },
+          "prerequisites": [
+            "m02.matrix-builds"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/timeouts-and-failures/README.md",
+            "pt-BR": "modules/m02/timeouts-and-failures/README.pt-BR.md",
+            "es": "modules/m02/timeouts-and-failures/README.es.md"
+          }
+        },
+        {
+          "id": "m02.concurrency",
+          "moduleId": "M02",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Concurrency",
+            "pt-BR": "Concorrência",
+            "es": "Concurrencia"
+          },
+          "objectives": {
+            "en": [
+              "Cancel replaced runs of a pull request without interrupting a deployment"
+            ],
+            "pt-BR": [
+              "Cancelar execuções substituídas de um pull request sem interromper um deploy"
+            ],
+            "es": [
+              "Cancelar ejecuciones reemplazadas de un pull request sin interrumpir un despliegue"
+            ]
+          },
+          "prerequisites": [
+            "m02.timeouts-and-failures"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/concurrency/README.md",
+            "pt-BR": "modules/m02/concurrency/README.pt-BR.md",
+            "es": "modules/m02/concurrency/README.es.md"
+          }
+        },
+        {
+          "id": "m02.status-functions-and-cleanup",
+          "moduleId": "M02",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Status Functions and Cleanup",
+            "pt-BR": "Funções de status e limpeza",
+            "es": "Funciones de estado y limpieza"
+          },
+          "objectives": {
+            "en": [
+              "Keep evidence and clean up after a failure without hiding the failure"
+            ],
+            "pt-BR": [
+              "Guardar evidências e limpar depois de uma falha sem esconder a falha"
+            ],
+            "es": [
+              "Guardar evidencias y limpiar después de un fallo sin ocultar el fallo"
+            ]
+          },
+          "prerequisites": [
+            "m02.concurrency"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/status-functions-and-cleanup/README.md",
+            "pt-BR": "modules/m02/status-functions-and-cleanup/README.pt-BR.md",
+            "es": "modules/m02/status-functions-and-cleanup/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "order": 4,
+      "titles": {
+        "en": "Tests & Quality Gates",
+        "pt-BR": "Testes e critérios de qualidade",
+        "es": "Pruebas y criterios de calidad"
+      },
+      "prerequisites": [
+        "M02"
+      ],
+      "entries": [
+        {
+          "id": "m03.tests-in-the-pipeline",
+          "moduleId": "M03",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Tests in the Pipeline",
+            "pt-BR": "Testes no pipeline",
+            "es": "Pruebas en el pipeline"
+          },
+          "objectives": {
+            "en": [
+              "Run the same test command locally and in the pipeline, and read a result that is not ambiguous"
+            ],
+            "pt-BR": [
+              "Executar o mesmo comando de testes localmente e no pipeline e ler um resultado sem ambiguidade"
+            ],
+            "es": [
+              "Ejecutar el mismo comando de pruebas localmente y en el pipeline, y leer un resultado sin ambigüedad"
+            ]
+          },
+          "prerequisites": [
+            "m02.status-functions-and-cleanup"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/tests-in-the-pipeline/README.md",
+            "pt-BR": "modules/m03/tests-in-the-pipeline/README.pt-BR.md",
+            "es": "modules/m03/tests-in-the-pipeline/README.es.md"
+          }
+        },
+        {
+          "id": "m03.linting-and-formatting",
+          "moduleId": "M03",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Linting and Formatting",
+            "pt-BR": "Lint e formatação",
+            "es": "Lint y formato"
+          },
+          "objectives": {
+            "en": [
+              "Add a style check with a fixed version that fails without changing the code"
+            ],
+            "pt-BR": [
+              "Adicionar uma verificação de estilo com versão fixada que falha sem alterar o código"
+            ],
+            "es": [
+              "Añadir una comprobación de estilo con versión fijada que falla sin cambiar el código"
+            ]
+          },
+          "prerequisites": [
+            "m03.tests-in-the-pipeline"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/linting-and-formatting/README.md",
+            "pt-BR": "modules/m03/linting-and-formatting/README.pt-BR.md",
+            "es": "modules/m03/linting-and-formatting/README.es.md"
+          }
+        },
+        {
+          "id": "m03.installing-dependencies",
+          "moduleId": "M03",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Installing Dependencies",
+            "pt-BR": "Instalar dependências",
+            "es": "Instalar dependencias"
+          },
+          "objectives": {
+            "en": [
+              "Install exact versions with hashes so that every run tests the same packages"
+            ],
+            "pt-BR": [
+              "Instalar versões exatas com hashes para que toda execução teste os mesmos pacotes"
+            ],
+            "es": [
+              "Instalar versiones exactas con hashes para que cada ejecución pruebe los mismos paquetes"
+            ]
+          },
+          "prerequisites": [
+            "m03.linting-and-formatting"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/installing-dependencies/README.md",
+            "pt-BR": "modules/m03/installing-dependencies/README.pt-BR.md",
+            "es": "modules/m03/installing-dependencies/README.es.md"
+          }
+        },
+        {
+          "id": "m03.caching-dependencies",
+          "moduleId": "M03",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Caching Dependencies",
+            "pt-BR": "Cache de dependências",
+            "es": "Caché de dependencias"
+          },
+          "objectives": {
+            "en": [
+              "Choose a cache key that saves time and never decides whether the result is correct"
+            ],
+            "pt-BR": [
+              "Escolher uma chave de cache que economiza tempo e nunca decide se o resultado está certo"
+            ],
+            "es": [
+              "Elegir una clave de caché que ahorra tiempo y nunca decide si el resultado es correcto"
+            ]
+          },
+          "prerequisites": [
+            "m03.installing-dependencies"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/caching-dependencies/README.md",
+            "pt-BR": "modules/m03/caching-dependencies/README.pt-BR.md",
+            "es": "modules/m03/caching-dependencies/README.es.md"
+          }
+        },
+        {
+          "id": "m03.service-containers",
+          "moduleId": "M03",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Service Containers",
+            "pt-BR": "Containers de serviço",
+            "es": "Contenedores de servicio"
+          },
+          "objectives": {
+            "en": [
+              "Test Stockline against a disposable PostgreSQL that is ready before the tests start"
+            ],
+            "pt-BR": [
+              "Testar o Stockline com um PostgreSQL descartável que está pronto antes de os testes começarem"
+            ],
+            "es": [
+              "Probar Stockline con un PostgreSQL desechable que está listo antes de que empiecen las pruebas"
+            ]
+          },
+          "prerequisites": [
+            "m03.caching-dependencies"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/service-containers/README.md",
+            "pt-BR": "modules/m03/service-containers/README.pt-BR.md",
+            "es": "modules/m03/service-containers/README.es.md"
+          }
+        },
+        {
+          "id": "m03.coverage-and-reports",
+          "moduleId": "M03",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Coverage and Reports",
+            "pt-BR": "Cobertura e relatórios",
+            "es": "Cobertura e informes"
+          },
+          "objectives": {
+            "en": [
+              "Publish the coverage of a run and explain what a minimum percentage does not prove"
+            ],
+            "pt-BR": [
+              "Publicar a cobertura de uma execução e explicar o que uma porcentagem mínima não prova"
+            ],
+            "es": [
+              "Publicar la cobertura de una ejecución y explicar qué no demuestra un porcentaje mínimo"
+            ]
+          },
+          "prerequisites": [
+            "m03.service-containers"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/coverage-and-reports/README.md",
+            "pt-BR": "modules/m03/coverage-and-reports/README.pt-BR.md",
+            "es": "modules/m03/coverage-and-reports/README.es.md"
+          }
+        },
+        {
+          "id": "m03.required-checks",
+          "moduleId": "M03",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Required Checks",
+            "pt-BR": "Checks obrigatórios",
+            "es": "Checks obligatorios"
+          },
+          "objectives": {
+            "en": [
+              "Require the right checks before a merge and avoid the ones that never report"
+            ],
+            "pt-BR": [
+              "Exigir os checks certos antes de um merge e evitar os que nunca dão resultado"
+            ],
+            "es": [
+              "Exigir los checks correctos antes de un merge y evitar los que nunca dan resultado"
+            ]
+          },
+          "prerequisites": [
+            "m03.coverage-and-reports"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/required-checks/README.md",
+            "pt-BR": "modules/m03/required-checks/README.pt-BR.md",
+            "es": "modules/m03/required-checks/README.es.md"
+          }
+        },
+        {
+          "id": "m03.a-faster-pipeline",
+          "moduleId": "M03",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "A Faster Pipeline",
+            "pt-BR": "Um pipeline mais rápido",
+            "es": "Un pipeline más rápido"
+          },
+          "objectives": {
+            "en": [
+              "Measure where a pipeline spends time and shorten it without removing a check"
+            ],
+            "pt-BR": [
+              "Medir onde um pipeline gasta tempo e encurtá-lo sem retirar uma verificação"
+            ],
+            "es": [
+              "Medir dónde gasta tiempo un pipeline y acortarlo sin quitar una comprobación"
+            ]
+          },
+          "prerequisites": [
+            "m03.required-checks"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/a-faster-pipeline/README.md",
+            "pt-BR": "modules/m03/a-faster-pipeline/README.pt-BR.md",
+            "es": "modules/m03/a-faster-pipeline/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "order": 5,
+      "titles": {
+        "en": "Pipeline Security",
+        "pt-BR": "Segurança do pipeline",
+        "es": "Seguridad del pipeline"
+      },
+      "prerequisites": [
+        "M03"
+      ],
+      "entries": [
+        {
+          "id": "m04.what-a-pipeline-can-reach",
+          "moduleId": "M04",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "What a Pipeline Can Reach",
+            "pt-BR": "O que um pipeline alcança",
+            "es": "Qué alcanza un pipeline"
+          },
+          "objectives": {
+            "en": [
+              "List what an attacker gains by controlling each part of a pipeline"
+            ],
+            "pt-BR": [
+              "Listar o que um atacante ganha ao controlar cada parte de um pipeline"
+            ],
+            "es": [
+              "Enumerar qué gana un atacante al controlar cada parte de un pipeline"
+            ]
+          },
+          "prerequisites": [
+            "m03.a-faster-pipeline"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/what-a-pipeline-can-reach/README.md",
+            "pt-BR": "modules/m04/what-a-pipeline-can-reach/README.pt-BR.md",
+            "es": "modules/m04/what-a-pipeline-can-reach/README.es.md"
+          }
+        },
+        {
+          "id": "m04.token-permissions",
+          "moduleId": "M04",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Token Permissions",
+            "pt-BR": "Permissões do token",
+            "es": "Permisos del token"
+          },
+          "objectives": {
+            "en": [
+              "Give each job only the permissions that it uses and read the error of a missing one"
+            ],
+            "pt-BR": [
+              "Dar a cada job só as permissões que ele usa e ler o erro de uma que falta"
+            ],
+            "es": [
+              "Dar a cada job solo los permisos que usa y leer el error de uno que falta"
+            ]
+          },
+          "prerequisites": [
+            "m04.what-a-pipeline-can-reach"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/token-permissions/README.md",
+            "pt-BR": "modules/m04/token-permissions/README.pt-BR.md",
+            "es": "modules/m04/token-permissions/README.es.md"
+          }
+        },
+        {
+          "id": "m04.secrets",
+          "moduleId": "M04",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Secrets",
+            "pt-BR": "Segredos",
+            "es": "Secretos"
+          },
+          "objectives": {
+            "en": [
+              "Pass a fictional secret to one step only and explain why masking is not protection"
+            ],
+            "pt-BR": [
+              "Passar um segredo fictício a um único step e explicar por que mascarar não é proteger"
+            ],
+            "es": [
+              "Pasar un secreto ficticio a un único step y explicar por qué enmascarar no es proteger"
+            ]
+          },
+          "prerequisites": [
+            "m04.token-permissions"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/secrets/README.md",
+            "pt-BR": "modules/m04/secrets/README.pt-BR.md",
+            "es": "modules/m04/secrets/README.es.md"
+          }
+        },
+        {
+          "id": "m04.script-injection",
+          "moduleId": "M04",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Script Injection",
+            "pt-BR": "Injeção de script",
+            "es": "Inyección de script"
+          },
+          "objectives": {
+            "en": [
+              "Recognize text from outside that becomes a command and pass it safely"
+            ],
+            "pt-BR": [
+              "Reconhecer texto de fora que vira comando e passá-lo com segurança"
+            ],
+            "es": [
+              "Reconocer texto externo que se convierte en comando y pasarlo de forma segura"
+            ]
+          },
+          "prerequisites": [
+            "m04.secrets"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/script-injection/README.md",
+            "pt-BR": "modules/m04/script-injection/README.pt-BR.md",
+            "es": "modules/m04/script-injection/README.es.md"
+          }
+        },
+        {
+          "id": "m04.pull-requests-from-forks",
+          "moduleId": "M04",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Pull Requests from Forks",
+            "pt-BR": "Pull requests de forks",
+            "es": "Pull requests de forks"
+          },
+          "objectives": {
+            "en": [
+              "Test a contribution from a fork without giving it secrets or a write token"
+            ],
+            "pt-BR": [
+              "Testar uma contribuição de um fork sem dar a ela segredos nem um token de escrita"
+            ],
+            "es": [
+              "Probar una contribución de un fork sin darle secretos ni un token de escritura"
+            ]
+          },
+          "prerequisites": [
+            "m04.script-injection"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/pull-requests-from-forks/README.md",
+            "pt-BR": "modules/m04/pull-requests-from-forks/README.pt-BR.md",
+            "es": "modules/m04/pull-requests-from-forks/README.es.md"
+          }
+        },
+        {
+          "id": "m04.pinning-actions",
+          "moduleId": "M04",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Pinning Actions",
+            "pt-BR": "Fixar actions",
+            "es": "Fijar actions"
+          },
+          "objectives": {
+            "en": [
+              "Fix the exact commit of each action by SHA or lockfile and say what stays outside"
+            ],
+            "pt-BR": [
+              "Fixar o commit exato de cada action por SHA ou lockfile e dizer o que fica de fora"
+            ],
+            "es": [
+              "Fijar el commit exacto de cada action por SHA o lockfile y decir qué queda fuera"
+            ]
+          },
+          "prerequisites": [
+            "m04.pull-requests-from-forks"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/pinning-actions/README.md",
+            "pt-BR": "modules/m04/pinning-actions/README.pt-BR.md",
+            "es": "modules/m04/pinning-actions/README.es.md"
+          }
+        },
+        {
+          "id": "m04.updating-dependencies",
+          "moduleId": "M04",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Updating Dependencies",
+            "pt-BR": "Atualizar dependências",
+            "es": "Actualizar dependencias"
+          },
+          "objectives": {
+            "en": [
+              "Review an automatic update of an action or package before accepting it"
+            ],
+            "pt-BR": [
+              "Revisar uma atualização automática de action ou pacote antes de aceitá-la"
+            ],
+            "es": [
+              "Revisar una actualización automática de una action o un paquete antes de aceptarla"
+            ]
+          },
+          "prerequisites": [
+            "m04.pinning-actions"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/updating-dependencies/README.md",
+            "pt-BR": "modules/m04/updating-dependencies/README.pt-BR.md",
+            "es": "modules/m04/updating-dependencies/README.es.md"
+          }
+        },
+        {
+          "id": "m04.short-lived-credentials",
+          "moduleId": "M04",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Short-Lived Credentials",
+            "pt-BR": "Credenciais temporárias",
+            "es": "Credenciales temporales"
+          },
+          "objectives": {
+            "en": [
+              "Explain how a job proves its identity with OIDC and why that replaces a stored key"
+            ],
+            "pt-BR": [
+              "Explicar como um job prova a identidade dele com OIDC e por que isso substitui uma chave guardada"
+            ],
+            "es": [
+              "Explicar cómo un job demuestra su identidad con OIDC y por qué eso reemplaza una clave guardada"
+            ]
+          },
+          "prerequisites": [
+            "m04.updating-dependencies"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/short-lived-credentials/README.md",
+            "pt-BR": "modules/m04/short-lived-credentials/README.pt-BR.md",
+            "es": "modules/m04/short-lived-credentials/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "order": 6,
+      "titles": {
+        "en": "Artifacts & Images",
+        "pt-BR": "Artefatos e imagens",
+        "es": "Artefactos e imágenes"
+      },
+      "prerequisites": [
+        "M04"
+      ],
+      "entries": [
+        {
+          "id": "m05.what-to-keep",
+          "moduleId": "M05",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "What to Keep from a Run",
+            "pt-BR": "O que guardar de uma execução",
+            "es": "Qué guardar de una ejecución"
+          },
+          "objectives": {
+            "en": [
+              "Separate artifact, cache and output, and choose how long to keep each file"
+            ],
+            "pt-BR": [
+              "Separar artefato, cache e output e escolher por quanto tempo guardar cada arquivo"
+            ],
+            "es": [
+              "Separar artefacto, caché y output, y elegir cuánto tiempo guardar cada archivo"
+            ]
+          },
+          "prerequisites": [
+            "m04.short-lived-credentials"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/what-to-keep/README.md",
+            "pt-BR": "modules/m05/what-to-keep/README.pt-BR.md",
+            "es": "modules/m05/what-to-keep/README.es.md"
+          }
+        },
+        {
+          "id": "m05.sharing-artifacts",
+          "moduleId": "M05",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Sharing Artifacts Between Jobs",
+            "pt-BR": "Compartilhar artefatos entre jobs",
+            "es": "Compartir artefactos entre jobs"
+          },
+          "objectives": {
+            "en": [
+              "Build once and use the same file in the next jobs"
+            ],
+            "pt-BR": [
+              "Construir uma vez e usar o mesmo arquivo nos jobs seguintes"
+            ],
+            "es": [
+              "Construir una vez y usar el mismo archivo en los jobs siguientes"
+            ]
+          },
+          "prerequisites": [
+            "m05.what-to-keep"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/sharing-artifacts/README.md",
+            "pt-BR": "modules/m05/sharing-artifacts/README.pt-BR.md",
+            "es": "modules/m05/sharing-artifacts/README.es.md"
+          }
+        },
+        {
+          "id": "m05.reproducible-builds",
+          "moduleId": "M05",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Reproducible Builds",
+            "pt-BR": "Builds reproduzíveis",
+            "es": "Builds reproducibles"
+          },
+          "objectives": {
+            "en": [
+              "Produce the same package from the same source and compare it by checksum"
+            ],
+            "pt-BR": [
+              "Produzir o mesmo pacote a partir do mesmo código e compará-lo por checksum"
+            ],
+            "es": [
+              "Producir el mismo paquete a partir del mismo código y compararlo por checksum"
+            ]
+          },
+          "prerequisites": [
+            "m05.sharing-artifacts"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/reproducible-builds/README.md",
+            "pt-BR": "modules/m05/reproducible-builds/README.pt-BR.md",
+            "es": "modules/m05/reproducible-builds/README.es.md"
+          }
+        },
+        {
+          "id": "m05.building-the-image",
+          "moduleId": "M05",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Building the Image",
+            "pt-BR": "Construir a imagem",
+            "es": "Construir la imagen"
+          },
+          "objectives": {
+            "en": [
+              "Build and test the Stockline image in the pipeline before publishing it"
+            ],
+            "pt-BR": [
+              "Construir e testar a imagem do Stockline no pipeline antes de publicá-la"
+            ],
+            "es": [
+              "Construir y probar la imagen de Stockline en el pipeline antes de publicarla"
+            ]
+          },
+          "prerequisites": [
+            "m05.reproducible-builds"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/building-the-image/README.md",
+            "pt-BR": "modules/m05/building-the-image/README.pt-BR.md",
+            "es": "modules/m05/building-the-image/README.es.md"
+          }
+        },
+        {
+          "id": "m05.publishing-to-a-registry",
+          "moduleId": "M05",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Publishing to a Registry",
+            "pt-BR": "Publicar em um registry",
+            "es": "Publicar en un registry"
+          },
+          "objectives": {
+            "en": [
+              "Publish an image to the GitHub registry with the token of the job, only from the main branch or a tag"
+            ],
+            "pt-BR": [
+              "Publicar uma imagem no registry do GitHub com o token do job, só a partir da branch principal ou de uma tag"
+            ],
+            "es": [
+              "Publicar una imagen en el registry de GitHub con el token del job, solo desde la rama principal o una etiqueta"
+            ]
+          },
+          "prerequisites": [
+            "m05.building-the-image"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/publishing-to-a-registry/README.md",
+            "pt-BR": "modules/m05/publishing-to-a-registry/README.pt-BR.md",
+            "es": "modules/m05/publishing-to-a-registry/README.es.md"
+          }
+        },
+        {
+          "id": "m05.tags-digests-and-labels",
+          "moduleId": "M05",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Tags, Digests and Labels",
+            "pt-BR": "Tags, digests e labels",
+            "es": "Etiquetas, digests y labels"
+          },
+          "objectives": {
+            "en": [
+              "Trace an image back to its commit and refer to it by digest"
+            ],
+            "pt-BR": [
+              "Rastrear uma imagem até o commit dela e referi-la pelo digest"
+            ],
+            "es": [
+              "Rastrear una imagen hasta su commit y referirse a ella por su digest"
+            ]
+          },
+          "prerequisites": [
+            "m05.publishing-to-a-registry"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/tags-digests-and-labels/README.md",
+            "pt-BR": "modules/m05/tags-digests-and-labels/README.pt-BR.md",
+            "es": "modules/m05/tags-digests-and-labels/README.es.md"
+          }
+        },
+        {
+          "id": "m05.provenance-attestations",
+          "moduleId": "M05",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Provenance Attestations",
+            "pt-BR": "Atestados de origem",
+            "es": "Atestaciones de procedencia"
+          },
+          "objectives": {
+            "en": [
+              "Verify where an artifact was built and state what an attestation does not prove"
+            ],
+            "pt-BR": [
+              "Verificar onde um artefato foi construído e dizer o que um atestado não prova"
+            ],
+            "es": [
+              "Verificar dónde se construyó un artefacto y decir qué no demuestra una atestación"
+            ]
+          },
+          "prerequisites": [
+            "m05.tags-digests-and-labels"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/provenance-attestations/README.md",
+            "pt-BR": "modules/m05/provenance-attestations/README.pt-BR.md",
+            "es": "modules/m05/provenance-attestations/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "order": 7,
+      "titles": {
+        "en": "Versions & Releases",
+        "pt-BR": "Versões e releases",
+        "es": "Versiones y releases"
+      },
+      "prerequisites": [
+        "M05"
+      ],
+      "entries": [
+        {
+          "id": "m06.choosing-a-version",
+          "moduleId": "M06",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Choosing a Version",
+            "pt-BR": "Escolher uma versão",
+            "es": "Elegir una versión"
+          },
+          "objectives": {
+            "en": [
+              "Choose the next version number from the effect of a change on the user"
+            ],
+            "pt-BR": [
+              "Escolher o próximo número de versão pelo efeito de uma mudança para o usuário"
+            ],
+            "es": [
+              "Elegir el siguiente número de versión según el efecto de un cambio en el usuario"
+            ]
+          },
+          "prerequisites": [
+            "m05.provenance-attestations"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/choosing-a-version/README.md",
+            "pt-BR": "modules/m06/choosing-a-version/README.pt-BR.md",
+            "es": "modules/m06/choosing-a-version/README.es.md"
+          }
+        },
+        {
+          "id": "m06.one-source-of-version",
+          "moduleId": "M06",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "One Source for the Version",
+            "pt-BR": "Uma só fonte da versão",
+            "es": "Una sola fuente de la versión"
+          },
+          "objectives": {
+            "en": [
+              "Stop a release when the tag, the code and the changelog disagree"
+            ],
+            "pt-BR": [
+              "Parar uma release quando a tag, o código e o changelog não concordam"
+            ],
+            "es": [
+              "Detener una release cuando la etiqueta, el código y el changelog no coinciden"
+            ]
+          },
+          "prerequisites": [
+            "m06.choosing-a-version"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/one-source-of-version/README.md",
+            "pt-BR": "modules/m06/one-source-of-version/README.pt-BR.md",
+            "es": "modules/m06/one-source-of-version/README.es.md"
+          }
+        },
+        {
+          "id": "m06.changelog-and-notes",
+          "moduleId": "M06",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Changelog and Release Notes",
+            "pt-BR": "Changelog e notas de release",
+            "es": "Changelog y notas de release"
+          },
+          "objectives": {
+            "en": [
+              "Write notes that tell a user what changed, what may break and what to do"
+            ],
+            "pt-BR": [
+              "Escrever notas que dizem ao usuário o que mudou, o que pode quebrar e o que fazer"
+            ],
+            "es": [
+              "Escribir notas que dicen al usuario qué cambió, qué puede romperse y qué hacer"
+            ]
+          },
+          "prerequisites": [
+            "m06.one-source-of-version"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/changelog-and-notes/README.md",
+            "pt-BR": "modules/m06/changelog-and-notes/README.pt-BR.md",
+            "es": "modules/m06/changelog-and-notes/README.es.md"
+          }
+        },
+        {
+          "id": "m06.release-from-a-tag",
+          "moduleId": "M06",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "A Release from a Tag",
+            "pt-BR": "Uma release a partir de uma tag",
+            "es": "Una release desde una etiqueta"
+          },
+          "objectives": {
+            "en": [
+              "Publish a release from a tag with the files that the pipeline tested"
+            ],
+            "pt-BR": [
+              "Publicar uma release a partir de uma tag com os arquivos que o pipeline testou"
+            ],
+            "es": [
+              "Publicar una release desde una etiqueta con los archivos que el pipeline probó"
+            ]
+          },
+          "prerequisites": [
+            "m06.changelog-and-notes"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/release-from-a-tag/README.md",
+            "pt-BR": "modules/m06/release-from-a-tag/README.pt-BR.md",
+            "es": "modules/m06/release-from-a-tag/README.es.md"
+          }
+        },
+        {
+          "id": "m06.promoting-the-same-artifact",
+          "moduleId": "M06",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Promoting the Same Artifact",
+            "pt-BR": "Promover o mesmo artefato",
+            "es": "Promover el mismo artefacto"
+          },
+          "objectives": {
+            "en": [
+              "Move one artifact through the environments without building it again"
+            ],
+            "pt-BR": [
+              "Levar um único artefato pelos ambientes sem construí-lo de novo"
+            ],
+            "es": [
+              "Llevar un único artefacto por los entornos sin volver a construirlo"
+            ]
+          },
+          "prerequisites": [
+            "m06.release-from-a-tag"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/promoting-the-same-artifact/README.md",
+            "pt-BR": "modules/m06/promoting-the-same-artifact/README.pt-BR.md",
+            "es": "modules/m06/promoting-the-same-artifact/README.es.md"
+          }
+        },
+        {
+          "id": "m06.repeatable-releases",
+          "moduleId": "M06",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Repeatable Releases",
+            "pt-BR": "Releases que podem ser repetidas",
+            "es": "Releases que se pueden repetir"
+          },
+          "objectives": {
+            "en": [
+              "Make a release that failed halfway safe to run again"
+            ],
+            "pt-BR": [
+              "Tornar segura a repetição de uma release que falhou no meio"
+            ],
+            "es": [
+              "Hacer que una release que falló a mitad pueda ejecutarse otra vez con seguridad"
+            ]
+          },
+          "prerequisites": [
+            "m06.promoting-the-same-artifact"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/repeatable-releases/README.md",
+            "pt-BR": "modules/m06/repeatable-releases/README.pt-BR.md",
+            "es": "modules/m06/repeatable-releases/README.es.md"
+          }
+        },
+        {
+          "id": "m06.correcting-a-release",
+          "moduleId": "M06",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Correcting a Release",
+            "pt-BR": "Corrigir uma release",
+            "es": "Corregir una release"
+          },
+          "objectives": {
+            "en": [
+              "Correct a bad release with a new version instead of moving its tag"
+            ],
+            "pt-BR": [
+              "Corrigir uma release ruim com uma versão nova em vez de mover a tag"
+            ],
+            "es": [
+              "Corregir una release defectuosa con una versión nueva en lugar de mover su etiqueta"
+            ]
+          },
+          "prerequisites": [
+            "m06.repeatable-releases"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/correcting-a-release/README.md",
+            "pt-BR": "modules/m06/correcting-a-release/README.pt-BR.md",
+            "es": "modules/m06/correcting-a-release/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "order": 8,
+      "titles": {
+        "en": "Deployment & Rollback",
+        "pt-BR": "Deploy e rollback",
+        "es": "Despliegue y rollback"
+      },
+      "prerequisites": [
+        "M06"
+      ],
+      "entries": [
+        {
+          "id": "m07.what-a-deployment-changes",
+          "moduleId": "M07",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "What a Deployment Changes",
+            "pt-BR": "O que um deploy muda",
+            "es": "Qué cambia un despliegue"
+          },
+          "objectives": {
+            "en": [
+              "Tell a release from a deployment and list what changes when a version goes live"
+            ],
+            "pt-BR": [
+              "Diferenciar release e deploy e listar o que muda quando uma versão entra no ar"
+            ],
+            "es": [
+              "Distinguir una release de un despliegue y enumerar qué cambia cuando una versión entra en servicio"
+            ]
+          },
+          "prerequisites": [
+            "m06.correcting-a-release"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/what-a-deployment-changes/README.md",
+            "pt-BR": "modules/m07/what-a-deployment-changes/README.pt-BR.md",
+            "es": "modules/m07/what-a-deployment-changes/README.es.md"
+          }
+        },
+        {
+          "id": "m07.environments-and-approval",
+          "moduleId": "M07",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Environments and Approval",
+            "pt-BR": "Ambientes e aprovação",
+            "es": "Entornos y aprobación"
+          },
+          "objectives": {
+            "en": [
+              "Protect an environment with an approval and limit which branch or tag reaches it"
+            ],
+            "pt-BR": [
+              "Proteger um ambiente com uma aprovação e limitar qual branch ou tag chega a ele"
+            ],
+            "es": [
+              "Proteger un entorno con una aprobación y limitar qué rama o etiqueta llega a él"
+            ]
+          },
+          "prerequisites": [
+            "m07.what-a-deployment-changes"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/environments-and-approval/README.md",
+            "pt-BR": "modules/m07/environments-and-approval/README.pt-BR.md",
+            "es": "modules/m07/environments-and-approval/README.es.md"
+          }
+        },
+        {
+          "id": "m07.deploying-to-staging",
+          "moduleId": "M07",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Deploying to Staging",
+            "pt-BR": "Deploy em homologação",
+            "es": "Despliegue en staging"
+          },
+          "objectives": {
+            "en": [
+              "Deploy an image by digest to a disposable staging and record what is running"
+            ],
+            "pt-BR": [
+              "Fazer o deploy de uma imagem por digest em uma homologação descartável e registrar o que está rodando"
+            ],
+            "es": [
+              "Desplegar una imagen por digest en un staging desechable y registrar qué se está ejecutando"
+            ]
+          },
+          "prerequisites": [
+            "m07.environments-and-approval"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/deploying-to-staging/README.md",
+            "pt-BR": "modules/m07/deploying-to-staging/README.pt-BR.md",
+            "es": "modules/m07/deploying-to-staging/README.es.md"
+          }
+        },
+        {
+          "id": "m07.checks-after-deployment",
+          "moduleId": "M07",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Checks After Deployment",
+            "pt-BR": "Verificações depois do deploy",
+            "es": "Comprobaciones después del despliegue"
+          },
+          "objectives": {
+            "en": [
+              "Decide with health, version and one real operation whether a deployment worked"
+            ],
+            "pt-BR": [
+              "Decidir com saúde, versão e uma operação real se um deploy funcionou"
+            ],
+            "es": [
+              "Decidir con la salud, la versión y una operación real si un despliegue funcionó"
+            ]
+          },
+          "prerequisites": [
+            "m07.deploying-to-staging"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/checks-after-deployment/README.md",
+            "pt-BR": "modules/m07/checks-after-deployment/README.pt-BR.md",
+            "es": "modules/m07/checks-after-deployment/README.es.md"
+          }
+        },
+        {
+          "id": "m07.rolling-back",
+          "moduleId": "M07",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Rolling Back",
+            "pt-BR": "Voltar atrás",
+            "es": "Volver atrás"
+          },
+          "objectives": {
+            "en": [
+              "Return to the previous digest and prove that the service works again"
+            ],
+            "pt-BR": [
+              "Voltar ao digest anterior e provar que o serviço funciona de novo"
+            ],
+            "es": [
+              "Volver al digest anterior y demostrar que el servicio funciona otra vez"
+            ]
+          },
+          "prerequisites": [
+            "m07.checks-after-deployment"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/rolling-back/README.md",
+            "pt-BR": "modules/m07/rolling-back/README.pt-BR.md",
+            "es": "modules/m07/rolling-back/README.es.md"
+          }
+        },
+        {
+          "id": "m07.database-changes",
+          "moduleId": "M07",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Database Changes",
+            "pt-BR": "Mudanças no banco",
+            "es": "Cambios en la base de datos"
+          },
+          "objectives": {
+            "en": [
+              "Plan a database change in steps that let the previous version keep working"
+            ],
+            "pt-BR": [
+              "Planejar uma mudança de banco em etapas que deixam a versão anterior funcionando"
+            ],
+            "es": [
+              "Planificar un cambio de base de datos en pasos que dejan funcionar la versión anterior"
+            ]
+          },
+          "prerequisites": [
+            "m07.rolling-back"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/database-changes/README.md",
+            "pt-BR": "modules/m07/database-changes/README.pt-BR.md",
+            "es": "modules/m07/database-changes/README.es.md"
+          }
+        },
+        {
+          "id": "m07.deployment-strategies",
+          "moduleId": "M07",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Deployment Strategies",
+            "pt-BR": "Estratégias de deploy",
+            "es": "Estrategias de despliegue"
+          },
+          "objectives": {
+            "en": [
+              "Compare recreate, rolling, blue-green and canary by cost, risk and way back"
+            ],
+            "pt-BR": [
+              "Comparar recriação, rolling, blue-green e canary por custo, risco e caminho de volta"
+            ],
+            "es": [
+              "Comparar recreación, rolling, blue-green y canary por coste, riesgo y camino de vuelta"
+            ]
+          },
+          "prerequisites": [
+            "m07.database-changes"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/deployment-strategies/README.md",
+            "pt-BR": "modules/m07/deployment-strategies/README.pt-BR.md",
+            "es": "modules/m07/deployment-strategies/README.es.md"
+          }
+        },
+        {
+          "id": "m07.urgent-fixes",
+          "moduleId": "M07",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Urgent Fixes",
+            "pt-BR": "Correções urgentes",
+            "es": "Correcciones urgentes"
+          },
+          "objectives": {
+            "en": [
+              "Take an urgent fix to production quickly without skipping the checks that matter"
+            ],
+            "pt-BR": [
+              "Levar uma correção urgente à produção com rapidez sem pular as verificações que importam"
+            ],
+            "es": [
+              "Llevar una corrección urgente a producción con rapidez sin omitir las comprobaciones que importan"
+            ]
+          },
+          "prerequisites": [
+            "m07.deployment-strategies"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/urgent-fixes/README.md",
+            "pt-BR": "modules/m07/urgent-fixes/README.pt-BR.md",
+            "es": "modules/m07/urgent-fixes/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "order": 9,
+      "titles": {
+        "en": "Diagnosis & Maintenance",
+        "pt-BR": "Diagnóstico e manutenção",
+        "es": "Diagnóstico y mantenimiento"
+      },
+      "prerequisites": [
+        "M07"
+      ],
+      "entries": [
+        {
+          "id": "m08.reading-a-failed-run",
+          "moduleId": "M08",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Reading a Failed Run",
+            "pt-BR": "Ler uma execução com falha",
+            "es": "Leer una ejecución fallida"
+          },
+          "objectives": {
+            "en": [
+              "Separate the first error from its consequences and name the evidence for the cause"
+            ],
+            "pt-BR": [
+              "Separar o primeiro erro das consequências e apontar a evidência da causa"
+            ],
+            "es": [
+              "Separar el primer error de sus consecuencias y señalar la evidencia de la causa"
+            ]
+          },
+          "prerequisites": [
+            "m07.urgent-fixes"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/reading-a-failed-run/README.md",
+            "pt-BR": "modules/m08/reading-a-failed-run/README.pt-BR.md",
+            "es": "modules/m08/reading-a-failed-run/README.es.md"
+          }
+        },
+        {
+          "id": "m08.works-locally-fails-in-ci",
+          "moduleId": "M08",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Works Locally, Fails in CI",
+            "pt-BR": "Funciona localmente, falha no CI",
+            "es": "Funciona localmente, falla en CI"
+          },
+          "objectives": {
+            "en": [
+              "Compare two environments until you find the difference that explains a failure"
+            ],
+            "pt-BR": [
+              "Comparar dois ambientes até achar a diferença que explica uma falha"
+            ],
+            "es": [
+              "Comparar dos entornos hasta encontrar la diferencia que explica un fallo"
+            ]
+          },
+          "prerequisites": [
+            "m08.reading-a-failed-run"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/works-locally-fails-in-ci/README.md",
+            "pt-BR": "modules/m08/works-locally-fails-in-ci/README.pt-BR.md",
+            "es": "modules/m08/works-locally-fails-in-ci/README.es.md"
+          }
+        },
+        {
+          "id": "m08.reruns-and-flaky-checks",
+          "moduleId": "M08",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Reruns and Flaky Checks",
+            "pt-BR": "Novas execuções e checks instáveis",
+            "es": "Reejecuciones y checks inestables"
+          },
+          "objectives": {
+            "en": [
+              "Decide when to run again and treat an unstable check without hiding it"
+            ],
+            "pt-BR": [
+              "Decidir quando executar de novo e tratar um check instável sem escondê-lo"
+            ],
+            "es": [
+              "Decidir cuándo volver a ejecutar y tratar un check inestable sin ocultarlo"
+            ]
+          },
+          "prerequisites": [
+            "m08.works-locally-fails-in-ci"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/reruns-and-flaky-checks/README.md",
+            "pt-BR": "modules/m08/reruns-and-flaky-checks/README.pt-BR.md",
+            "es": "modules/m08/reruns-and-flaky-checks/README.es.md"
+          }
+        },
+        {
+          "id": "m08.composite-actions",
+          "moduleId": "M08",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Composite Actions",
+            "pt-BR": "Actions compostas",
+            "es": "Actions compuestas"
+          },
+          "objectives": {
+            "en": [
+              "Turn repeated steps into a local action with clear inputs and outputs"
+            ],
+            "pt-BR": [
+              "Transformar steps repetidos em uma action local com entradas e outputs claros"
+            ],
+            "es": [
+              "Convertir steps repetidos en una action local con entradas y outputs claros"
+            ]
+          },
+          "prerequisites": [
+            "m08.reruns-and-flaky-checks"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/composite-actions/README.md",
+            "pt-BR": "modules/m08/composite-actions/README.pt-BR.md",
+            "es": "modules/m08/composite-actions/README.es.md"
+          }
+        },
+        {
+          "id": "m08.reusable-workflows",
+          "moduleId": "M08",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Reusable Workflows",
+            "pt-BR": "Workflows reutilizáveis",
+            "es": "Workflows reutilizables"
+          },
+          "objectives": {
+            "en": [
+              "Reuse a whole job and limit the secrets and permissions that it receives"
+            ],
+            "pt-BR": [
+              "Reutilizar um job inteiro e limitar os segredos e as permissões que ele recebe"
+            ],
+            "es": [
+              "Reutilizar un job completo y limitar los secretos y permisos que recibe"
+            ]
+          },
+          "prerequisites": [
+            "m08.composite-actions"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/reusable-workflows/README.md",
+            "pt-BR": "modules/m08/reusable-workflows/README.pt-BR.md",
+            "es": "modules/m08/reusable-workflows/README.es.md"
+          }
+        },
+        {
+          "id": "m08.usage-and-cost",
+          "moduleId": "M08",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Usage and Cost",
+            "pt-BR": "Uso e custo",
+            "es": "Uso y coste"
+          },
+          "objectives": {
+            "en": [
+              "Estimate what a pipeline uses and remove waste before removing checks"
+            ],
+            "pt-BR": [
+              "Estimar o que um pipeline consome e cortar desperdício antes de cortar verificações"
+            ],
+            "es": [
+              "Estimar lo que consume un pipeline y eliminar desperdicio antes de eliminar comprobaciones"
+            ]
+          },
+          "prerequisites": [
+            "m08.reusable-workflows"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/usage-and-cost/README.md",
+            "pt-BR": "modules/m08/usage-and-cost/README.pt-BR.md",
+            "es": "modules/m08/usage-and-cost/README.es.md"
+          }
+        },
+        {
+          "id": "m08.keeping-a-pipeline-alive",
+          "moduleId": "M08",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Keeping a Pipeline Alive",
+            "pt-BR": "Manter um pipeline em dia",
+            "es": "Mantener un pipeline al día"
+          },
+          "objectives": {
+            "en": [
+              "Prepare for changes of runner, action and platform before they break the pipeline"
+            ],
+            "pt-BR": [
+              "Preparar-se para mudanças de runner, action e plataforma antes que quebrem o pipeline"
+            ],
+            "es": [
+              "Prepararse para cambios de runner, action y plataforma antes de que rompan el pipeline"
+            ]
+          },
+          "prerequisites": [
+            "m08.usage-and-cost"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/keeping-a-pipeline-alive/README.md",
+            "pt-BR": "modules/m08/keeping-a-pipeline-alive/README.pt-BR.md",
+            "es": "modules/m08/keeping-a-pipeline-alive/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "order": 10,
+      "titles": {
+        "en": "Practical Projects",
+        "pt-BR": "Projetos práticos",
+        "es": "Proyectos prácticos"
+      },
+      "prerequisites": [
+        "M08"
+      ],
+      "entries": [
+        {
+          "id": "m09.first-stockline-pipeline",
+          "moduleId": "M09",
+          "order": 1,
+          "type": "project",
+          "titles": {
+            "en": "First Stockline Pipeline",
+            "pt-BR": "First Stockline Pipeline",
+            "es": "First Stockline Pipeline"
+          },
+          "objectives": {
+            "en": [
+              "Run the Stockline tests on every pull request, with minimum permissions and a time limit"
+            ],
+            "pt-BR": [
+              "Executar os testes do Stockline em cada pull request, com permissões mínimas e limite de tempo"
+            ],
+            "es": [
+              "Ejecutar las pruebas de Stockline en cada pull request, con permisos mínimos y límite de tiempo"
+            ]
+          },
+          "prerequisites": [
+            "m01.reviewing-a-workflow"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/first-stockline-pipeline/README.md",
+            "pt-BR": "projects/first-stockline-pipeline/README.pt-BR.md",
+            "es": "projects/first-stockline-pipeline/README.es.md"
+          }
+        },
+        {
+          "id": "m09.two-system-matrix",
+          "moduleId": "M09",
+          "order": 2,
+          "type": "project",
+          "titles": {
+            "en": "Two-System Matrix",
+            "pt-BR": "Two-System Matrix",
+            "es": "Two-System Matrix"
+          },
+          "objectives": {
+            "en": [
+              "Prove that Stockline works on Ubuntu and Windows without repeating the job"
+            ],
+            "pt-BR": [
+              "Provar que o Stockline funciona no Ubuntu e no Windows sem repetir o job"
+            ],
+            "es": [
+              "Demostrar que Stockline funciona en Ubuntu y Windows sin repetir el job"
+            ]
+          },
+          "prerequisites": [
+            "m02.matrix-builds"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/two-system-matrix/README.md",
+            "pt-BR": "projects/two-system-matrix/README.pt-BR.md",
+            "es": "projects/two-system-matrix/README.es.md"
+          }
+        },
+        {
+          "id": "m09.broken-workflow-repair",
+          "moduleId": "M09",
+          "order": 3,
+          "type": "project",
+          "titles": {
+            "en": "Broken Workflow Repair",
+            "pt-BR": "Broken Workflow Repair",
+            "es": "Broken Workflow Repair"
+          },
+          "objectives": {
+            "en": [
+              "Find and fix every planted defect in a workflow"
+            ],
+            "pt-BR": [
+              "Encontrar e corrigir todos os defeitos plantados em um workflow"
+            ],
+            "es": [
+              "Encontrar y corregir todos los defectos plantados en un workflow"
+            ]
+          },
+          "prerequisites": [
+            "m02.status-functions-and-cleanup"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/broken-workflow-repair/README.md",
+            "pt-BR": "projects/broken-workflow-repair/README.pt-BR.md",
+            "es": "projects/broken-workflow-repair/README.es.md"
+          }
+        },
+        {
+          "id": "m09.pipeline-with-postgresql",
+          "moduleId": "M09",
+          "order": 4,
+          "type": "project",
+          "titles": {
+            "en": "Pipeline with PostgreSQL",
+            "pt-BR": "Pipeline with PostgreSQL",
+            "es": "Pipeline with PostgreSQL"
+          },
+          "objectives": {
+            "en": [
+              "Test the API against a disposable database, with a cache and required checks"
+            ],
+            "pt-BR": [
+              "Testar a API com um banco descartável, com cache e checks obrigatórios"
+            ],
+            "es": [
+              "Probar la API con una base de datos desechable, con caché y checks obligatorios"
+            ]
+          },
+          "prerequisites": [
+            "m03.a-faster-pipeline"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/pipeline-with-postgresql/README.md",
+            "pt-BR": "projects/pipeline-with-postgresql/README.pt-BR.md",
+            "es": "projects/pipeline-with-postgresql/README.es.md"
+          }
+        },
+        {
+          "id": "m09.versioned-image",
+          "moduleId": "M09",
+          "order": 5,
+          "type": "project",
+          "titles": {
+            "en": "Versioned Image",
+            "pt-BR": "Versioned Image",
+            "es": "Versioned Image"
+          },
+          "objectives": {
+            "en": [
+              "Build, test and publish an image that can be traced back to its commit"
+            ],
+            "pt-BR": [
+              "Construir, testar e publicar uma imagem que pode ser rastreada até o commit"
+            ],
+            "es": [
+              "Construir, probar y publicar una imagen que se puede rastrear hasta su commit"
+            ]
+          },
+          "prerequisites": [
+            "m05.tags-digests-and-labels"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/versioned-image/README.md",
+            "pt-BR": "projects/versioned-image/README.pt-BR.md",
+            "es": "projects/versioned-image/README.es.md"
+          }
+        },
+        {
+          "id": "m09.tagged-release",
+          "moduleId": "M09",
+          "order": 6,
+          "type": "project",
+          "titles": {
+            "en": "Tagged Release",
+            "pt-BR": "Tagged Release",
+            "es": "Tagged Release"
+          },
+          "objectives": {
+            "en": [
+              "Publish a release from a tag and stop it when version, notes or files disagree"
+            ],
+            "pt-BR": [
+              "Publicar uma release a partir de uma tag e pará-la quando versão, notas ou arquivos não concordam"
+            ],
+            "es": [
+              "Publicar una release desde una etiqueta y detenerla cuando versión, notas o archivos no coinciden"
+            ]
+          },
+          "prerequisites": [
+            "m06.correcting-a-release"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/tagged-release/README.md",
+            "pt-BR": "projects/tagged-release/README.pt-BR.md",
+            "es": "projects/tagged-release/README.es.md"
+          }
+        },
+        {
+          "id": "m09.controlled-deployment",
+          "moduleId": "M09",
+          "order": 7,
+          "type": "project",
+          "titles": {
+            "en": "Controlled Deployment",
+            "pt-BR": "Controlled Deployment",
+            "es": "Controlled Deployment"
+          },
+          "objectives": {
+            "en": [
+              "Deliver one artifact to staging and production with approval, checks and a tested rollback"
+            ],
+            "pt-BR": [
+              "Entregar um único artefato em homologação e produção com aprovação, verificações e rollback testado"
+            ],
+            "es": [
+              "Entregar un único artefacto en staging y producción con aprobación, comprobaciones y rollback probado"
+            ]
+          },
+          "prerequisites": [
+            "m07.urgent-fixes"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/controlled-deployment/README.md",
+            "pt-BR": "projects/controlled-deployment/README.pt-BR.md",
+            "es": "projects/controlled-deployment/README.es.md"
+          }
+        },
+        {
+          "id": "m09.pipeline-security-review",
+          "moduleId": "M09",
+          "order": 8,
+          "type": "project",
+          "titles": {
+            "en": "Pipeline Security Review",
+            "pt-BR": "Pipeline Security Review",
+            "es": "Pipeline Security Review"
+          },
+          "objectives": {
+            "en": [
+              "Review a vulnerable pipeline by risk and defend the order of the fixes"
+            ],
+            "pt-BR": [
+              "Revisar um pipeline vulnerável por risco e defender a ordem das correções"
+            ],
+            "es": [
+              "Revisar un pipeline vulnerable por riesgo y defender el orden de las correcciones"
+            ]
+          },
+          "prerequisites": [
+            "m04.short-lived-credentials",
+            "m08.keeping-a-pipeline-alive"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/pipeline-security-review/README.md",
+            "pt-BR": "projects/pipeline-security-review/README.pt-BR.md",
+            "es": "projects/pipeline-security-review/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "order": 11,
+      "titles": {
+        "en": "CI/CD Reference",
+        "pt-BR": "Referência de CI/CD",
+        "es": "Referencia de CI/CD"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m10.workflow-triggers",
+          "moduleId": "M10",
+          "order": 1,
+          "type": "reference-category",
+          "titles": {
+            "en": "Workflow Triggers",
+            "pt-BR": "Gatilhos de workflow",
+            "es": "Disparadores de workflow"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Workflow Triggers category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Gatilhos de workflow por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Disparadores de workflow por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/workflow-triggers/README.md",
+            "pt-BR": "reference/workflow-triggers/README.pt-BR.md",
+            "es": "reference/workflow-triggers/README.es.md"
+          },
+          "targetEntries": 10
+        },
+        {
+          "id": "m10.workflow-and-job-keys",
+          "moduleId": "M10",
+          "order": 2,
+          "type": "reference-category",
+          "titles": {
+            "en": "Workflow and Job Keys",
+            "pt-BR": "Chaves de workflow e job",
+            "es": "Claves de workflow y job"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Workflow and Job Keys category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Chaves de workflow e job por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Claves de workflow y job por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/workflow-and-job-keys/README.md",
+            "pt-BR": "reference/workflow-and-job-keys/README.pt-BR.md",
+            "es": "reference/workflow-and-job-keys/README.es.md"
+          },
+          "targetEntries": 14
+        },
+        {
+          "id": "m10.step-keys",
+          "moduleId": "M10",
+          "order": 3,
+          "type": "reference-category",
+          "titles": {
+            "en": "Step Keys",
+            "pt-BR": "Chaves de step",
+            "es": "Claves de step"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Step Keys category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Chaves de step por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Claves de step por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/step-keys/README.md",
+            "pt-BR": "reference/step-keys/README.pt-BR.md",
+            "es": "reference/step-keys/README.es.md"
+          },
+          "targetEntries": 9
+        },
+        {
+          "id": "m10.contexts",
+          "moduleId": "M10",
+          "order": 4,
+          "type": "reference-category",
+          "titles": {
+            "en": "Contexts",
+            "pt-BR": "Contextos",
+            "es": "Contextos"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Contexts category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Contextos por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Contextos por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/contexts/README.md",
+            "pt-BR": "reference/contexts/README.pt-BR.md",
+            "es": "reference/contexts/README.es.md"
+          },
+          "targetEntries": 9
+        },
+        {
+          "id": "m10.expressions-and-functions",
+          "moduleId": "M10",
+          "order": 5,
+          "type": "reference-category",
+          "titles": {
+            "en": "Expressions and Functions",
+            "pt-BR": "Expressões e funções",
+            "es": "Expresiones y funciones"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Expressions and Functions category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Expressões e funções por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Expresiones y funciones por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/expressions-and-functions/README.md",
+            "pt-BR": "reference/expressions-and-functions/README.pt-BR.md",
+            "es": "reference/expressions-and-functions/README.es.md"
+          },
+          "targetEntries": 9
+        },
+        {
+          "id": "m10.environment-files-and-commands",
+          "moduleId": "M10",
+          "order": 6,
+          "type": "reference-category",
+          "titles": {
+            "en": "Environment Files and Commands",
+            "pt-BR": "Arquivos de ambiente e comandos",
+            "es": "Archivos de entorno y comandos"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Environment Files and Commands category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Arquivos de ambiente e comandos por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Archivos de entorno y comandos por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/environment-files-and-commands/README.md",
+            "pt-BR": "reference/environment-files-and-commands/README.pt-BR.md",
+            "es": "reference/environment-files-and-commands/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.permissions",
+          "moduleId": "M10",
+          "order": 7,
+          "type": "reference-category",
+          "titles": {
+            "en": "Permissions",
+            "pt-BR": "Permissões",
+            "es": "Permisos"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Permissions category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Permissões por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Permisos por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/permissions/README.md",
+            "pt-BR": "reference/permissions/README.pt-BR.md",
+            "es": "reference/permissions/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.common-actions",
+          "moduleId": "M10",
+          "order": 8,
+          "type": "reference-category",
+          "titles": {
+            "en": "Common Actions",
+            "pt-BR": "Actions comuns",
+            "es": "Actions comunes"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Common Actions category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Actions comuns por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Actions comunes por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/common-actions/README.md",
+            "pt-BR": "reference/common-actions/README.pt-BR.md",
+            "es": "reference/common-actions/README.es.md"
+          },
+          "targetEntries": 7
+        },
+        {
+          "id": "m10.artifacts-cache-and-packages",
+          "moduleId": "M10",
+          "order": 9,
+          "type": "reference-category",
+          "titles": {
+            "en": "Artifacts, Cache and Packages",
+            "pt-BR": "Artefatos, cache e pacotes",
+            "es": "Artefactos, caché y paquetes"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Artifacts, Cache and Packages category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Artefatos, cache e pacotes por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Artefactos, caché y paquetes por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/artifacts-cache-and-packages/README.md",
+            "pt-BR": "reference/artifacts-cache-and-packages/README.pt-BR.md",
+            "es": "reference/artifacts-cache-and-packages/README.es.md"
+          },
+          "targetEntries": 7
+        },
+        {
+          "id": "m10.environments-and-deployments",
+          "moduleId": "M10",
+          "order": 10,
+          "type": "reference-category",
+          "titles": {
+            "en": "Environments and Deployments",
+            "pt-BR": "Ambientes e deploys",
+            "es": "Entornos y despliegues"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Environments and Deployments category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Ambientes e deploys por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Entornos y despliegues por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/environments-and-deployments/README.md",
+            "pt-BR": "reference/environments-and-deployments/README.pt-BR.md",
+            "es": "reference/environments-and-deployments/README.es.md"
+          },
+          "targetEntries": 6
+        },
+        {
+          "id": "m10.actions-command-line",
+          "moduleId": "M10",
+          "order": 11,
+          "type": "reference-category",
+          "titles": {
+            "en": "Actions on the Command Line",
+            "pt-BR": "Actions na linha de comando",
+            "es": "Actions en la línea de comandos"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Actions on the Command Line category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Actions na linha de comando por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Actions en la línea de comandos por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/actions-command-line/README.md",
+            "pt-BR": "reference/actions-command-line/README.pt-BR.md",
+            "es": "reference/actions-command-line/README.es.md"
+          },
+          "targetEntries": 7
+        },
+        {
+          "id": "m10.common-errors",
+          "moduleId": "M10",
+          "order": 12,
+          "type": "reference-category",
+          "titles": {
+            "en": "Common Errors",
+            "pt-BR": "Erros comuns",
+            "es": "Errores comunes"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Common Errors category by purpose, syntax, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar os registros da categoria Erros comuns por finalidade, sintaxe, exemplo e a aula que ensina o assunto"
+            ],
+            "es": [
+              "Consultar los registros de la categoría Errores comunes por finalidad, sintaxis, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/common-errors/README.md",
+            "pt-BR": "reference/common-errors/README.pt-BR.md",
+            "es": "reference/common-errors/README.es.md"
+          },
+          "targetEntries": 6
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "order": 12,
+      "titles": {
+        "en": "Practice & Technical Interviews",
+        "pt-BR": "Prática e entrevistas técnicas",
+        "es": "Práctica y entrevistas técnicas"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m11.quiz-junior",
+          "moduleId": "M11",
+          "order": 1,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior Quiz",
+            "pt-BR": "Quiz Junior",
+            "es": "Quiz Junior"
+          },
+          "objectives": {
+            "en": [
+              "Check Junior-level CI/CD knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de CI/CD de nível Junior com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de CI/CD de nivel Junior con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/junior/README.md",
+            "pt-BR": "quizzes/junior/README.pt-BR.md",
+            "es": "quizzes/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m11.quiz-mid",
+          "moduleId": "M11",
+          "order": 2,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level Quiz",
+            "pt-BR": "Quiz Mid-level",
+            "es": "Quiz Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Check Mid-level CI/CD knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de CI/CD de nível Mid-level com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de CI/CD de nivel Mid-level con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/mid/README.md",
+            "pt-BR": "quizzes/mid/README.pt-BR.md",
+            "es": "quizzes/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m11.quiz-senior",
+          "moduleId": "M11",
+          "order": 3,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior Quiz",
+            "pt-BR": "Quiz Senior",
+            "es": "Quiz Senior"
+          },
+          "objectives": {
+            "en": [
+              "Check Senior-level CI/CD knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de CI/CD de nível Senior com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de CI/CD de nivel Senior con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/senior/README.md",
+            "pt-BR": "quizzes/senior/README.pt-BR.md",
+            "es": "quizzes/senior/README.es.md"
+          }
+        },
+        {
+          "id": "m11.challenges",
+          "moduleId": "M11",
+          "order": 4,
+          "type": "assessment",
+          "titles": {
+            "en": "Challenges",
+            "pt-BR": "Desafios",
+            "es": "Desafíos"
+          },
+          "objectives": {
+            "en": [
+              "Solve 12 practical challenges checked by fixed checks and planted defects"
+            ],
+            "pt-BR": [
+              "Resolver 12 desafios práticos conferidos por verificações fixas e defeitos plantados"
+            ],
+            "es": [
+              "Resolver 12 desafíos prácticos comprobados con verificaciones fijas y defectos plantados"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "challenges/README.md",
+            "pt-BR": "challenges/README.pt-BR.md",
+            "es": "challenges/README.es.md"
+          }
+        },
+        {
+          "id": "m11.technical-questions",
+          "moduleId": "M11",
+          "order": 5,
+          "type": "assessment",
+          "titles": {
+            "en": "Technical Interview Questions",
+            "pt-BR": "Perguntas de entrevista técnica",
+            "es": "Preguntas de entrevista técnica"
+          },
+          "objectives": {
+            "en": [
+              "Prepare answers to 24 technical interview questions with model answers and rubrics"
+            ],
+            "pt-BR": [
+              "Preparar respostas para 24 perguntas de entrevista técnica com respostas-modelo e rubricas"
+            ],
+            "es": [
+              "Preparar respuestas para 24 preguntas de entrevista técnica con respuestas modelo y rúbricas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/questions/README.md",
+            "pt-BR": "interviews/questions/README.pt-BR.md",
+            "es": "interviews/questions/README.es.md"
+          }
+        },
+        {
+          "id": "m11.mock-junior",
+          "moduleId": "M11",
+          "order": 6,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior Mock Interview",
+            "pt-BR": "Simulado de entrevista Junior",
+            "es": "Simulacro de entrevista Junior"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 30-minute Junior mock interview and self-assess with its model answers and rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Junior de 30 minutos e se autoavaliar com as respostas-modelo e a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Junior de 30 minutos y autoevaluarse con sus respuestas modelo y su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/junior/README.md",
+            "pt-BR": "interviews/mocks/junior/README.pt-BR.md",
+            "es": "interviews/mocks/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m11.mock-mid",
+          "moduleId": "M11",
+          "order": 7,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level Mock Interview",
+            "pt-BR": "Simulado de entrevista Mid-level",
+            "es": "Simulacro de entrevista Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 45-minute Mid-level mock interview and self-assess with its model answers and rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Mid-level de 45 minutos e se autoavaliar com as respostas-modelo e a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Mid-level de 45 minutos y autoevaluarse con sus respuestas modelo y su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/mid/README.md",
+            "pt-BR": "interviews/mocks/mid/README.pt-BR.md",
+            "es": "interviews/mocks/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m11.mock-senior",
+          "moduleId": "M11",
+          "order": 8,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior Mock Interview",
+            "pt-BR": "Simulado de entrevista Senior",
+            "es": "Simulacro de entrevista Senior"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 60-minute Senior mock interview and self-assess with its model answers and rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Senior de 60 minutos e se autoavaliar com as respostas-modelo e a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Senior de 60 minutos y autoevaluarse con sus respuestas modelo y su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/senior/README.md",
+            "pt-BR": "interviews/mocks/senior/README.pt-BR.md",
+            "es": "interviews/mocks/senior/README.es.md"
+          }
+        }
+      ]
+    }
+  ]
+}
