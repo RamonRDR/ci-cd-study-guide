@@ -1,0 +1,29 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Show that this is a repetition
+        if: github.run_attempt > 1
+        run: echo "::warning title=Attempt $GITHUB_RUN_ATTEMPT::The same commit failed before. Write the cause in the pull request."
+      - name: Run the tests once
+        env:
+          PYTHONHASHSEED: ${{ github.run_number }}
+        run: |
+          echo "PYTHONHASHSEED=$PYTHONHASHSEED"
+          python -W error -m unittest discover -s tests

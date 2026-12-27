@@ -2208,7 +2208,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/reading-a-failed-run/README.md",
             "pt-BR": "modules/m08/reading-a-failed-run/README.pt-BR.md",
@@ -2241,7 +2241,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/works-locally-fails-in-ci/README.md",
             "pt-BR": "modules/m08/works-locally-fails-in-ci/README.pt-BR.md",
@@ -2274,7 +2274,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/reruns-and-flaky-checks/README.md",
             "pt-BR": "modules/m08/reruns-and-flaky-checks/README.pt-BR.md",
@@ -2307,7 +2307,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/composite-actions/README.md",
             "pt-BR": "modules/m08/composite-actions/README.pt-BR.md",
@@ -2340,7 +2340,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/reusable-workflows/README.md",
             "pt-BR": "modules/m08/reusable-workflows/README.pt-BR.md",
@@ -2373,7 +2373,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/usage-and-cost/README.md",
             "pt-BR": "modules/m08/usage-and-cost/README.pt-BR.md",
@@ -2406,7 +2406,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m08/keeping-a-pipeline-alive/README.md",
             "pt-BR": "modules/m08/keeping-a-pipeline-alive/README.pt-BR.md",
