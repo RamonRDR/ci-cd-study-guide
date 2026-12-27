@@ -1,0 +1,92 @@
+{
+  "file": "tests.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m pip install --require-hashes -r requirements/dev.txt",
+    "ruff check",
+    "ruff format --check",
+    "python -W error -m unittest discover -s tests",
+    "python -m pip install --require-hashes -r requirements/postgres.txt",
+    "python -W error -m unittest discover -s tests_postgres"
+  ],
+  "values": {
+    "jobs.lint.needs": null,
+    "jobs.test.needs": null,
+    "jobs.postgres.needs": null,
+    "jobs.lint.steps.1.with.cache": "pip",
+    "jobs.postgres.steps.1.with.cache": "pip",
+    "jobs.result.needs": [
+      "lint",
+      "test",
+      "postgres"
+    ],
+    "jobs.result.steps.0.run": "test \"$RESULTS\" = \"success success success\""
+  },
+  "notRun": {
+    "lint": "the exercise of linting-and-formatting runs the same commands",
+    "postgres": "needs a database, and postgres_smoke runs the same tests with one",
+    "result": "only GitHub gives the results of the other jobs"
+  },
+  "startErrors": [
+    "missing command: python -W error -m unittest discover -s tests",
+    "jobs.test.needs: expected (nothing), found lint",
+    "jobs.postgres.needs: expected (nothing), found test",
+    "jobs.lint.steps.1.with.cache: expected pip, found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "tests wait for the style",
+      "find": "  test:\n",
+      "replace": "  test:\n    needs: lint\n",
+      "errors": [
+        "jobs.test.needs: expected (nothing), found lint"
+      ]
+    },
+    {
+      "name": "database tests wait for the others",
+      "find": "  postgres:\n",
+      "replace": "  postgres:\n    needs: [lint, test]\n",
+      "errors": [
+        "jobs.postgres.needs: expected (nothing), found [\"lint\", \"test\"]"
+      ]
+    },
+    {
+      "name": "some tests left out",
+      "find": "discover -s tests\n",
+      "replace": "discover -s tests -k CheckMovement\n",
+      "errors": [
+        "missing command: python -W error -m unittest discover -s tests"
+      ]
+    },
+    {
+      "name": "format no longer checked",
+      "find": "      - name: Compare the format\n        run: ruff format --check\n",
+      "replace": "",
+      "errors": [
+        "missing command: ruff format --check"
+      ]
+    },
+    {
+      "name": "packages downloaded every time",
+      "find": "          cache: pip\n          cache-dependency-path: requirements/dev.txt\n",
+      "replace": "",
+      "errors": [
+        "jobs.lint.steps.1.with.cache: expected pip, found (nothing)"
+      ]
+    },
+    {
+      "name": "database result ignored",
+      "find": "needs: [lint, test, postgres]",
+      "replace": "needs: [lint, test]",
+      "errors": [
+        "jobs.result.needs: expected [\"lint\", \"test\", \"postgres\"], found [\"lint\", \"test\"]"
+      ]
+    }
+  ]
+}

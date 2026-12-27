@@ -1,0 +1,89 @@
+{
+  "file": "tests.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "ruff check",
+    "python -W error -m unittest discover -s tests",
+    "python -W error -m unittest discover -s tests_postgres"
+  ],
+  "values": {
+    "on.pull_request.paths": null,
+    "on.pull_request.paths-ignore": null,
+    "jobs.result.needs": [
+      "lint",
+      "test",
+      "postgres"
+    ],
+    "jobs.result.if": "${{ always() }}",
+    "jobs.result.name": null,
+    "jobs.result.steps.0.env.RESULTS": "${{ join(needs.*.result, ' ') }}",
+    "jobs.result.steps.0.run": "test \"$RESULTS\" = \"success success success\""
+  },
+  "notRun": {
+    "lint": "the exercise of linting-and-formatting runs the same commands",
+    "postgres": "needs a database, and postgres_smoke runs the same tests with one",
+    "result": "only GitHub gives the results of the other jobs"
+  },
+  "startErrors": [
+    "on.pull_request.paths: expected (nothing), found [\"app/**\", \"tests/**\"]",
+    "jobs.result.needs: expected [\"lint\", \"test\", \"postgres\"], found [\"lint\", \"test\"]",
+    "jobs.result.if: expected ${{ always() }}, found (nothing)",
+    "jobs.result.steps.0.run: expected test \"$RESULTS\" = \"success success success\", found test \"$RESULTS\" = \"success success\""
+  ],
+  "defects": [
+    {
+      "name": "workflow that may not start",
+      "find": "  pull_request:\n",
+      "replace": "  pull_request:\n    paths-ignore: [\"**.md\"]\n",
+      "errors": [
+        "on.pull_request.paths-ignore: expected (nothing), found [\"**.md\"]"
+      ]
+    },
+    {
+      "name": "job skipped after a failure",
+      "find": "    if: ${{ always() }}\n",
+      "replace": "",
+      "errors": [
+        "jobs.result.if: expected ${{ always() }}, found (nothing)"
+      ]
+    },
+    {
+      "name": "condition that skips after a failure",
+      "find": "if: ${{ always() }}",
+      "replace": "if: ${{ success() }}",
+      "errors": [
+        "jobs.result.if: expected ${{ always() }}, found ${{ success() }}"
+      ]
+    },
+    {
+      "name": "one job is not waited for",
+      "find": "needs: [lint, test, postgres]",
+      "replace": "needs: [lint, test]",
+      "errors": [
+        "jobs.result.needs: expected [\"lint\", \"test\", \"postgres\"], found [\"lint\", \"test\"]"
+      ]
+    },
+    {
+      "name": "check with another name",
+      "find": "  result:\n",
+      "replace": "  result:\n    name: Final result\n",
+      "errors": [
+        "jobs.result.name: expected (nothing), found Final result"
+      ]
+    },
+    {
+      "name": "gate that accepts everything",
+      "find": "test \"$RESULTS\" = \"success success success\"",
+      "replace": "echo \"$RESULTS\"",
+      "errors": [
+        "jobs.result.steps.0.run: expected test \"$RESULTS\" = \"success success success\", found echo \"$RESULTS\""
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "file": "tests.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m pip install --require-hashes -r requirements/postgres.txt",
+    "python -W error -m unittest discover -s tests_postgres"
+  ],
+  "values": {
+    "jobs.postgres.services.db.ports": [
+      "5432:5432"
+    ],
+    "jobs.postgres.services.db.options": "--health-cmd \"pg_isready -h 127.0.0.1 -U postgres\" --health-interval 2s --health-timeout 5s --health-retries 15",
+    "jobs.postgres.steps.3.env.STOCKLINE_TEST_DB": "postgresql://postgres:only-for-this-test@127.0.0.1:5432/postgres"
+  },
+  "notRun": {
+    "postgres.3": "installs packages, and postgres_smoke installs the same file",
+    "postgres.4": "needs a database, and postgres_smoke runs the same tests with one"
+  },
+  "startErrors": [
+    "job postgres: image without a tag and a digest: db: postgres:latest",
+    "jobs.postgres.services.db.ports: expected [\"5432:5432\"], found (nothing)",
+    "jobs.postgres.services.db.options: expected --health-cmd \"pg_isready -h 127.0.0.1 -U postgres\" --health-interval 2s --health-timeout 5s --health-retries 15, found --name stockline-db",
+    "jobs.postgres.steps.3.env.STOCKLINE_TEST_DB: expected postgresql://postgres:only-for-this-test@127.0.0.1:5432/postgres, found postgresql://postgres:only-for-this-test@db:5432/postgres"
+  ],
+  "defects": [
+    {
+      "name": "image without a digest",
+      "find": "@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325",
+      "replace": "",
+      "errors": [
+        "job postgres: image without a tag and a digest: db: postgres:17-alpine"
+      ]
+    },
+    {
+      "name": "port not published",
+      "find": "        ports:\n          - \"5432:5432\"\n",
+      "replace": "",
+      "errors": [
+        "jobs.postgres.services.db.ports: expected [\"5432:5432\"], found (nothing)"
+      ]
+    },
+    {
+      "name": "no health check",
+      "find": " --health-cmd \"pg_isready -h 127.0.0.1 -U postgres\"",
+      "replace": "",
+      "errors": [
+        "jobs.postgres.services.db.options: expected --health-cmd \"pg_isready -h 127.0.0.1 -U postgres\" --health-interval 2s --health-timeout 5s --health-retries 15, found --health-interval 2s --health-timeout 5s --health-retries 15"
+      ]
+    },
+    {
+      "name": "health check on the socket",
+      "find": "pg_isready -h 127.0.0.1 -U",
+      "replace": "pg_isready -U",
+      "errors": [
+        "jobs.postgres.services.db.options: expected --health-cmd \"pg_isready -h 127.0.0.1 -U postgres\" --health-interval 2s --health-timeout 5s --health-retries 15, found --health-cmd \"pg_isready -U postgres\" --health-interval 2s --health-timeout 5s --health-retries 15"
+      ]
+    },
+    {
+      "name": "name of the service as host",
+      "find": "@127.0.0.1:",
+      "replace": "@db:",
+      "errors": [
+        "jobs.postgres.steps.3.env.STOCKLINE_TEST_DB: expected postgresql://postgres:only-for-this-test@127.0.0.1:5432/postgres, found postgresql://postgres:only-for-this-test@db:5432/postgres"
+      ]
+    },
+    {
+      "name": "no address for the tests",
+      "find": "        env:\n          STOCKLINE_TEST_DB: postgresql://postgres:only-for-this-test@127.0.0.1:5432/postgres\n",
+      "replace": "",
+      "errors": [
+        "jobs.postgres.steps.3.env.STOCKLINE_TEST_DB: expected postgresql://postgres:only-for-this-test@127.0.0.1:5432/postgres, found (nothing)"
+      ]
+    },
+    {
+      "name": "only the tests without a database",
+      "find": "discover -s tests_postgres",
+      "replace": "discover -s tests",
+      "errors": [
+        "missing command: python -W error -m unittest discover -s tests_postgres"
+      ]
+    }
+  ]
+}
