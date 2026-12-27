@@ -97,7 +97,9 @@ def read_blobs(repository, commit):
         raise Refused("too many files")
     if total > MAX_TOTAL_BYTES:
         raise Refused("the files are too large together")
-    if len({path.casefold() for path in names}) != len(names):
+    # Folders count too: Windows joins "m00" and "M00" in one.
+    spellings = {path[:end] for path in names for end, letter in enumerate(path + "/") if letter == "/"}
+    if len({path.casefold() for path in spellings}) != len(spellings):
         raise Refused("two paths differ only by capital letters")
     process = subprocess.run(["git", "--no-replace-objects", "-C", str(repository), "cat-file",
                               "--batch"], input="\n".join(names.values()).encode("ascii") + b"\n",

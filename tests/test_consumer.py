@@ -140,7 +140,9 @@ class ConsumerTests(unittest.TestCase):
                               ("modules/a:b.md", "unsafe path"), ("modules/extra.", "unsafe path"),
                               ("modules/m99./README.md", "unsafe path"),
                               ("Modules/M00/ANSWERS/readme.md", None),
-                              ("modules/M00/answers/README.md", "capital letters")):
+                              ("modules/M00/answers/README.md", "capital letters"),
+                              ("modules/M00/extra.txt", "capital letters"),
+                              ("modules/M00", "capital letters")):
             with self.subTest(path=path):
                 found = self.commit_entry("100644", blob, path)
                 if message:
