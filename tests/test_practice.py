@@ -25,6 +25,7 @@ jobs:
     - x
     - y
     if: "a # b"
+    runs-on: ["x", 'y', z]
     steps:
       - run: |
           one   # part of the text
@@ -39,13 +40,13 @@ jobs:
 """
         self.assertEqual(load(text), {
             "on": ["push", "pull_request"], "env": {},
-            "jobs": {"a": {"needs": ["x", "y"], "if": "a # b", "steps": [
+            "jobs": {"a": {"needs": ["x", "y"], "if": "a # b", "runs-on": ["x", "y", "z"], "steps": [
                 {"run": "one   # part of the text\n\n  two", "name": "First"}, {"run": "folded text"}, "plain"]}}})
 
     def test_unreadable(self):
         for text, line in (("", 1), ("# only a comment\n", 1), ("  on: push\n", 1), ("- a\n", 1), ("on: push\n\tjobs: x\n", 2),
                            ("on: push\n   jobs: x\n", 2), ("a: 1\na: 2\n", 2), ("a:\n  - x\n  b: 1\n", 3),
-                           ("a: 'x\n", 1), ("a: {b: 1}\n", 1), ("a: &x y\n", 1), ("a: [b, [c]]\n", 1), ("a: b: c\n", 1),
+                           ("a: 'x\n", 1), ("a: {b: 1}\n", 1), ("a: &x y\n", 1), ("a: [b, [c]]\n", 1), ("a: b: c\n", 1), ("a: ['b, c']\n", 1),
                            ("just text\n", 1)):
             with self.subTest(text=text), self.assertRaisesRegex(Unreadable, "^line %d: " % line):
                 load(text)

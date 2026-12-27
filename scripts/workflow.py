@@ -60,9 +60,9 @@ class Reader:
         if text == "{}":
             return {}
         if text[0] == "[":
-            if text[-1] != "]" or any(character in text[1:-1] for character in "[]{}\"'"):
+            if text[-1] != "]" or any(character in text[1:-1] for character in "[]{}"):
                 raise Unreadable(number, "this list is not supported: " + text)
-            return [item.strip() for item in text[1:-1].split(",") if item.strip()]
+            return [self.scalar(number, item.strip()) for item in text[1:-1].split(",") if item.strip()]
         if text[0] in "{&*!%@`" or re.search(r":(\s|$)", text):
             raise Unreadable(number, "this value is not supported: " + text)
         return text
