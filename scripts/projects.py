@@ -1,8 +1,8 @@
 """Check the pages of the projects: sections, code equal to the files of the answer, and links. Standard library only."""
 import re
 
-from practice.check import PRACTICE, ROOT, exercise_files, read_exercise
-from scripts.assessments import LOCALES
+from practice.check import exercise_files
+from scripts.assessments import LOCALES, exercise_of, from_disk
 
 SECTIONS = {
     "en": ("Context", "Requirements", "Start", "What the checker sees", "Rubric", "Extensions"),
@@ -21,10 +21,10 @@ def headings(text):
     return tuple(re.findall(r"^## (.+)$", FENCE.sub("", text), re.MULTILINE))
 
 
-def project_errors(slug, read=lambda path: (ROOT / path).read_text(encoding="utf-8")):
+def project_errors(slug, read=from_disk):
     """List the problems of one project in the three languages."""
     errors, name = [], "m09/" + slug
-    exercise = read_exercise(name)
+    exercise = exercise_of(name, read)
     codes = {}
     for locale, suffix in LOCALES.items():
         statement, solution = ("projects/%s/%sREADME%s.md" % (slug, folder, suffix) for folder in ("", "solution/"))
@@ -40,7 +40,7 @@ def project_errors(slug, read=lambda path: (ROOT / path).read_text(encoding="utf
             errors.append(statement + ": the rubric needs a table")
         shown = [code for _, code in FENCE.findall(read(solution))]
         for file, _ in exercise_files(exercise):
-            if (PRACTICE / name / "answer" / file).read_text(encoding="utf-8") not in shown:
+            if read("practice/%s/answer/%s" % (name, file)) not in shown:
                 errors.append("%s: %s is not equal to the file of the answer" % (solution, file))
     errors.extend(path + ": the code differs between languages" for path, found in codes.items() if found.count(found[0]) != 3)
     return errors

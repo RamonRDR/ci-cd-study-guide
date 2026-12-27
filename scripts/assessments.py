@@ -14,8 +14,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-from practice.check import EXERCISE_ID, PRACTICE, ROOT, exercise_files, read_exercise
+from practice.check import EXERCISE_ID, ROOT, exercise_files
 from scripts.practice_contract import SHELLS
+from scripts.validate_curriculum import parse_json
 from scripts.workflow import workflow_errors
 
 LOCALES = {"en": "", "pt-BR": ".pt-BR", "es": ".es"}
@@ -63,6 +64,17 @@ WORDS = {
 }
 
 
+def from_disk(path):
+    """Read a file of this repository. The consumer gives another function, which reads a snapshot."""
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def exercise_of(name, read):
+    if not EXERCISE_ID.fullmatch(name):
+        raise ValueError("unknown exercise: " + name)
+    return parse_json(read("practice/" + name + "/exercise.json"))
+
+
 def read_all(folder=ROOT / "assessments"):
     return {kind: json.loads((folder / (kind + ".json")).read_text(encoding="utf-8")) for kind in COUNTS}
 
@@ -100,7 +112,7 @@ def quiz_errors(record):
     return errors
 
 
-def record_errors(kind, record, lessons):
+def record_errors(kind, record, lessons, read):
     missing = KEYS[kind] - set(record)
     unknown = set(record) - KEYS[kind] - OPTIONAL.get(kind, set())
     if missing or unknown:
@@ -118,7 +130,9 @@ def record_errors(kind, record, lessons):
     if kind == "questions" and len(record["rubric"]) != 4:
         errors.append("a question needs a rubric of four lines")
     if kind == "challenges":
-        if not EXERCISE_ID.fullmatch(record["exercise"]) or not (PRACTICE / record["exercise"] / "exercise.json").is_file():
+        try:
+            exercise_of(record["exercise"], read)
+        except (OSError, KeyError, ValueError):
             errors.append("unknown exercise: " + record["exercise"])
     if kind == "mocks":
         if any(not STAGE <= set(stage) <= STAGE | {"code", "language"} or len(stage["rubric"]) < 4 for stage in parts):
@@ -130,7 +144,7 @@ def record_errors(kind, record, lessons):
     return errors
 
 
-def data_errors(data, entries):
+def data_errors(data, entries, read=from_disk):
     lessons = {name for name, entry in entries.items() if entry["type"] == "lesson" and entry["status"] == "published"}
     errors, seen = [], set()
     for kind, count in COUNTS.items():
@@ -143,7 +157,7 @@ def data_errors(data, entries):
             if name in seen or not re.fullmatch(r"(quiz|challenge|question|mock)-[a-z0-9]+(-[a-z0-9]+)*", name):
                 errors.append(name + ": invalid or repeated id")
             seen.add(name)
-            errors.extend(name + ": " + error for error in record_errors(kind, record, lessons))
+            errors.extend(name + ": " + error for error in record_errors(kind, record, lessons, read))
     return errors
 
 
@@ -158,8 +172,8 @@ def bullets(values, locale):
 class Page:
     """One page in one language, with links that are relative to its folder."""
 
-    def __init__(self, folder, locale, entries):
-        self.folder, self.locale, self.entries, self.words = folder, locale, entries, WORDS[locale]
+    def __init__(self, folder, locale, entries, read):
+        self.folder, self.locale, self.entries, self.read, self.words = folder, locale, entries, read, WORDS[locale]
         self.up = "../" * (folder.count("/") + 1)
 
     def file(self, folder):
@@ -206,7 +220,7 @@ def challenge_blocks(records, page):
     for number, record in enumerate(records, 1):
         level = page.words[record["seniority"]]
         heading = "## %d. %s" % (number, record["title"][page.locale])
-        files = [name for name, _ in exercise_files(read_exercise(record["exercise"]))]
+        files = [name for name, _ in exercise_files(exercise_of(record["exercise"], page.read))]
         folder = "practice/" + record["exercise"]
         shown = ", ".join("[`%s`](%s%s/start/%s)" % (name, page.up, folder, name) for name in files)
         statements += [heading, "**%s** · %s" % (level, page.facts(record)), record["statement"][page.locale],
@@ -214,7 +228,7 @@ def challenge_blocks(records, page):
                        "```bash\npython practice/check.py %s\n```" % record["exercise"], page.lessons(record)]
         answers.append(heading)
         for name in files:
-            text = (ROOT / folder / "answer" / name).read_text(encoding="utf-8").rstrip("\n")
+            text = page.read("%s/answer/%s" % (folder, name)).rstrip("\n")
             answers += ["[`%s`](%s%s/answer/%s)" % (name, page.up, folder, name), "```yaml\n%s\n```" % text]
         answers.append(record["explanation"][page.locale])
     return statements, answers
@@ -241,7 +255,7 @@ def mock_blocks(records, page):
     return statements, answers + [page.lessons(record)]
 
 
-def pages(data, entries):
+def pages(data, entries, read=from_disk):
     """Return the text of every page by its path. The answers are always in another page."""
     chapters = [("m11.challenges", challenge_blocks, data["challenges"]), ("m11.technical-questions", question_blocks, data["questions"])]
     for level in LEVELS:
@@ -252,18 +266,21 @@ def pages(data, entries):
         for locale, path in entries[name]["localizedPaths"].items():
             folder, title, words = path.rsplit("/", 1)[0], entries[name]["titles"][locale], WORDS[locale]
             other = folder + "/answers"
-            page, answers = Page(folder, locale, entries), Page(other, locale, entries)
+            page, answers = Page(folder, locale, entries, read), Page(other, locale, entries, read)
             result[path] = page.render(title, blocks(records, page)[0], ["[%s](%s)" % (words["answers"], page.file(other))])
             result[path.replace(folder, other, 1)] = answers.render(
                 title + ": " + words["answers"].lower(), blocks(records, answers)[1], ["[%s](%s)" % (words["back"], answers.file(folder))])
     return result
 
 
-def page_errors(expected):
+def page_errors(expected, read=from_disk):
     errors = []
     for path, text in expected.items():
-        file = ROOT / path
-        if not file.is_file() or file.read_text(encoding="utf-8") != text:
+        try:
+            same = read(path) == text
+        except (OSError, KeyError):
+            same = False
+        if not same:
             errors.append(path + ": differs from the data; run python -m scripts.assessments --write")
     return errors
 
