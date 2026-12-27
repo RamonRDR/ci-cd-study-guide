@@ -1,7 +1,7 @@
 """Read a workflow file and list its problems. Standard library only; nothing is executed.
 
 The reader accepts the part of YAML that this guide uses: indented mappings and lists, plain and
-quoted values, [flow, lists], {} and text blocks. It refuses the rest instead of guessing.
+quoted values, [flow, lists], {} and text blocks with |. It refuses the rest instead of guessing.
 """
 import re
 
@@ -63,11 +63,11 @@ class Reader:
             if text[-1] != "]" or any(character in text[1:-1] for character in "[]{}"):
                 raise Unreadable(number, "this list is not supported: " + text)
             return [self.scalar(number, item.strip()) for item in text[1:-1].split(",") if item.strip()]
-        if text[0] in "{&*!%@`" or re.search(r":(\s|$)", text):
+        if text[0] in "{&*!%@`|" or re.search(r":(\s|$)", text):
             raise Unreadable(number, "this value is not supported: " + text)
         return text
 
-    def text_block(self, parent, style):
+    def text_block(self, parent):
         lines = []
         while self.position < len(self.raw):
             line = self.raw[self.position]
@@ -76,7 +76,7 @@ class Reader:
             lines.append(line)
             self.position += 1
         margin = min((len(line) - len(line.lstrip(" ")) for line in lines if line.strip()), default=0)
-        return ("\n" if style[0] == "|" else " ").join(line[margin:].rstrip() for line in lines).strip()
+        return "\n".join(line[margin:].rstrip() for line in lines).strip()
 
     def node(self, indent):
         """Read the mapping or the list that starts at this indentation."""
@@ -118,8 +118,10 @@ class Reader:
         self.position += 1
         if not value:
             mapping[key] = self.child(indent)
-        elif re.fullmatch(r"[|>][+-]?", value):
-            mapping[key] = self.text_block(indent, value)
+        elif value[0] == ">":
+            raise Unreadable(number, "use | for a block of commands; > joins its lines")
+        elif re.fullmatch(r"\|[+-]?", value):
+            mapping[key] = self.text_block(indent)
         else:
             mapping[key] = self.scalar(number, value)
 
