@@ -67,6 +67,9 @@ jobs:
       - name: Stockline image, built and run in a disposable container
         if: runner.os == 'Linux'
         run: python -m scripts.image_smoke
+      - name: Deployment, bad version and rollback with Compose
+        if: runner.os == 'Linux'
+        run: python -m scripts.deployment_smoke
       - name: Exercises, planted defects and the commands of each answer
         run: python -m scripts.practice_contract --run
       - name: External workflow checkers (fixed versions, verified hashes)

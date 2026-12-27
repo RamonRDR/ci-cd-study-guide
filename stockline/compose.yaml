@@ -1,0 +1,16 @@
+# One command puts any version in the air: only the image changes, and the data stays in the volume.
+name: stockline
+
+services:
+  api:
+    image: ${STOCKLINE_IMAGE:?say which image to run, for example ghcr.io/ana/stockline-practice@sha256:...}
+    ports:
+      - "127.0.0.1:${STOCKLINE_PORT:-8090}:8090"
+    volumes:
+      - data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  data:
