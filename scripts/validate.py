@@ -44,7 +44,7 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   ".github/pull_request_template.md", ".github/workflows/quality.yml",
                   "scripts/pipeline_smoke.py", "scripts/validate_curriculum.py",
                   "scripts/workflow.py", "scripts/practice_contract.py", "scripts/external_checkers.py",
-                  "scripts/postgres_smoke.py", "stockline/requirements/postgres.txt", "stockline/requirements/dev.txt",
+                  "scripts/postgres_smoke.py", "scripts/image_smoke.py", "stockline/tools/package.py", "stockline/Dockerfile", "stockline/requirements/postgres.txt", "stockline/requirements/dev.txt",
                   "practice/check.py",
                   "curriculum/manifest.json", "schemas/curriculum-manifest.schema.json",
                   "stockline/app/__init__.py", "stockline/app/stock.py", "stockline/app/server.py")

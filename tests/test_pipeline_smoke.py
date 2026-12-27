@@ -1,9 +1,12 @@
+import contextlib
+import hashlib
+import io
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
 
-from scripts.pipeline_smoke import SOURCE, build
+from stockline.tools.package import SOURCE, build, main
 
 
 def write_app(root, content):
@@ -36,6 +39,15 @@ class BuildTests(unittest.TestCase):
             with zipfile.ZipFile(target) as archive:
                 names = archive.namelist()
             self.assertEqual(names, ["__main__.py", "app/__init__.py", "app/server.py", "app/stock.py"])
+
+    def test_the_command_writes_the_package_and_its_checksum(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                main([str(Path(folder) / "dist")])
+            sums = (Path(folder) / "dist" / "SHA256SUMS").read_text(encoding="utf-8")
+            package = (Path(folder) / "dist" / "stockline.pyz").read_bytes()
+        self.assertEqual(sums, hashlib.sha256(package).hexdigest() + "  stockline.pyz\n")
+        self.assertEqual(output.getvalue(), sums)
 
     def test_an_empty_source_is_refused(self):
         with tempfile.TemporaryDirectory() as folder, self.assertRaises(ValueError):
