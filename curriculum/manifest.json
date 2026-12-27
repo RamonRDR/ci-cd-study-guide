@@ -2728,7 +2728,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/workflow-triggers/README.md",
             "pt-BR": "reference/workflow-triggers/README.pt-BR.md",
@@ -2760,7 +2760,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/workflow-and-job-keys/README.md",
             "pt-BR": "reference/workflow-and-job-keys/README.pt-BR.md",
@@ -2792,7 +2792,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/step-keys/README.md",
             "pt-BR": "reference/step-keys/README.pt-BR.md",
@@ -2824,7 +2824,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/contexts/README.md",
             "pt-BR": "reference/contexts/README.pt-BR.md",
@@ -2856,7 +2856,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/expressions-and-functions/README.md",
             "pt-BR": "reference/expressions-and-functions/README.pt-BR.md",
@@ -2888,7 +2888,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/environment-files-and-commands/README.md",
             "pt-BR": "reference/environment-files-and-commands/README.pt-BR.md",
@@ -2920,7 +2920,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/permissions/README.md",
             "pt-BR": "reference/permissions/README.pt-BR.md",
@@ -2952,7 +2952,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/common-actions/README.md",
             "pt-BR": "reference/common-actions/README.pt-BR.md",
@@ -2984,7 +2984,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/artifacts-cache-and-packages/README.md",
             "pt-BR": "reference/artifacts-cache-and-packages/README.pt-BR.md",
@@ -3016,7 +3016,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/environments-and-deployments/README.md",
             "pt-BR": "reference/environments-and-deployments/README.pt-BR.md",
@@ -3048,7 +3048,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/actions-command-line/README.md",
             "pt-BR": "reference/actions-command-line/README.pt-BR.md",
@@ -3080,7 +3080,7 @@
           "prerequisites": [],
           "difficulty": "mixed",
           "recommendedSeniority": "all",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "reference/common-errors/README.md",
             "pt-BR": "reference/common-errors/README.pt-BR.md",
