@@ -1,0 +1,61 @@
+{
+  "file": "coverage.yml",
+  "triggers": [
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -W error -m coverage run --source app -m unittest discover -s tests"
+  ],
+  "values": {
+    "jobs.coverage.steps.1.with.python-version": "3.12",
+    "jobs.coverage.steps.2.run": "python -m pip install --require-hashes -r requirements/dev.txt",
+    "jobs.coverage.steps.4.run": "python -m coverage report --format=markdown >> \"$GITHUB_STEP_SUMMARY\"",
+    "jobs.coverage.steps.5.run": "python -m coverage report --fail-under=80"
+  },
+  "startErrors": [
+    "missing command: python -W error -m coverage run --source app -m unittest discover -s tests",
+    "jobs.coverage.steps.1.with.python-version: expected 3.12, found (nothing)",
+    "jobs.coverage.steps.2.run: expected python -m pip install --require-hashes -r requirements/dev.txt, found (nothing)",
+    "jobs.coverage.steps.4.run: expected python -m coverage report --format=markdown >> \"$GITHUB_STEP_SUMMARY\", found python -m coverage report --fail-under=80",
+    "jobs.coverage.steps.5.run: expected python -m coverage report --fail-under=80, found python -m coverage report --format=markdown >> \"$GITHUB_STEP_SUMMARY\""
+  ],
+  "defects": [
+    {
+      "name": "the packages go to another Python",
+      "find": "      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0\n        with:\n          python-version: \"3.12\"\n      - name: Install the exact packages\n        run: python -m pip install --require-hashes -r requirements/dev.txt\n",
+      "replace": "      - name: Install the exact packages\n        run: python -m pip install --require-hashes -r requirements/dev.txt\n      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0\n        with:\n          python-version: \"3.12\"\n",
+      "errors": [
+        "jobs.coverage.steps.1.with.python-version: expected 3.12, found (nothing)",
+        "jobs.coverage.steps.2.run: expected python -m pip install --require-hashes -r requirements/dev.txt, found (nothing)"
+      ]
+    },
+    {
+      "name": "the minimum hides the table",
+      "find": "      - name: Show the table\n        run: python -m coverage report --format=markdown >> \"$GITHUB_STEP_SUMMARY\"\n      - name: Require the minimum\n        run: python -m coverage report --fail-under=80\n",
+      "replace": "      - name: Require the minimum\n        run: python -m coverage report --fail-under=80\n      - name: Show the table\n        run: python -m coverage report --format=markdown >> \"$GITHUB_STEP_SUMMARY\"\n",
+      "errors": [
+        "jobs.coverage.steps.4.run: expected python -m coverage report --format=markdown >> \"$GITHUB_STEP_SUMMARY\", found python -m coverage report --fail-under=80",
+        "jobs.coverage.steps.5.run: expected python -m coverage report --fail-under=80, found python -m coverage report --format=markdown >> \"$GITHUB_STEP_SUMMARY\""
+      ]
+    },
+    {
+      "name": "the tests measure themselves",
+      "find": "--source app",
+      "replace": "--source tests",
+      "errors": [
+        "missing command: python -W error -m coverage run --source app -m unittest discover -s tests"
+      ]
+    },
+    {
+      "name": "packages without a recorded hash",
+      "find": "pip install --require-hashes -r requirements/dev.txt",
+      "replace": "pip install -r requirements/dev.in",
+      "errors": [
+        "jobs.coverage.steps.2.run: expected python -m pip install --require-hashes -r requirements/dev.txt, found python -m pip install -r requirements/dev.in"
+      ]
+    }
+  ]
+}

@@ -64,3 +64,16 @@ Conferido localmente em 27/12/2026 no Linux:
 - Os 100 registros da referência têm o mesmo código nos três idiomas. Os exemplos YAML deles foram aceitos pelo actionlint, dentro de workflows completos.
 
 Não verificado: nada destes módulos foi iniciado no GitHub. Ambientes, aprovações, a página Deployments, novas execuções, grupos de concorrência, permissões, cobrança e agendamentos vêm da documentação lida em dezembro de 2026. A forma nova `$/` para actions e workflows locais é explicada e não é usada, porque o actionlint 1.7.12 e o act 0.2.99 a recusam. Os comandos do `gh` na referência foram comparados com o manual dele.
+
+## Sprint 6
+
+O Sprint 5 foi encerrado em 27/12/2026: o PR 6 entrou por squash como `ec677c2`, com os quatro checks obrigatórios verdes na `main`.
+
+Conferido localmente em 27/12/2026 no Linux:
+
+- O verificador aceita as 60 respostas e recusa os 60 inícios e os 386 defeitos plantados. Os projetos têm 75 deles e os desafios, 70.
+- As respostas de 13 quizzes foram provadas com comandos, e o CI repete isso nos dois sistemas. As outras foram revisadas por leitura, com a documentação ou com uma execução no act.
+- As saídas mostradas nos projetos vêm de execuções dos inícios e das soluções com o act 0.2.99. Cada solução diz o que foi adaptado: cópias no lugar dos artefatos, um registry local e um programa no lugar do `gh`.
+- Os casos das entrevistas são fictícios. Os logs vêm de execuções reais e foram encurtados; os tempos da entrevista Mid-level são inventados, e o texto diz isso.
+
+Não verificado: nenhum destes workflows foi iniciado no GitHub. Ambientes, aprovações, a ordem de uma matriz, permissões, o registry, o `runner.temp` no Windows e o Dependabot vêm da documentação lida em dezembro de 2026. Duas versões do Python e o Windows do projeto da matriz não foram vistos verdes. O verificador do projeto da imagem não percebe dois defeitos, e o enunciado diz isso. Nenhuma outra pessoa fez os projetos do início ao fim, e nenhuma pessoa externa revisou as respostas-modelo.

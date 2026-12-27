@@ -1,0 +1,196 @@
+{
+  "file": "deploy.yml",
+  "triggers": [
+    "workflow_dispatch"
+  ],
+  "permissions": {
+    "contents": "read",
+    "packages": "read"
+  },
+  "values": {
+    "on.push": null,
+    "jobs.request.steps.0.run": "[[ \"$DIGEST\" =~ ^sha256:[0-9a-f]{64}$ && \"$VERSION\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]]",
+    "jobs.staging.environment": "staging",
+    "jobs.staging.env.STOCKLINE_IMAGE": "${{ needs.request.outputs.image }}",
+    "jobs.staging.steps.2.env.STOCKLINE_IMAGE": "${{ vars.CURRENT_IMAGE }}",
+    "jobs.staging.steps.5.run": "python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\"",
+    "jobs.staging.steps.6.env": {
+      "STOCKLINE_IMAGE": "${{ vars.CURRENT_IMAGE }}",
+      "VERSION": "${{ vars.CURRENT_VERSION }}"
+    },
+    "jobs.staging.steps.6.run": "docker compose up --detach --wait --wait-timeout 60 && python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\"",
+    "jobs.staging.steps.7.run": "curl -sS -f http://127.0.0.1:8090/stock | grep -F '\"BOLT-M8\": 10'",
+    "jobs.production.needs": [
+      "request",
+      "staging"
+    ],
+    "jobs.production.environment": "production",
+    "jobs.production.concurrency": {
+      "group": "stockline-production",
+      "cancel-in-progress": "false"
+    },
+    "jobs.production.env.STOCKLINE_IMAGE": "${{ needs.request.outputs.image }}",
+    "jobs.production.steps.5.run": "python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\"",
+    "jobs.production.steps.6.if": "failure() && steps.new.outcome != 'skipped'",
+    "jobs.production.steps.6.env": {
+      "STOCKLINE_IMAGE": "${{ vars.CURRENT_IMAGE }}",
+      "VERSION": "${{ vars.CURRENT_VERSION }}"
+    },
+    "jobs.production.steps.6.run": "docker compose up --detach --wait --wait-timeout 60 && python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\""
+  },
+  "expressions": {
+    "inputs.digest": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "inputs.version": "0.2.1"
+  },
+  "notRun": {
+    "staging": "Needs Docker, the registry and the variables of the environment; act ran it.",
+    "production": "Needs Docker, the registry and the variables of the environment; act ran it."
+  },
+  "also": {
+    "rollback.yml": {
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "permissions": {
+        "contents": "read",
+        "packages": "read"
+      },
+      "commands": [
+        "docker compose up --detach --wait --wait-timeout 60",
+        "python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\""
+      ],
+      "values": {
+        "jobs.production.environment": "production",
+        "jobs.production.concurrency": {
+          "group": "stockline-production",
+          "cancel-in-progress": "false"
+        },
+        "jobs.production.env": {
+          "STOCKLINE_IMAGE": "${{ vars.PREVIOUS_IMAGE }}",
+          "VERSION": "${{ vars.PREVIOUS_VERSION }}"
+        },
+        "jobs.production.steps.0.run": "[[ \"$STOCKLINE_IMAGE\" =~ @sha256:[0-9a-f]{64}$ ]]"
+      },
+      "notRun": {
+        "production": "Needs Docker, the registry and the variables of the environment; act ran it."
+      }
+    }
+  },
+  "startErrors": [
+    "jobs.request.steps.0.run: expected [[ \"$DIGEST\" =~ ^sha256:[0-9a-f]{64}$ && \"$VERSION\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]], found [[ \"$DIGEST\" == sha256:* ]]",
+    "jobs.staging.steps.6.env: expected {\"STOCKLINE_IMAGE\": \"${{ vars.CURRENT_IMAGE }}\", \"VERSION\": \"${{ vars.CURRENT_VERSION }}\"}, found {\"VERSION\": \"${{ vars.CURRENT_VERSION }}\"}",
+    "jobs.staging.steps.6.run: expected docker compose up --detach --wait --wait-timeout 60 && python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\", found docker compose up --detach --wait --wait-timeout 60 && echo \"The way back works\"",
+    "jobs.staging.steps.7.run: expected curl -sS -f http://127.0.0.1:8090/stock | grep -F '\"BOLT-M8\": 10', found curl -sS -f http://127.0.0.1:8090/stock | grep -F BOLT-M8",
+    "jobs.production.needs: expected [\"request\", \"staging\"], found request",
+    "jobs.production.concurrency: expected {\"group\": \"stockline-production\", \"cancel-in-progress\": \"false\"}, found {\"group\": \"deploy-${{ github.run_id }}\", \"cancel-in-progress\": \"false\"}",
+    "jobs.production.steps.6.if: expected failure() && steps.new.outcome != 'skipped', found steps.new.outcome == 'failure'",
+    "rollback.yml: job production, step 5: text from outside inside the command: inputs.reason",
+    "rollback.yml: jobs.production.environment: expected production, found (nothing)",
+    "rollback.yml: jobs.production.concurrency: expected {\"group\": \"stockline-production\", \"cancel-in-progress\": \"false\"}, found {\"group\": \"rollback\", \"cancel-in-progress\": \"false\"}",
+    "rollback.yml: jobs.production.env: expected {\"STOCKLINE_IMAGE\": \"${{ vars.PREVIOUS_IMAGE }}\", \"VERSION\": \"${{ vars.PREVIOUS_VERSION }}\"}, found {\"STOCKLINE_IMAGE\": \"ghcr.io/ana/stockline-practice:stable\", \"VERSION\": \"${{ vars.PREVIOUS_VERSION }}\"}",
+    "rollback.yml: jobs.production.steps.0.run: expected [[ \"$STOCKLINE_IMAGE\" =~ @sha256:[0-9a-f]{64}$ ]], found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "a digest with another form reaches the approval",
+      "find": "[[ \"$DIGEST\" =~ ^sha256:[0-9a-f]{64}$ && \"$VERSION\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]]",
+      "replace": "[[ \"$DIGEST\" == sha256:* ]]",
+      "errors": [
+        "jobs.request.steps.0.run: expected [[ \"$DIGEST\" =~ ^sha256:[0-9a-f]{64}$ && \"$VERSION\" =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]], found [[ \"$DIGEST\" == sha256:* ]]"
+      ]
+    },
+    {
+      "name": "the rehearsal goes back to the same version",
+      "find": "      - name: Rehearse the way back\n        env:\n          STOCKLINE_IMAGE: ${{ vars.CURRENT_IMAGE }}\n",
+      "replace": "      - name: Rehearse the way back\n        env:\n",
+      "errors": [
+        "jobs.staging.steps.6.env: expected {\"STOCKLINE_IMAGE\": \"${{ vars.CURRENT_IMAGE }}\", \"VERSION\": \"${{ vars.CURRENT_VERSION }}\"}, found {\"VERSION\": \"${{ vars.CURRENT_VERSION }}\"}"
+      ]
+    },
+    {
+      "name": "production does not wait for the rehearsal",
+      "find": "needs: [request, staging]",
+      "replace": "needs: request",
+      "errors": [
+        "jobs.production.needs: expected [\"request\", \"staging\"], found request"
+      ]
+    },
+    {
+      "name": "production goes without approval",
+      "find": "    environment: production\n",
+      "replace": "",
+      "errors": [
+        "jobs.production.environment: expected production, found (nothing)"
+      ]
+    },
+    {
+      "name": "a healthy and useless version stays",
+      "find": "failure() && steps.new.outcome != 'skipped'",
+      "replace": "steps.new.outcome == 'failure'",
+      "errors": [
+        "jobs.production.steps.6.if: expected failure() && steps.new.outcome != 'skipped', found steps.new.outcome == 'failure'"
+      ]
+    },
+    {
+      "name": "the check does not know if the data is still there",
+      "find": "grep -F '\"BOLT-M8\": 10'",
+      "replace": "grep -F BOLT-M8",
+      "errors": [
+        "jobs.staging.steps.7.run: expected curl -sS -f http://127.0.0.1:8090/stock | grep -F '\"BOLT-M8\": 10', found curl -sS -f http://127.0.0.1:8090/stock | grep -F BOLT-M8"
+      ]
+    },
+    {
+      "name": "two deployments change production together",
+      "find": "group: stockline-production",
+      "replace": "group: deploy-${{ github.run_id }}",
+      "errors": [
+        "jobs.production.concurrency: expected {\"group\": \"stockline-production\", \"cancel-in-progress\": \"false\"}, found {\"group\": \"deploy-${{ github.run_id }}\", \"cancel-in-progress\": \"false\"}"
+      ]
+    },
+    {
+      "name": "the emergency has no approval",
+      "file": "rollback.yml",
+      "find": "    environment: production\n",
+      "replace": "",
+      "errors": [
+        "rollback.yml: jobs.production.environment: expected production, found (nothing)"
+      ]
+    },
+    {
+      "name": "the rollback does not wait for the deployment",
+      "file": "rollback.yml",
+      "find": "group: stockline-production",
+      "replace": "group: rollback",
+      "errors": [
+        "rollback.yml: jobs.production.concurrency: expected {\"group\": \"stockline-production\", \"cancel-in-progress\": \"false\"}, found {\"group\": \"rollback\", \"cancel-in-progress\": \"false\"}"
+      ]
+    },
+    {
+      "name": "the previous image is a tag",
+      "file": "rollback.yml",
+      "find": "STOCKLINE_IMAGE: ${{ vars.PREVIOUS_IMAGE }}",
+      "replace": "STOCKLINE_IMAGE: ghcr.io/ana/stockline-practice:stable",
+      "errors": [
+        "rollback.yml: jobs.production.env: expected {\"STOCKLINE_IMAGE\": \"${{ vars.PREVIOUS_IMAGE }}\", \"VERSION\": \"${{ vars.PREVIOUS_VERSION }}\"}, found {\"STOCKLINE_IMAGE\": \"ghcr.io/ana/stockline-practice:stable\", \"VERSION\": \"${{ vars.PREVIOUS_VERSION }}\"}"
+      ]
+    },
+    {
+      "name": "nobody proves that the old version works",
+      "file": "rollback.yml",
+      "find": "run: python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\"",
+      "replace": "run: curl -sS -f http://127.0.0.1:8090/health",
+      "errors": [
+        "rollback.yml: missing command: python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\""
+      ]
+    },
+    {
+      "name": "the reason becomes part of the command",
+      "file": "rollback.yml",
+      "find": "Reason - $REASON",
+      "replace": "Reason - ${{ inputs.reason }}",
+      "errors": [
+        "rollback.yml: job production, step 6: text from outside inside the command: inputs.reason"
+      ]
+    }
+  ]
+}

@@ -13,8 +13,8 @@ import tempfile
 import venv
 from pathlib import Path
 
-from practice.check import PRACTICE, ROOT, file_errors, read_exercise
-from scripts.workflow import load, workflow_errors
+from practice.check import PRACTICE, ROOT, exercise_errors, exercise_files, file_errors, read_exercise
+from scripts.workflow import load
 
 
 
@@ -35,26 +35,27 @@ def names():
 
 def contract_errors(name):
     exercise = read_exercise(name)
-    folder = PRACTICE / name
-    answer = folder / "answer" / exercise["file"]
-    problems = []
+    answer, problems = PRACTICE / name / "answer", []
 
     def compare(label, actual, expected):
         if actual != expected:
             problems.append("%s: %s: expected %r, got %r" % (name, label, expected, actual))
 
-    compare("answer", file_errors(answer, exercise), [])
-    compare("answer, general rules", file_errors(answer), [])
+    compare("answer", exercise_errors(answer, exercise), [])
+    for file, expected in exercise_files(exercise):
+        if expected.get("kind") != "data":
+            compare(file + ", general rules", file_errors(answer / file), [])
     if not exercise["startErrors"] or not exercise["defects"]:
         problems.append(name + ": the start or the planted defects are missing")
-    compare("start", file_errors(folder / "start" / exercise["file"], exercise), exercise["startErrors"])
-    text = answer.read_text(encoding="utf-8")
+    compare("start", exercise_errors(PRACTICE / name / "start", exercise), exercise["startErrors"])
     for defect in exercise["defects"]:
+        file = defect.get("file", exercise["file"])
+        text = (answer / file).read_text(encoding="utf-8")
         if text.count(defect["find"]) != 1 or not defect["errors"]:
             problems.append("%s: %s: invalid planted defect" % (name, defect["name"]))
             continue
-        compare(defect["name"], workflow_errors(text.replace(defect["find"], defect["replace"]), exercise),
-                defect["errors"])
+        changed = {file: text.replace(defect["find"], defect["replace"])}
+        compare(defect["name"], exercise_errors(answer, exercise, changed), defect["errors"])
     return problems
 
 
@@ -68,17 +69,22 @@ def fill(text, expressions):
 
 
 def run_errors(name):
-    """Run the commands of the answer as its jobs would, in order, on a clean copy of Stockline for each job.
+    """Run the commands of each file of the answer."""
+    return [error for file, expected in exercise_files(read_exercise(name)) if expected.get("kind") != "data"
+            for error in run_file(name, file, expected)]
+
+
+def run_file(name, file, exercise):
+    """Run the commands of one file as its jobs would, in order, on a clean copy of Stockline for each job.
 
     exercise.json decides what can run here: "systems" (Linux by default), "expressions" (values for
     ${{ }}) and "notRun" (job or job.position of the steps that only GitHub can run, with the reason).
     """
-    exercise = read_exercise(name)
     if platform.system() not in exercise.get("systems", ["Linux"]):
         return []
     default = "pwsh" if os.name == "nt" else "bash"
     skipped = exercise.get("notRun", {})
-    workflow = load((PRACTICE / name / "answer" / exercise["file"]).read_text(encoding="utf-8"))
+    workflow = load((PRACTICE / name / "answer" / file).read_text(encoding="utf-8"))
     # The steps of a composite action run like those of a job, which exercise.json calls "action".
     jobs = {"action": workflow["runs"]} if "runs" in workflow else workflow["jobs"]
     for job_name, job in jobs.items():

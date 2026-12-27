@@ -1,0 +1,328 @@
+[
+  {
+    "id": "challenge-a-forgotten-release-branch",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m01.events-and-filters",
+      "m01.steps-and-shells",
+      "m03.required-checks"
+    ],
+    "minutes": 15,
+    "exercise": "m11/a-forgotten-release-branch",
+    "title": {
+      "en": "The Forgotten Release Branch",
+      "pt-BR": "A branch de release esquecida",
+      "es": "La rama de release olvidada"
+    },
+    "statement": {
+      "en": "The team corrects old versions of Stockline in branches such as `release/0.2`. Last week a correction broke the program, and nobody was warned: no run appeared for the push or for the pull request. On `main`, no push starts this workflow either. In the runs of pull requests to `main`, the last step is always red.\n\nAt the end, a push to `main` or to any branch that starts with `release/` starts the workflow, except when it changes only Markdown files. A pull request to one of these branches always starts it, because its check will be required. The package is built and answers with its version, and it runs from the folder `dist`. Keep the order of the branches and of the steps.",
+      "pt-BR": "O time corrige versões antigas do Stockline em branches como `release/0.2`. Na semana passada, uma correção quebrou o programa e ninguém foi avisado: nenhuma execução apareceu para o push nem para o pull request. Em `main`, nenhum push inicia este workflow também. Nas execuções de pull requests para `main`, a última etapa está sempre vermelha.\n\nNo final, um push para `main` ou para qualquer branch que começa com `release/` inicia o workflow, exceto quando muda só arquivos Markdown. Um pull request para uma dessas branches sempre inicia o workflow, porque o check dele será obrigatório. O pacote é construído e responde com a versão dele, e roda a partir da pasta `dist`. Mantenha a ordem das branches e das etapas.",
+      "es": "El equipo corrige versiones antiguas de Stockline en ramas como `release/0.2`. La semana pasada, una corrección rompió el programa y nadie recibió un aviso: no apareció ninguna ejecución para el push ni para el pull request. En `main`, ningún push inicia este workflow tampoco. En las ejecuciones de pull requests hacia `main`, el último paso siempre está en rojo.\n\nAl final, un push a `main` o a cualquier rama que empieza con `release/` inicia el workflow, excepto cuando cambia solo archivos Markdown. Un pull request hacia una de esas ramas siempre inicia el workflow, porque su check será obligatorio. El paquete se construye y responde con su versión, y se ejecuta desde la carpeta `dist`. Mantén el orden de las ramas y de los pasos."
+    },
+    "explanation": {
+      "en": "In a filter, `*` stops at the slash, so `release*` accepts `release-old` and never `release/0.2`. `**` crosses it. A `paths` list with only exclusions includes nothing, and no push matches: use `paths-ignore`. The pull request had only `main`, and it must have no path filter, because a required check that never starts blocks the merge forever.\n\nThe last step is another matter. Each `run` starts in the root of the repository, so the `cd dist` of the previous step is lost, and `working-directory` solves it. That is the only defect with a red log. The others are noticed by an absence: open the Actions tab and look for the run that should exist.\n\nThe checker compares the names and does not know your branches. Prove a filter with one push that must start the workflow and one that must not.",
+      "pt-BR": "Em um filtro, `*` para na barra, então `release*` aceita `release-old` e nunca `release/0.2`. `**` atravessa a barra. Uma lista de `paths` só com exclusões não inclui nada, e nenhum push combina: use `paths-ignore`. O pull request tinha só `main`, e não deve ter filtro de caminhos, porque um check obrigatório que nunca inicia bloqueia o merge para sempre.\n\nA última etapa é outro assunto. Cada `run` começa na raiz do repositório, então o `cd dist` da etapa anterior se perde, e `working-directory` resolve. Esse é o único defeito com um log vermelho. Os outros se percebem por uma ausência: abra a aba Actions e procure a execução que deveria existir.\n\nO verificador compara os nomes e não conhece as suas branches. Prove um filtro com um push que deve iniciar o workflow e outro que não deve.",
+      "es": "En un filtro, `*` se detiene en la barra, así que `release*` acepta `release-old` y nunca `release/0.2`. `**` la atraviesa. Una lista de `paths` solo con exclusiones no incluye nada, y ningún push coincide: usa `paths-ignore`. El pull request tenía solo `main`, y no debe tener filtro de rutas, porque un check obligatorio que nunca se inicia bloquea el merge para siempre.\n\nEl último paso es otro asunto. Cada `run` empieza en la raíz del repositorio, así que el `cd dist` del paso anterior se pierde, y `working-directory` lo resuelve. Ese es el único defecto con un log en rojo. Los demás se notan por una ausencia: abre la pestaña Actions y busca la ejecución que debería existir.\n\nEl verificador compara los nombres y no conoce tus ramas. Demuestra un filtro con un push que debe iniciar el workflow y otro que no debe."
+    }
+  },
+  {
+    "id": "challenge-numbers-that-disappear",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m02.variables-and-contexts",
+      "m02.step-and-job-outputs",
+      "m02.expressions-and-conditions"
+    ],
+    "minutes": 20,
+    "exercise": "m11/numbers-that-disappear",
+    "title": {
+      "en": "The Numbers That Disappear",
+      "pt-BR": "Os números que somem",
+      "es": "Los números que desaparecen"
+    },
+    "statement": {
+      "en": "This workflow should tell the reviewer how many lines the program has, and warn when it passes 150. Stockline has 165 lines today. Every run is green, the summary says `Stockline has  lines, and the limit is 150`, and no warning has ever appeared.\n\nAt the end, one run on a pull request writes the real number in the summary and shows the warning. The limit is written in one place of the job and every step can read it. The steps keep their order, and the second one gives two outputs, `total` and `big`. Numbers go from one step to another as outputs and enter the script by `env`.",
+      "pt-BR": "Este workflow deveria dizer a quem revisa quantas linhas o programa tem, e avisar quando passa de 150. O Stockline tem 165 linhas hoje. Toda execução fica verde, o resumo diz `Stockline has  lines, and the limit is 150`, e nenhum aviso apareceu até hoje.\n\nNo final, uma execução em um pull request escreve o número real no resumo e mostra o aviso. O limite está escrito em um só lugar do job e todas as etapas conseguem ler. As etapas mantêm a ordem, e a segunda entrega dois outputs, `total` e `big`. Os números passam de uma etapa para outra como outputs e entram no script por `env`.",
+      "es": "Este workflow debería decir a quien revisa cuántas líneas tiene el programa, y avisar cuando pasa de 150. Stockline tiene 165 líneas hoy. Cada ejecución queda en verde, el resumen dice `Stockline has  lines, and the limit is 150`, y nunca apareció un aviso.\n\nAl final, una ejecución en un pull request escribe el número real en el resumen y muestra el aviso. El límite está escrito en un solo lugar del job y todos los pasos pueden leerlo. Los pasos mantienen su orden, y el segundo entrega dos outputs, `total` y `big`. Los números pasan de un paso a otro como outputs y entran en el script por `env`."
+    },
+    "explanation": {
+      "en": "Four small errors, and all of them end with an empty text and a green step. `LIMIT` belonged to the step of the summary, so the comparison received nothing. Bash wrote `integer expression expected` in the log, and inside an `if` that is only \"no\". The second output used one `>` and erased `total`. The summary read `$total`, a variable of a shell that had already ended. And an output is always text: `'true'` is not equal to the boolean `true`, so the warning could never run.\n\nYou notice it by reading the summary as a person would: two spaces in the middle of a sentence mean an empty value. Then follow the value back to the step that made it.\n\nThe checker does not know if 150 is a good limit, or if lines are a good measure. With act, the repaired file showed 165 and the warning.",
+      "pt-BR": "São quatro erros pequenos, e todos terminam com um texto vazio e uma etapa verde. `LIMIT` pertencia à etapa do resumo, então a comparação não recebeu nada. O Bash escreveu `integer expression expected` no log, e dentro de um `if` isso é só um \"não\". O segundo output usou um só `>` e apagou `total`. O resumo lia `$total`, variável de um shell que já tinha terminado. E um output é sempre texto: `'true'` não é igual ao booleano `true`, então o aviso nunca poderia rodar.\n\nVocê percebe lendo o resumo como uma pessoa leria: dois espaços no meio de uma frase são um valor vazio. Depois, siga o valor de volta até a etapa que o criou.\n\nO verificador não sabe se 150 é um bom limite, nem se linhas são uma boa medida. Com o act, o arquivo consertado mostrou 165 e o aviso.",
+      "es": "Son cuatro errores pequeños, y todos terminan con un texto vacío y un paso en verde. `LIMIT` pertenecía al paso del resumen, así que la comparación no recibió nada. Bash escribió `integer expression expected` en el log, y dentro de un `if` eso es solo un \"no\". El segundo output usó un solo `>` y borró `total`. El resumen leía `$total`, una variable de un shell que ya había terminado. Y un output siempre es texto: `'true'` no es igual al booleano `true`, así que el aviso nunca podía ejecutarse.\n\nLo notas leyendo el resumen como lo leería una persona: dos espacios en medio de una frase son un valor vacío. Después, sigue el valor hacia atrás hasta el paso que lo creó.\n\nEl verificador no sabe si 150 es un buen límite, ni si las líneas son una buena medida. Con act, el archivo reparado mostró 165 y el aviso."
+    }
+  },
+  {
+    "id": "challenge-jobs-out-of-order",
+    "seniority": "junior",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m02.job-dependencies",
+      "m02.status-functions-and-cleanup",
+      "m02.step-and-job-outputs"
+    ],
+    "minutes": 20,
+    "exercise": "m11/jobs-out-of-order",
+    "title": {
+      "en": "Jobs Out of Order",
+      "pt-BR": "Jobs fora de ordem",
+      "es": "Jobs fuera de orden"
+    },
+    "statement": {
+      "en": "After each merge, this workflow prepares a candidate for the next release. Yesterday a test failed on `main`. The job `package` was green, and the job `warn`, which exists for days like that, did not run. Someone also changed a name in the job `version`, and the comparison of the version never complained.\n\nAt the end, `package` starts only after `version` and `test` have passed, and it refuses a package whose answer is not exactly `stockline` and the version of the code. The job `warn` runs only when something failed, whichever job it was, and writes the result of the three jobs in the summary. A green run does not show it. Write the lists of jobs in the order of the file.",
+      "pt-BR": "Depois de cada merge, este workflow prepara uma candidata para a próxima release. Ontem um teste falhou em `main`. O job `package` ficou verde, e o job `warn`, que existe para dias assim, não rodou. Alguém também mudou um nome no job `version`, e a comparação da versão nunca reclamou.\n\nNo final, `package` começa só depois que `version` e `test` passaram, e recusa um pacote cuja resposta não é exatamente `stockline` e a versão do código. O job `warn` roda só quando algo falhou, qualquer que seja o job, e escreve o resultado dos três jobs no resumo. Em uma execução verde, ele não roda. Escreva as listas de jobs na ordem do arquivo.",
+      "es": "Después de cada merge, este workflow prepara una candidata para la próxima release. Ayer una prueba falló en `main`. El job `package` quedó en verde, y el job `warn`, que existe para días así, no se ejecutó. Alguien también cambió un nombre en el job `version`, y la comparación de la versión nunca se quejó.\n\nAl final, `package` empieza solo después de que `version` y `test` pasaron, y rechaza un paquete cuya respuesta no es exactamente `stockline` y la versión del código. El job `warn` se ejecuta solo cuando algo falló, sea cual sea el job, y escribe el resultado de los tres jobs en el resumen. En una ejecución en verde, no se ejecuta. Escribe las listas de jobs en el orden del archivo."
+    },
+    "explanation": {
+      "en": "`package` waited only for `version`, so a failed test did not stop it. `warn` knew only `package`, and its condition had no status function. Without one, GitHub also asks that every needed job succeeded, so \"run when it failed\" could never be true. `failure()` replaces that rule, and the three names in `needs` let the job read each result.\n\nThe version had two errors that protected each other. The output read a step called `version`, whose `id` is `read`, so the number was empty. And `grep -F \"stockline \"` accepts any version. With `-x`, the whole line must be equal, and an empty number becomes red. actionlint finds the first error, not the second.\n\nTo see it, plant a failing test on a branch. The checker reads only the text: it does not know if somebody opens the summary, so a real team also needs a warning that arrives.",
+      "pt-BR": "`package` esperava só por `version`, então um teste com falha não o parava. `warn` conhecia só `package`, e a condição não tinha função de status. Sem uma, o GitHub também exige que todos os jobs necessários tenham passado, então \"rode quando falhou\" nunca seria verdade. `failure()` substitui essa regra, e os três nomes em `needs` deixam o job ler cada resultado.\n\nA versão tinha dois erros que protegiam um ao outro. O output lia uma etapa chamada `version`, cujo `id` é `read`, então o número ficava vazio. E `grep -F \"stockline \"` aceita qualquer versão. Com `-x`, a linha inteira precisa ser igual, e um número vazio fica vermelho. O actionlint acha o primeiro erro, não o segundo.\n\nPara ver, plante um teste com falha em uma branch. O verificador lê só o texto: ele não sabe se alguém abre o resumo, então um time real também precisa de um aviso que chegue.",
+      "es": "`package` esperaba solo a `version`, así que una prueba fallida no lo detenía. `warn` conocía solo a `package`, y su condición no tenía función de estado. Sin una, GitHub también exige que todos los jobs necesarios hayan pasado, así que \"ejecútate cuando falló\" nunca podía ser verdad. `failure()` reemplaza esa regla, y los tres nombres en `needs` dejan que el job lea cada resultado.\n\nLa versión tenía dos errores que se protegían entre sí. El output leía un paso llamado `version`, cuyo `id` es `read`, así que el número quedaba vacío. Y `grep -F \"stockline \"` acepta cualquier versión. Con `-x`, la línea entera debe ser igual, y un número vacío queda en rojo. actionlint encuentra el primer error, no el segundo.\n\nPara verlo, planta una prueba fallida en una rama. El verificador lee solo el texto: no sabe si alguien abre el resumen, así que un equipo real también necesita un aviso que llegue."
+    }
+  },
+  {
+    "id": "challenge-coverage-in-the-wrong-order",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m03.coverage-and-reports",
+      "m03.installing-dependencies",
+      "m01.using-actions"
+    ],
+    "minutes": 20,
+    "exercise": "m11/coverage-in-the-wrong-order",
+    "title": {
+      "en": "Coverage in the Wrong Order",
+      "pt-BR": "Cobertura na ordem errada",
+      "es": "Cobertura en el orden equivocado"
+    },
+    "statement": {
+      "en": "A colleague wrote a new workflow for the coverage of Stockline. On their machine it says 98%, and the team knows that the real number is near 86%. On GitHub it fails with `No module named coverage`, although the step that installs it is green.\n\nAt the end, the percentage is about the program in `app`. The job uses Python 3.12 and the same packages, with recorded hashes, as the other workflows. When the coverage is below 80%, the job is red and the table is still in the summary, because that is the day when people need it. Use six steps, and no `if`.",
+      "pt-BR": "Uma pessoa do time escreveu um workflow novo para a cobertura do Stockline. Na máquina dela aparece 98%, e o time sabe que o número real fica perto de 86%. No GitHub ele falha com `No module named coverage`, embora a etapa que instala o pacote esteja verde.\n\nNo final, a porcentagem fala do programa em `app`. O job usa o Python 3.12 e os mesmos pacotes, com hashes registrados, dos outros workflows. Quando a cobertura fica abaixo de 80%, o job fica vermelho e a tabela continua no resumo, porque é nesse dia que as pessoas precisam dela. Use seis etapas, e nenhum `if`.",
+      "es": "Una persona del equipo escribió un workflow nuevo para la cobertura de Stockline. En su equipo dice 98%, y el equipo sabe que el número real está cerca de 86%. En GitHub falla con `No module named coverage`, aunque el paso que instala el paquete está en verde.\n\nAl final, el porcentaje habla del programa en `app`. El job usa Python 3.12 y los mismos paquetes, con hashes registrados, que los otros workflows. Cuando la cobertura está por debajo de 80%, el job queda en rojo y la tabla sigue en el resumen, porque ese es el día en que la gente la necesita. Usa seis pasos, y ningún `if`."
+    },
+    "explanation": {
+      "en": "The order was the main problem. `setup-python` came after the installation, so the package went to the Python of the image and the next steps used another one. That gives a green installation and `No module named coverage`. And the minimum came before the table: when it fails, the next step does not run, and the table disappears exactly when someone needs it.\n\n`--source tests` measured the tests themselves. Almost every line of a test runs, so the number is high and says nothing about the program. `dev.in` has versions without hashes; the pipeline installs from `dev.txt`.\n\nYou notice the wrong source by reading the names in the table, not the total. With act, the repaired file gave 86%. The checker cannot say if 80 is a good minimum, or if the tests that run those lines look at the results.",
+      "pt-BR": "A ordem era o problema principal. `setup-python` vinha depois da instalação, então o pacote foi para o Python da imagem e as etapas seguintes usaram outro. Isso dá uma instalação verde e `No module named coverage`. E o mínimo vinha antes da tabela: quando ele falha, a etapa seguinte não roda, e a tabela some justamente quando alguém precisa dela.\n\n`--source tests` media os próprios testes. Quase toda linha de um teste roda, então o número é alto e não diz nada sobre o programa. `dev.in` tem versões sem hashes; o pipeline instala a partir de `dev.txt`.\n\nVocê percebe a origem errada lendo os nomes na tabela, não o total. Com o act, o arquivo consertado deu 86%. O verificador não sabe dizer se 80 é um bom mínimo, nem se os testes que rodam essas linhas olham os resultados.",
+      "es": "El orden era el problema principal. `setup-python` venía después de la instalación, así que el paquete fue al Python de la imagen y los pasos siguientes usaron otro. Eso da una instalación en verde y `No module named coverage`. Y el mínimo venía antes de la tabla: cuando falla, el paso siguiente no se ejecuta, y la tabla desaparece justo cuando alguien la necesita.\n\n`--source tests` medía las propias pruebas. Casi toda línea de una prueba se ejecuta, así que el número es alto y no dice nada del programa. `dev.in` tiene versiones sin hashes; el pipeline instala desde `dev.txt`.\n\nNotas el origen equivocado leyendo los nombres en la tabla, no el total. Con act, el archivo reparado dio 86%. El verificador no puede decir si 80 es un buen mínimo, ni si las pruebas que ejecutan esas líneas miran los resultados."
+    }
+  },
+  {
+    "id": "challenge-one-name-for-three-artifacts",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m02.matrix-builds",
+      "m05.sharing-artifacts",
+      "m02.status-functions-and-cleanup"
+    ],
+    "minutes": 25,
+    "exercise": "m11/one-name-for-three-artifacts",
+    "title": {
+      "en": "One Name for Three Artifacts",
+      "pt-BR": "Um nome para três artefatos",
+      "es": "Un nombre para tres artefactos"
+    },
+    "statement": {
+      "en": "The team wants a table with the result of the tests on three versions of Python. With this file, one job of the matrix sends its artifact and the other two become red in the upload, with tests that passed. When a test really fails on one version, the other versions are cancelled and there is no table.\n\nAt the end, each version runs to its end and sends its own text, named `result-` and the version, also when its tests fail. Inside, the file is called `python-` and the version, with the extension `.txt`. The job `table` brings all of them into the folder `results`, without one folder for each, and shows one line per version even when one of them failed. Nothing runs after a cancellation. A failing test still makes the run red.",
+      "pt-BR": "O time quer uma tabela com o resultado dos testes em três versões do Python. Com este arquivo, um job da matriz envia o artefato dele e os outros dois ficam vermelhos no envio, com testes que passaram. Quando um teste falha de verdade em uma versão, as outras versões são canceladas e não há tabela.\n\nNo final, cada versão roda até o fim e envia o próprio texto, chamado `result-` mais a versão, também quando os testes dela falham. Dentro, o arquivo se chama `python-` mais a versão, com a extensão `.txt`. O job `table` traz todos para a pasta `results`, sem uma pasta para cada um, e mostra uma linha por versão mesmo quando uma delas falhou. Nada roda depois de um cancelamento. Um teste com falha ainda deixa a execução vermelha.",
+      "es": "El equipo quiere una tabla con el resultado de las pruebas en tres versiones de Python. Con este archivo, un job de la matriz envía su artefacto y los otros dos quedan en rojo en el envío, con pruebas que pasaron. Cuando una prueba falla de verdad en una versión, las otras versiones se cancelan y no hay tabla.\n\nAl final, cada versión se ejecuta hasta el final y envía su propio texto, llamado `result-` más la versión, también cuando sus pruebas fallan. Dentro, el archivo se llama `python-` más la versión, con la extensión `.txt`. El job `table` trae todos a la carpeta `results`, sin una carpeta para cada uno, y muestra una línea por versión aunque una de ellas haya fallado. Nada se ejecuta después de una cancelación. Una prueba fallida todavía deja la ejecución en rojo."
+    },
+    "explanation": {
+      "en": "A matrix multiplies the step that uploads, and an artifact name must be unique in a run, so the second job that sends `result` fails. Putting the version in the name solves that and creates the next problem: with `merge-multiple`, three files called `python.txt` land in one folder and only one survives. The file needs the version too.\n\nThe other half is about bad days. `fail-fast` cancels the versions that you wanted to compare, and the default `success()` skips both the upload and the table. `${{ !cancelled() }}` keeps the evidence and does not change the color: `pipefail`, from `shell: bash`, still makes the step red.\n\nIn review, ask of every matrix: what does each job write, and with which name? The checker does not see the files arrive. The steps were run here one by one, but not the upload, which act cannot complete. The conflict is described in the README of the action.",
+      "pt-BR": "Uma matriz multiplica a etapa que envia, e o nome de um artefato precisa ser único em uma execução, então o segundo job que envia `result` falha. Pôr a versão no nome resolve isso e cria o problema seguinte: com `merge-multiple`, três arquivos chamados `python.txt` caem em uma pasta e só um sobrevive. O arquivo também precisa da versão.\n\nA outra metade é sobre os dias ruins. `fail-fast` cancela as versões que você queria comparar, e o `success()` padrão pula o envio e a tabela. `${{ !cancelled() }}` guarda a evidência e não muda a cor: o `pipefail`, que vem de `shell: bash`, ainda deixa a etapa vermelha.\n\nNa revisão, pergunte sobre toda matriz: o que cada job escreve, e com que nome? O verificador não vê os arquivos chegarem. As etapas foram executadas aqui uma a uma, mas não o envio, que o act não completa. O conflito está descrito no README da action.",
+      "es": "Una matriz multiplica el paso que envía, y el nombre de un artefacto debe ser único en una ejecución, así que el segundo job que envía `result` falla. Poner la versión en el nombre resuelve eso y crea el problema siguiente: con `merge-multiple`, tres archivos llamados `python.txt` caen en una carpeta y solo uno sobrevive. El archivo también necesita la versión.\n\nLa otra mitad trata de los días malos. `fail-fast` cancela las versiones que querías comparar, y el `success()` predeterminado omite el envío y la tabla. `${{ !cancelled() }}` guarda la evidencia y no cambia el color: el `pipefail`, que viene de `shell: bash`, todavía deja el paso en rojo.\n\nEn la revisión, pregunta por cada matriz: ¿qué escribe cada job, y con qué nombre? El verificador no ve llegar los archivos. Los pasos se ejecutaron aquí uno por uno, pero no el envío, que act no completa. El conflicto está descrito en el README de la action."
+    }
+  },
+  {
+    "id": "challenge-a-cache-that-is-never-ready",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.caching-dependencies",
+      "m03.installing-dependencies",
+      "m02.expressions-and-conditions"
+    ],
+    "minutes": 30,
+    "exercise": "m11/a-cache-that-is-never-ready",
+    "title": {
+      "en": "The Cache That Is Never Ready",
+      "pt-BR": "O cache que nunca está pronto",
+      "es": "La caché que nunca está lista"
+    },
+    "statement": {
+      "en": "This job should download the packages of `requirements/postgres.txt` once, keep them in a cache and install them without the network. The first run on a new branch fails with `No matching distribution found for psycopg`. A colleague ran it again several times, on several commits, and the cache was never found.\n\nAt the end, the cache keeps the folder `wheels`, and its key has the system, the version of Python and the content of the list. The download runs whenever the exact list was not found. The installation uses only the folder and accepts only files whose hashes are recorded, wherever they came from. The names of the steps, and the `id` `wheels`, stay.",
+      "pt-BR": "Este job deveria baixar os pacotes de `requirements/postgres.txt` uma vez, guardá-los em um cache e instalá-los sem a rede. A primeira execução em uma branch nova falha com `No matching distribution found for psycopg`. Alguém do time executou de novo várias vezes, em vários commits, e o cache nunca foi encontrado.\n\nNo final, o cache guarda a pasta `wheels`, e a chave dele tem o sistema, a versão do Python e o conteúdo da lista. O download roda sempre que a lista exata não foi encontrada. A instalação usa só a pasta e aceita só arquivos com hashes registrados, venham de onde vierem. Os nomes das etapas, e o `id` `wheels`, continuam.",
+      "es": "Este job debería descargar los paquetes de `requirements/postgres.txt` una vez, guardarlos en una caché e instalarlos sin la red. La primera ejecución en una rama nueva falla con `No matching distribution found for psycopg`. Alguien del equipo la ejecutó de nuevo varias veces, en varios commits, y la caché nunca se encontró.\n\nAl final, la caché guarda la carpeta `wheels`, y su clave tiene el sistema, la versión de Python y el contenido de la lista. La descarga se ejecuta siempre que no se encontró la lista exacta. La instalación usa solo la carpeta y acepta solo archivos con hashes registrados, vengan de donde vengan. Los nombres de los pasos, y el `id` `wheels`, se quedan."
+    },
+    "explanation": {
+      "en": "`cache-hit` has three values, not two: `true` for the exact key, `false` when `restore-keys` found a similar one, and an empty text when nothing was found. With `== 'false'`, the first run skips the download and there is nothing to install. `!= 'true'` covers both cases.\n\nThe key with `github.sha` is new at each commit, so it saves a copy that no other commit can use. The key must change when the content must change, and here that is the list. The `path` pointed to the folder of pip, which this job does not fill. And without `--require-hashes`, the installation trusted anything that came from the cache.\n\nRead the line `Cache not found for input keys` in the log and compare the key of two runs. With act, the second run of the repaired file found the cache and skipped the download. The checker does not measure whether this cache saves any time for a list so small.",
+      "pt-BR": "`cache-hit` tem três valores, não dois: `true` para a chave exata, `false` quando `restore-keys` achou uma parecida, e um texto vazio quando nada foi encontrado. Com `== 'false'`, a primeira execução pula o download e não há nada para instalar. `!= 'true'` cobre os dois casos.\n\nA chave com `github.sha` é nova a cada commit, então ela salva uma cópia que nenhum outro commit usa. A chave precisa mudar quando o conteúdo precisa mudar, e aqui isso é a lista. O `path` apontava para a pasta do pip, que este job não preenche. E sem `--require-hashes`, a instalação confiava em qualquer coisa que viesse do cache.\n\nLeia no log a linha `Cache not found for input keys` e compare a chave de duas execuções. Com o act, a segunda execução do arquivo consertado achou o cache e pulou o download. O verificador não mede se esse cache economiza tempo com uma lista tão pequena.",
+      "es": "`cache-hit` tiene tres valores, no dos: `true` para la clave exacta, `false` cuando `restore-keys` encontró una parecida, y un texto vacío cuando no se encontró nada. Con `== 'false'`, la primera ejecución omite la descarga y no hay nada para instalar. `!= 'true'` cubre los dos casos.\n\nLa clave con `github.sha` es nueva en cada commit, así que guarda una copia que ningún otro commit usa. La clave debe cambiar cuando el contenido debe cambiar, y aquí eso es la lista. El `path` apuntaba a la carpeta de pip, que este job no llena. Y sin `--require-hashes`, la instalación confiaba en cualquier cosa que viniera de la caché.\n\nLee en el log la línea `Cache not found for input keys` y compara la clave de dos ejecuciones. Con act, la segunda ejecución del archivo reparado encontró la caché y omitió la descarga. El verificador no mide si esta caché ahorra tiempo con una lista tan pequeña."
+    }
+  },
+  {
+    "id": "challenge-updates-nobody-reads",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m04.updating-dependencies",
+      "m04.pinning-actions"
+    ],
+    "minutes": 20,
+    "exercise": "m11/updates-nobody-reads",
+    "title": {
+      "en": "Updates Nobody Reads",
+      "pt-BR": "Atualizações que ninguém lê",
+      "es": "Actualizaciones que nadie lee"
+    },
+    "statement": {
+      "en": "This is the `dependabot.yml` of the practice repository, where the lists of packages are in the folder `requirements` and the `Dockerfile` is in the root. Every morning brings new pull requests for actions, one for each, and people close them without reading. In six months there was no pull request for a Python package or for the base image.\n\nAt the end, Dependabot looks at three things, in this order: the actions, the Python packages and the image of the `Dockerfile`. It looks on Mondays, and each new version waits 7 days. All the actions come together, in the group `actions`. `ruff` and `coverage` come together, in the group `tools`, and the database driver comes alone. At most two pull requests for packages are open at the same time.",
+      "pt-BR": "Este é o `dependabot.yml` do repositório de prática, onde as listas de pacotes estão na pasta `requirements` e o `Dockerfile` está na raiz. Toda manhã chegam pull requests novos de actions, um para cada uma, e as pessoas fecham sem ler. Em seis meses, não houve nenhum pull request de um pacote do Python nem da imagem base.\n\nNo final, o Dependabot olha três coisas, nesta ordem: as actions, os pacotes do Python e a imagem do `Dockerfile`. Ele olha às segundas-feiras, e cada versão nova espera 7 dias. Todas as actions chegam juntas, no grupo `actions`. `ruff` e `coverage` chegam juntos, no grupo `tools`, e o driver do banco chega sozinho. No máximo dois pull requests de pacotes ficam abertos ao mesmo tempo.",
+      "es": "Este es el `dependabot.yml` del repositorio de práctica, donde las listas de paquetes están en la carpeta `requirements` y el `Dockerfile` está en la raíz. Cada mañana llegan pull requests nuevos de actions, uno para cada una, y la gente los cierra sin leer. En seis meses no hubo ningún pull request de un paquete de Python ni de la imagen base.\n\nAl final, Dependabot mira tres cosas, en este orden: las actions, los paquetes de Python y la imagen del `Dockerfile`. Mira los lunes, y cada versión nueva espera 7 días. Todas las actions llegan juntas, en el grupo `actions`. `ruff` y `coverage` llegan juntos, en el grupo `tools`, y el driver de la base de datos llega solo. Como máximo dos pull requests de paquetes están abiertos al mismo tiempo."
+    },
+    "explanation": {
+      "en": "Two of these errors make noise, and the others make silence. `daily` without a group fills the list of pull requests, and a list that nobody reads protects nobody. The silence is worse: `directory` had a path of another repository, `open-pull-requests-limit: 0` turns the version updates off, and the image had no entry. No workflow becomes red because of any of them.\n\nThe group with `\"*\"` would join the driver to the tools. A new linter and a new driver carry different risks, so they deserve separate decisions. Without `cooldown`, the packages would wait only the default, 3 days in December 2026.\n\nTo notice silence, ask when the last pull request of each kind arrived. The Dependabot log, in the dependency graph of the repository, says what it looked at. The checker compares values and does not know your folders. This file was compared with the documentation, because Dependabot runs only on GitHub.",
+      "pt-BR": "Dois desses erros fazem barulho, e os outros fazem silêncio. `daily` sem grupo enche a lista de pull requests, e uma lista que ninguém lê não protege ninguém. O silêncio é pior: `directory` tinha um caminho de outro repositório, `open-pull-requests-limit: 0` desliga as atualizações de versão, e a imagem não tinha entrada. Nenhum workflow fica vermelho por causa deles.\n\nO grupo com `\"*\"` juntaria o driver com as ferramentas. Um linter novo e um driver novo trazem riscos diferentes, então merecem decisões separadas. Sem `cooldown`, os pacotes esperariam só o padrão, 3 dias em dezembro de 2026.\n\nPara perceber o silêncio, pergunte quando chegou o último pull request de cada tipo. O log do Dependabot, no grafo de dependências do repositório, diz o que ele olhou. O verificador compara valores e não conhece as suas pastas. Este arquivo foi comparado com a documentação, porque o Dependabot roda apenas no GitHub.",
+      "es": "Dos de estos errores hacen ruido, y los demás hacen silencio. `daily` sin grupo llena la lista de pull requests, y una lista que nadie lee no protege a nadie. El silencio es peor: `directory` tenía una ruta de otro repositorio, `open-pull-requests-limit: 0` apaga las actualizaciones de versión, y la imagen no tenía entrada. Ningún workflow queda en rojo por culpa de ellos.\n\nEl grupo con `\"*\"` juntaría el driver con las herramientas. Un linter nuevo y un driver nuevo traen riesgos diferentes, así que merecen decisiones separadas. Sin `cooldown`, los paquetes esperarían solo el valor predeterminado, 3 días en diciembre de 2026.\n\nPara notar el silencio, pregunta cuándo llegó el último pull request de cada tipo. El log de Dependabot, en el grafo de dependencias del repositorio, dice qué miró. El verificador compara valores y no conoce tus carpetas. Este archivo se comparó con la documentación, porque Dependabot se ejecuta únicamente en GitHub."
+    }
+  },
+  {
+    "id": "challenge-an-action-and-its-caller",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m08.composite-actions",
+      "m03.caching-dependencies",
+      "m01.using-actions"
+    ],
+    "minutes": 30,
+    "exercise": "m11/an-action-and-its-caller",
+    "title": {
+      "en": "An Action and Its Caller",
+      "pt-BR": "Uma action e quem a usa",
+      "es": "Una action y quien la usa"
+    },
+    "statement": {
+      "en": "Two jobs prepare Python in the same way, so someone moved the steps to a composite action, in `.github/actions/packages/action.yml`. Now both jobs are red, and each one gives a different message. One of them shows `There is no list '' in the folder requirements` in an annotation, and then goes on.\n\nAt the end, the action receives the name of a list, `dev` or `postgres`, stops with code 1 when that file does not exist, prepares Python 3.12 with a cache that belongs to that list, and installs it. It has three steps, and its scripts read the name from the variable `LIST`. The job `lint` uses it with `dev`, and `driver` with `postgres`. Change the two files.",
+      "pt-BR": "Dois jobs preparam o Python do mesmo jeito, então alguém passou as etapas para uma action composta, em `.github/actions/packages/action.yml`. Agora os dois jobs estão vermelhos, e cada um dá uma mensagem diferente. Um deles mostra `There is no list '' in the folder requirements` em uma anotação, e depois continua.\n\nNo final, a action recebe o nome de uma lista, `dev` ou `postgres`, para com código 1 quando esse arquivo não existe, prepara o Python 3.12 com um cache que pertence a essa lista e instala os pacotes. Ela tem três etapas, e os scripts leem o nome na variável `LIST`. O job `lint` usa a action com `dev`, e `driver` com `postgres`. Mude os dois arquivos.",
+      "es": "Dos jobs preparan Python de la misma manera, así que alguien pasó los pasos a una action compuesta, en `.github/actions/packages/action.yml`. Ahora los dos jobs están en rojo, y cada uno da un mensaje diferente. Uno de ellos muestra `There is no list '' in the folder requirements` en una anotación, y después continúa.\n\nAl final, la action recibe el nombre de una lista, `dev` o `postgres`, se detiene con código 1 cuando ese archivo no existe, prepara Python 3.12 con una caché que pertenece a esa lista e instala los paquetes. Tiene tres pasos, y sus scripts leen el nombre de la variable `LIST`. El job `lint` la usa con `dev`, y `driver` con `postgres`. Cambia los dos archivos."
+    },
+    "explanation": {
+      "en": "The two files had errors that looked like one. In the caller, `lint` used the action before the checkout, so the folder `.github` did not exist yet, and `driver` sent `packages`, an input that nobody declared. GitHub gives only a warning for an unknown input. In the action, `INPUT_LIST` exists for actions written in JavaScript or Docker; a composite one receives nothing by itself, so the value goes by `env`. `required: true` stops nothing either, and `::error` only writes, so `exit 1` is necessary.\n\nThe last `run` had no `shell`, and the cache used `dev.txt` for every list, so a change in `postgres.txt` would never give a new key.\n\nTest an action like a function: with a good value, a wrong one and none. The checker reads each file against its expectations and does not call one from the other. With act, both jobs of the repaired files passed.",
+      "pt-BR": "Os dois arquivos tinham erros que pareciam um só. Em quem chama, `lint` usava a action antes do checkout, então a pasta `.github` ainda não existia, e `driver` enviava `packages`, uma entrada que ninguém declarou. O GitHub dá só um aviso para uma entrada desconhecida. Na action, `INPUT_LIST` existe para actions escritas em JavaScript ou Docker; uma composta não recebe nada sozinha, então o valor vai por `env`. `required: true` também não para nada, e `::error` só escreve, então `exit 1` é necessário.\n\nO último `run` não tinha `shell`, e o cache usava `dev.txt` para todas as listas, então uma mudança em `postgres.txt` nunca daria uma chave nova.\n\nTeste uma action como uma função: com um valor bom, um errado e nenhum. O verificador lê cada arquivo contra o que espera dele e não chama um a partir do outro. Com o act, os dois jobs dos arquivos consertados passaram.",
+      "es": "Los dos archivos tenían errores que parecían uno solo. En quien llama, `lint` usaba la action antes del checkout, así que la carpeta `.github` todavía no existía, y `driver` enviaba `packages`, una entrada que nadie declaró. GitHub da solo un aviso para una entrada desconocida. En la action, `INPUT_LIST` existe para actions escritas en JavaScript o Docker; una compuesta no recibe nada por sí sola, así que el valor va por `env`. `required: true` tampoco detiene nada, y `::error` solo escribe, así que `exit 1` es necesario.\n\nEl último `run` no tenía `shell`, y la caché usaba `dev.txt` para todas las listas, así que un cambio en `postgres.txt` nunca daría una clave nueva.\n\nPrueba una action como una función: con un valor bueno, uno equivocado y ninguno. El verificador lee cada archivo contra lo que espera de él y no llama a uno desde el otro. Con act, los dos jobs de los archivos reparados pasaron."
+    }
+  },
+  {
+    "id": "challenge-both-sides-of-a-call",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m08.reusable-workflows",
+      "m03.service-containers",
+      "m04.token-permissions"
+    ],
+    "minutes": 40,
+    "exercise": "m11/both-sides-of-a-call",
+    "title": {
+      "en": "Both Sides of a Call",
+      "pt-BR": "Os dois lados de uma chamada",
+      "es": "Los dos lados de una llamada"
+    },
+    "statement": {
+      "en": "The PostgreSQL tests moved to a reusable workflow, `database-check.yml`, and `candidate.yml` calls it for two versions of Python before a release. GitHub refuses the pair before any job starts. After the first message is corrected another one appears, and a colleague began to add permissions to the caller.\n\nAt the end, the caller keeps its permissions, sends each version of the matrix as the input `python-version`, and writes in the summary which server was tested. The called file declares the type of its input, uses it, waits until the database answers before the first step, and gives back one output, `server`. Use the health options that you already have in `tests.yml`, from the PostgreSQL job. Nothing depends on a variable of the caller.",
+      "pt-BR": "Os testes com PostgreSQL passaram para um workflow reutilizável, `database-check.yml`, e `candidate.yml` o chama para duas versões do Python antes de uma release. O GitHub recusa os dois antes de qualquer job começar. Depois de corrigir a primeira mensagem aparece outra, e alguém do time começou a acrescentar permissões em quem chama.\n\nNo final, quem chama mantém as permissões que tem, envia cada versão da matriz na entrada `python-version` e escreve no resumo qual servidor foi testado. O arquivo chamado declara o tipo da entrada, usa essa entrada, espera o banco responder antes da primeira etapa e devolve um output, `server`. Use as opções de saúde que você já tem em `tests.yml`, no job do PostgreSQL. Nada depende de uma variável de quem chama.",
+      "es": "Las pruebas con PostgreSQL pasaron a un workflow reutilizable, `database-check.yml`, y `candidate.yml` lo llama para dos versiones de Python antes de una release. GitHub rechaza la pareja antes de que empiece cualquier job. Después de corregir el primer mensaje aparece otro, y alguien del equipo empezó a agregar permisos en quien llama.\n\nAl final, quien llama mantiene los permisos que tiene, envía cada versión de la matriz en la entrada `python-version` y escribe en el resumen qué servidor se probó. El archivo llamado declara el tipo de su entrada, la usa, espera a que la base de datos responda antes del primer paso y devuelve un output, `server`. Usa las opciones de salud que ya tienes en `tests.yml`, en el job de PostgreSQL. Nada depende de una variable de quien llama."
+    },
+    "explanation": {
+      "en": "The called file had an input without `type`, asked for `contents: write` although the caller gives only `read`, and tried to publish a value of `steps`. An output goes up one level at a time: step, job, call, and then `needs.database.outputs`. If one level is missing, the report prints an empty text.\n\nOn the other side, `env` is not accepted beside `uses`, and it would not arrive anyway. The answer to a refused permission is to lower the called file, not to raise the caller: it only reads.\n\nThe missing health check is the one that a green run hides, because the installation usually gives the server time to start. With a matrix, all calls write to the same output and the last one wins; here both use the same server. With act, one version at a time, the tests passed and the summary showed the server. The checker does not prove that GitHub accepts the pair.",
+      "pt-BR": "O arquivo chamado tinha uma entrada sem `type`, pedia `contents: write` embora quem chama dê só `read`, e tentava publicar um valor de `steps`. Um output sobe um nível de cada vez: etapa, job, chamada, e depois `needs.database.outputs`. Se falta um nível, o relatório escreve um texto vazio.\n\nDo outro lado, `env` não é aceito junto de `uses`, e também não chegaria. A resposta para uma permissão recusada é baixar o arquivo chamado, não aumentar quem chama: ele só lê.\n\nA verificação de saúde que faltava é a que uma execução verde esconde, porque a instalação costuma dar tempo ao servidor. Com uma matriz, todas as chamadas escrevem no mesmo output e a última vence; aqui as duas usam o mesmo servidor. Com o act, uma versão de cada vez, os testes passaram e o resumo mostrou o servidor. O verificador não prova que o GitHub aceita os dois arquivos.",
+      "es": "El archivo llamado tenía una entrada sin `type`, pedía `contents: write` aunque quien llama da solo `read`, e intentaba publicar un valor de `steps`. Un output sube un nivel a la vez: paso, job, llamada, y después `needs.database.outputs`. Si falta un nivel, el informe escribe un texto vacío.\n\nDel otro lado, `env` no se acepta junto a `uses`, y tampoco llegaría. La respuesta a un permiso rechazado es bajar el archivo llamado, no subir a quien llama: solo lee.\n\nLa comprobación de salud que faltaba es la que una ejecución en verde esconde, porque la instalación suele dar tiempo al servidor. Con una matriz, todas las llamadas escriben en el mismo output y gana la última; aquí las dos usan el mismo servidor. Con act, una versión a la vez, las pruebas pasaron y el resumen mostró el servidor. El verificador no demuestra que GitHub acepta los dos archivos."
+    }
+  },
+  {
+    "id": "challenge-a-tag-for-the-newest-correction",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m05.tags-digests-and-labels",
+      "m06.release-from-a-tag",
+      "m04.script-injection",
+      "m04.token-permissions"
+    ],
+    "minutes": 35,
+    "exercise": "m11/a-tag-for-the-newest-correction",
+    "title": {
+      "en": "A Tag for the Newest Correction",
+      "pt-BR": "Uma tag para a correção mais nova",
+      "es": "Una etiqueta para la corrección más nueva"
+    },
+    "statement": {
+      "en": "Some users follow the image tag `0.2`, which should always be the newest correction of that version. When a person publishes the draft of v0.2.1 on the releases page, this workflow should move the tag. It has never started. A colleague tested it with another event, and the image called `0.2` had a digest that nobody had tested. The file is also vulnerable: do not copy it to a repository before you repair it.\n\nAt the end, the workflow starts when a release is published. Each image of `main` is already in the registry with its commit as the tag, and `0.2` becomes one more name for that same image, with nothing built again. A prerelease does not move it. Only the job `tag` can write packages, it does not download the code, and its first step is the login. A move that already began is not cancelled.",
+      "pt-BR": "Algumas pessoas seguem a tag de imagem `0.2`, que deveria ser sempre a correção mais nova dessa versão. Quando alguém publica o rascunho da v0.2.1 na página de releases, este workflow deveria mover a tag. Ele nunca iniciou. Alguém do time testou com outro evento, e a imagem chamada `0.2` tinha um digest que ninguém havia testado. O arquivo também é vulnerável: não o copie para um repositório antes de corrigi-lo.\n\nNo final, o workflow inicia quando uma release é publicada. Cada imagem de `main` já está no registry com o commit como tag, e `0.2` passa a ser mais um nome dessa mesma imagem, sem construir nada de novo. Uma prerelease não move a tag. Só o job `tag` pode escrever pacotes, ele não baixa o código, e a primeira etapa dele é o login. Uma mudança que já começou não é cancelada.",
+      "es": "Algunas personas siguen la etiqueta de imagen `0.2`, que debería ser siempre la corrección más nueva de esa versión. Cuando alguien publica el borrador de v0.2.1 en la página de releases, este workflow debería mover la etiqueta. Nunca se inició. Alguien del equipo lo probó con otro evento, y la imagen llamada `0.2` tenía un digest que nadie había probado. El archivo también es vulnerable: no lo copies a un repositorio antes de corregirlo.\n\nAl final, el workflow se inicia cuando se publica una release. Cada imagen de `main` ya está en el registry con su commit como etiqueta, y `0.2` pasa a ser un nombre más de esa misma imagen, sin construir nada de nuevo. Una prerelease no la mueve. Solo el job `tag` puede escribir paquetes, no descarga el código, y su primer paso es el login. Un cambio que ya empezó no se cancela."
+    },
+    "explanation": {
+      "en": "GitHub does not send `created` for a draft, and the pipeline of this project creates drafts, so the event must be `published`. The condition had the opposite error of the one with outputs: here `prerelease` is a real boolean, and compared with the text `'false'` it is never equal. The name of a tag is text from outside, so it goes by `env`.\n\nThe serious one is the build. A second build of the same commit can be another image. `docker buildx imagetools create` gives a new name to what already exists. For an image of one platform, it creates a list around it, with another digest, unless you add `--prefer-index=false`. The last step compares the two digests. In a local registry, they were equal only with this option.\n\nThe checker does not see the order of releases: if v0.2.1 is published after v0.2.2, the tag goes back. It also does not see who published. If a workflow publishes with `GITHUB_TOKEN`, this event starts nothing.",
+      "pt-BR": "O GitHub não envia `created` para um rascunho, e o pipeline deste projeto cria rascunhos, então o evento precisa ser `published`. A condição tinha o erro oposto ao dos outputs: aqui `prerelease` é um booleano de verdade, e comparado com o texto `'false'` nunca é igual. O nome de uma tag é texto de fora, então vai por `env`.\n\nO erro sério é o build. Um segundo build do mesmo commit pode ser outra imagem. `docker buildx imagetools create` dá um nome novo ao que já existe. Para uma imagem de uma só plataforma, ele cria uma lista em volta dela, com outro digest, a não ser que você acrescente `--prefer-index=false`. A última etapa compara os dois digests. Em um registry local, eles só foram iguais com essa opção.\n\nO verificador não vê a ordem das releases: se a v0.2.1 for publicada depois da v0.2.2, a tag volta para trás. Ele também não vê quem publicou. Se um workflow publica com `GITHUB_TOKEN`, este evento não inicia nada.",
+      "es": "GitHub no envía `created` para un borrador, y el pipeline de este proyecto crea borradores, así que el evento debe ser `published`. La condición tenía el error opuesto al de los outputs: aquí `prerelease` es un booleano de verdad, y comparado con el texto `'false'` nunca es igual. El nombre de una etiqueta es texto de fuera, así que va por `env`.\n\nEl error serio es el build. Un segundo build del mismo commit puede ser otra imagen. `docker buildx imagetools create` da un nombre nuevo a lo que ya existe. Para una imagen de una sola plataforma, crea una lista alrededor de ella, con otro digest, a menos que agregues `--prefer-index=false`. El último paso compara los dos digests. En un registry local, fueron iguales solo con esta opción.\n\nEl verificador no ve el orden de las releases: si v0.2.1 se publica después de v0.2.2, la etiqueta vuelve atrás. Tampoco ve quién publicó. Si un workflow publica con `GITHUB_TOKEN`, este evento no inicia nada."
+    }
+  },
+  {
+    "id": "challenge-one-site-at-a-time",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m07.deploying-to-staging",
+      "m07.checks-after-deployment",
+      "m07.environments-and-approval",
+      "m02.concurrency"
+    ],
+    "minutes": 40,
+    "exercise": "m11/one-site-at-a-time",
+    "title": {
+      "en": "One Site at a Time",
+      "pt-BR": "Um local de cada vez",
+      "es": "Un sitio a la vez"
+    },
+    "statement": {
+      "en": "Stockline runs in two warehouses, north and south. This workflow deploys to both. Last month the two stopped together because of a bad image. On another day, south started while north was halfway, and north was cancelled. And once, the two ran different images after the same run, because someone merged in the middle.\n\nAt the end, a job `image` logs in, reads the digest of the image of this commit once, in a step with the `id` `digest`, and gives it as the output `image`. The job `deploy` goes to north and then to south, and south does not start if north failed. Each site has its own environment and its own concurrency group, `stockline-` and its name, and no deployment is cut. After the image starts, the check of the project asks the service for the version of the code. The cleanup is the last step and always happens. Write `fail-fast` with its value, even if it is the default.",
+      "pt-BR": "O Stockline roda em dois depósitos, norte e sul. Este workflow faz o deploy nos dois. No mês passado os dois pararam juntos por causa de uma imagem ruim. Em outro dia, o sul começou enquanto o norte estava no meio, e o norte foi cancelado. E uma vez os dois rodaram imagens diferentes depois da mesma execução, porque alguém fez um merge no meio.\n\nNo final, um job `image` faz o login, lê uma só vez o digest da imagem deste commit, em uma etapa com o `id` `digest`, e o entrega no output `image`. O job `deploy` vai para o norte e depois para o sul, e o sul não começa se o norte falhou. Cada local tem o próprio ambiente e o próprio grupo de concorrência, `stockline-` mais o nome dele, e nenhum deploy é cortado. Depois que a imagem inicia, a verificação do projeto pergunta ao serviço pela versão do código. A limpeza é a última etapa e sempre acontece. Escreva `fail-fast` com o valor dele, mesmo que seja o padrão.",
+      "es": "Stockline se ejecuta en dos almacenes, norte y sur. Este workflow despliega en los dos. El mes pasado los dos se detuvieron juntos por culpa de una imagen mala. Otro día, el sur empezó mientras el norte estaba a la mitad, y el norte se canceló. Y una vez los dos ejecutaron imágenes diferentes después de la misma ejecución, porque alguien hizo un merge en medio.\n\nAl final, un job `image` hace el login, lee una sola vez el digest de la imagen de este commit, en un paso con el `id` `digest`, y lo entrega en el output `image`. El job `deploy` va al norte y después al sur, y el sur no empieza si el norte falló. Cada sitio tiene su propio entorno y su propio grupo de concurrencia, `stockline-` más su nombre, y ningún despliegue se corta. Después de que la imagen se inicia, la comprobación del proyecto pregunta al servicio por la versión del código. La limpieza es el último paso y siempre ocurre. Escribe `fail-fast` con su valor, aunque sea el predeterminado."
+    },
+    "explanation": {
+      "en": "Each accident has its line. A matrix runs its jobs together, so both sites received the bad image; `max-parallel: 1` with `fail-fast` makes north the trial of south. One shared group with `cancel-in-progress: true` let the second job of the same matrix cancel the first. And each site asked for `:main` by itself, at a different moment; the digest is now read once and travels as an output.\n\n`environment: production` for both would give one approval rule, one set of secrets and one history for two places. The missing check is why nobody stopped after north: a container that starts can still be useless.\n\nThe start file is green on a calm day, so look for it in review, with the question \"what happens if this stops halfway?\". The deployment steps were run here with a local registry and Compose. The order of the sites and the approvals come from the documentation, and the checker proves neither.",
+      "pt-BR": "Cada acidente tem a sua linha. Uma matriz roda os jobs juntos, então os dois locais receberam a imagem ruim; `max-parallel: 1` com `fail-fast` faz do norte o teste do sul. Um grupo compartilhado com `cancel-in-progress: true` deixava o segundo job da mesma matriz cancelar o primeiro. E cada local pedia `:main` sozinho, em um momento diferente; agora o digest é lido uma vez e viaja como output.\n\n`environment: production` para os dois daria uma regra de aprovação, um conjunto de segredos e um histórico para dois lugares. A verificação que faltava explica por que ninguém parou depois do norte: um container que inicia ainda pode ser inútil.\n\nO arquivo inicial fica verde em um dia calmo, então procure isso na revisão, com a pergunta \"o que acontece se isto parar no meio?\". As etapas do deploy foram executadas aqui com um registry local e o Compose. A ordem dos locais e as aprovações vêm da documentação, e o verificador não prova nenhuma das duas.",
+      "es": "Cada accidente tiene su línea. Una matriz ejecuta sus jobs juntos, así que los dos sitios recibieron la imagen mala; `max-parallel: 1` con `fail-fast` hace del norte la prueba del sur. Un grupo compartido con `cancel-in-progress: true` dejaba que el segundo job de la misma matriz cancelara el primero. Y cada sitio pedía `:main` por su cuenta, en un momento diferente; ahora el digest se lee una vez y viaja como output.\n\n`environment: production` para los dos daría una regla de aprobación, un conjunto de secretos y un historial para dos lugares. La comprobación que faltaba explica por qué nadie se detuvo después del norte: un contenedor que se inicia todavía puede ser inútil.\n\nEl archivo inicial queda en verde en un día tranquilo, así que búscalo en la revisión, con la pregunta \"¿qué ocurre si esto se detiene a la mitad?\". Los pasos del despliegue se ejecutaron aquí con un registry local y Compose. El orden de los sitios y las aprobaciones vienen de la documentación, y el verificador no demuestra ninguna de las dos."
+    }
+  },
+  {
+    "id": "challenge-a-comment-for-a-fork",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m04.pull-requests-from-forks",
+      "m04.token-permissions",
+      "m05.sharing-artifacts",
+      "m04.what-a-pipeline-can-reach"
+    ],
+    "minutes": 45,
+    "exercise": "m11/a-comment-for-a-fork",
+    "title": {
+      "en": "A Comment for a Fork",
+      "pt-BR": "Um comentário para um fork",
+      "es": "Un comentario para un fork"
+    },
+    "statement": {
+      "en": "The team wants a comment with the size of the program in each pull request, also in the ones from forks, whose token only reads. A colleague divided the work in two: `measure.yml` runs with the pull request, and `comment.yml` runs after it, with a token that writes. The second file is vulnerable, and it also never starts. Do not copy it to a repository.\n\nAt the end, `measure.yml` only reads and sends one small file, `facts/size`, with the number of the pull request, a colon and the number of lines. `comment.yml` starts after the workflow with the name `Measure`, downloads that file from the run that called it and nothing else, refuses a text that is not two numbers of up to 9 digits with the colon between them, and comments. Its token has only what the job `comment` uses. Its first step is the download and the second is the check, in one line of Bash.",
+      "pt-BR": "O time quer um comentário com o tamanho do programa em cada pull request, também nos que vêm de forks, cujo token só lê. Alguém dividiu o trabalho em dois: `measure.yml` roda com o pull request, e `comment.yml` roda depois dele, com um token que escreve. O segundo arquivo é vulnerável, e também nunca inicia. Não o copie para um repositório.\n\nNo final, `measure.yml` só lê e envia um arquivo pequeno, `facts/size`, com o número do pull request, dois-pontos e a quantidade de linhas. `comment.yml` inicia depois do workflow com o nome `Measure`, baixa esse arquivo da execução que o chamou e nada mais, recusa um texto que não seja dois números de até 9 dígitos com os dois-pontos entre eles, e comenta. O token dele tem só o que o job `comment` usa. A primeira etapa é o download e a segunda é a conferência, em uma linha de Bash.",
+      "es": "El equipo quiere un comentario con el tamaño del programa en cada pull request, también en los que vienen de forks, cuyo token solo lee. Alguien dividió el trabajo en dos: `measure.yml` se ejecuta con el pull request, y `comment.yml` se ejecuta después, con un token que escribe. El segundo archivo es vulnerable, y además nunca se inicia. No lo copies a un repositorio.\n\nAl final, `measure.yml` solo lee y envía un archivo pequeño, `facts/size`, con el número del pull request, dos puntos y la cantidad de líneas. `comment.yml` se inicia después del workflow con el nombre `Measure`, descarga ese archivo de la ejecución que lo llamó y nada más, rechaza un texto que no sea dos números de hasta 9 dígitos con los dos puntos entre ellos, y comenta. Su token tiene solo lo que el job `comment` usa. Su primer paso es la descarga y el segundo es la comprobación, en una línea de Bash."
+    },
+    "explanation": {
+      "en": "`workflow_run` has a token that writes, and the file downloaded the code of the pull request beside that token, with `contents: write`. This job needs data, not code.\n\nIt never started because `workflows` asks for the `name`, not for the file. Without `run-id` and the token, the download looks only in its own run. The first file sent everything, and its write permission never reaches a fork, so it only added risk for branches of the repository.\n\nThe artifact was written by a job that ran a stranger's code, so treat it as a letter from a stranger. The two anchors, `^` and `$`, matter: without them, any text that contains the numbers passes. The author can still lie, and choose another number of pull request. Then your comment appears in the wrong place. To notice this kind of file, look for a checkout beside `workflow_run`. The checker sees no lie, and this pair never ran on GitHub.",
+      "pt-BR": "`workflow_run` tem um token que escreve, e o arquivo baixava o código do pull request ao lado desse token, com `contents: write`. Este job precisa de dados, não de código.\n\nEle nunca iniciava porque `workflows` pede o `name`, não o arquivo. Sem `run-id` e o token, o download procura só na própria execução. O primeiro arquivo enviava a pasta inteira, e a permissão de escrita dele nunca chega a um fork, então só acrescentava risco para as branches do repositório.\n\nO artefato foi escrito por um job que rodou o código de uma pessoa desconhecida, então trate-o como a carta de uma pessoa desconhecida. As duas âncoras, `^` e `$`, importam: sem elas, passa qualquer texto que contenha os números. Quem escreveu ainda pode mentir e escolher outro número de pull request. Então o seu comentário aparece no lugar errado. Para perceber esse tipo de arquivo, procure um checkout junto de `workflow_run`. O verificador não vê uma mentira, e os dois arquivos não rodaram no GitHub.",
+      "es": "`workflow_run` tiene un token que escribe, y el archivo descargaba el código del pull request al lado de ese token, con `contents: write`. Este job necesita datos, no código.\n\nNunca se iniciaba porque `workflows` pide el `name`, no el archivo. Sin `run-id` y el token, la descarga busca solo en su propia ejecución. El primer archivo enviaba la carpeta entera, y su permiso de escritura nunca llega a un fork, así que solo agregaba riesgo para las ramas del repositorio.\n\nEl artefacto lo escribió un job que ejecutó el código de una persona desconocida, así que trátalo como la carta de una persona desconocida. Las dos anclas, `^` y `$`, importan: sin ellas, pasa cualquier texto que contenga los números. Quien escribió todavía puede mentir y elegir otro número de pull request. Entonces tu comentario aparece en el lugar equivocado. Para notar este tipo de archivo, busca un checkout junto a `workflow_run`. El verificador no ve una mentira, y los dos archivos no se ejecutaron en GitHub."
+    }
+  }
+]

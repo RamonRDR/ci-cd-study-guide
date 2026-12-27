@@ -1,0 +1,141 @@
+name: Deploy
+run-name: Deploy ${{ inputs.version }}
+on:
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: Digest of the published image, sha256 and 64 characters
+        type: string
+        required: true
+      version:
+        description: Version that this image must answer, like 0.2.1
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      image: ${{ steps.image.outputs.image }}
+    steps:
+      - name: Refuse a request with another form
+        env:
+          DIGEST: ${{ inputs.digest }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+      - name: Name the image
+        id: image
+        env:
+          DIGEST: ${{ inputs.digest }}
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}@$DIGEST" >> "$GITHUB_OUTPUT"
+
+  staging:
+    needs: request
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: read
+    environment: staging
+    concurrency:
+      group: stockline-staging
+      cancel-in-progress: false
+    env:
+      STOCKLINE_IMAGE: ${{ needs.request.outputs.image }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Log in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Start with the version that people use today
+        env:
+          STOCKLINE_IMAGE: ${{ vars.CURRENT_IMAGE }}
+        run: docker compose up --detach --wait --wait-timeout 60
+      - name: Record a delivery with it
+        run: |
+          curl -sS -f http://127.0.0.1:8090/movements -d '{"sku": "BOLT-M8", "change": 10}'
+      - name: Put the new version
+        run: docker compose up --detach --wait --wait-timeout 60
+      - name: Check it from outside
+        run: python3 tools/check_deployment.py http://127.0.0.1:8090 "$VERSION"
+      - name: Rehearse the way back
+        env:
+          STOCKLINE_IMAGE: ${{ vars.CURRENT_IMAGE }}
+          VERSION: ${{ vars.CURRENT_VERSION }}
+        run: docker compose up --detach --wait --wait-timeout 60 && python3 tools/check_deployment.py http://127.0.0.1:8090 "$VERSION"
+      - name: The delivery must still be there
+        run: |
+          curl -sS -f http://127.0.0.1:8090/stock | grep -F '"BOLT-M8": 10'
+      - name: Show the log of the container
+        if: failure()
+        run: docker compose logs
+      - name: Remove the container and its data
+        if: always()
+        run: docker compose down --volumes
+
+  production:
+    needs: [request, staging]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: read
+    environment: production
+    concurrency:
+      group: stockline-production
+      cancel-in-progress: false
+    env:
+      STOCKLINE_IMAGE: ${{ needs.request.outputs.image }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Log in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Start with the version that people use today
+        env:
+          STOCKLINE_IMAGE: ${{ vars.CURRENT_IMAGE }}
+        run: docker compose up --detach --wait --wait-timeout 60
+      - name: Record a delivery with it
+        run: |
+          curl -sS -f http://127.0.0.1:8090/movements -d '{"sku": "BOLT-M8", "change": 10}'
+      - name: Put the new version
+        id: new
+        run: docker compose up --detach --wait --wait-timeout 60
+      - name: Check it from outside
+        run: python3 tools/check_deployment.py http://127.0.0.1:8090 "$VERSION"
+      - name: Go back if the new version is not good
+        if: failure() && steps.new.outcome != 'skipped'
+        env:
+          STOCKLINE_IMAGE: ${{ vars.CURRENT_IMAGE }}
+          VERSION: ${{ vars.CURRENT_VERSION }}
+        run: docker compose up --detach --wait --wait-timeout 60 && python3 tools/check_deployment.py http://127.0.0.1:8090 "$VERSION"
+      - name: Record what is running
+        if: ${{ !cancelled() }}
+        run: |
+          container="$(docker compose ps --quiet api)"
+          image="$(docker inspect --format '{{.Config.Image}}' "$container")"
+          commit="$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$container")"
+          version="$(curl -sS -f http://127.0.0.1:8090/version)"
+          echo "### Running in production" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Image: $image" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Commit: $commit" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Version: $version" >> "$GITHUB_STEP_SUMMARY"
+      - name: Show the log of the container
+        if: failure()
+        run: docker compose logs
+      - name: Remove the container and its data
+        if: always()
+        run: docker compose down --volumes

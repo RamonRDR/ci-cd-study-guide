@@ -1,0 +1,81 @@
+name: Morning check
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Run the tests
+        run: python -m unittest discover -s tests
+      - name: Read the version of the code
+        id: version
+        run: echo "version=$(python -c 'import app; print(app.__version__)')" >> "$GITHUB_OUTPUT"
+
+  api:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      STOCKLINE_PORT: "8097"
+      STOCKLINE_DB: morning.db
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Start the API
+        run: |
+          python -m app.server > server.log 2>&1 &
+          echo $! > server.pid
+      - name: Wait until it answers
+        run: curl -sS -f --retry 10 --retry-delay 1 --retry-connrefused "http://127.0.0.1:$STOCKLINE_PORT/health"
+      - name: It must have the version of the code
+        env:
+          VERSION: ${{ needs.tests.outputs.version }}
+        run: curl -sS -f "http://127.0.0.1:$STOCKLINE_PORT/version" | grep -F "\"$VERSION\""
+      - name: Ten bolts enter and four leave
+        run: |
+          curl -sS -f "http://127.0.0.1:$STOCKLINE_PORT/movements" -d '{"sku": "BOLT-M8", "change": 10}'
+          curl -sS -f "http://127.0.0.1:$STOCKLINE_PORT/movements" -d '{"sku": "BOLT-M8", "change": -4}'
+          test "$(curl -sS -f "http://127.0.0.1:$STOCKLINE_PORT/stock")" = '{"BOLT-M8": 6}'
+      - name: Show what the API wrote
+        if: failure()
+        run: cat server.log
+      - name: Stop the API
+        if: always()
+        run: kill "$(cat server.pid)"
+
+  report:
+    needs: [tests, api]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      TESTS: ${{ needs.tests.result }}
+      API: ${{ needs.api.result }}
+    steps:
+      - name: Write the table that the team reads
+        run: |
+          echo "| Job | Result |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| tests | $TESTS |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| api | $API |" >> "$GITHUB_STEP_SUMMARY"
+      - name: Both must have passed
+        run: test "$TESTS $API" = "success success"

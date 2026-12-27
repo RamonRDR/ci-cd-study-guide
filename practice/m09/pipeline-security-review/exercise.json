@@ -1,0 +1,154 @@
+{
+  "file": "delivery.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m pip install --require-hashes -r requirements/dev.txt",
+    "ruff check",
+    "python -W error -m unittest discover -s tests",
+    "python tools/package.py"
+  ],
+  "values": {
+    "on.issue_comment": null,
+    "on.pull_request_target": null,
+    "on.workflow_run": null,
+    "on.push.branches": [
+      "main"
+    ],
+    "env": null,
+    "permissions": {
+      "contents": "read"
+    },
+    "jobs.tests.env": null,
+    "jobs.tests.steps.0.with.persist-credentials": "false",
+    "jobs.package.needs": "tests",
+    "jobs.package.env": null,
+    "jobs.package.steps.3.with.path": "dist",
+    "jobs.package.steps.3.with.include-hidden-files": null,
+    "jobs.send.needs": "package",
+    "jobs.send.if": "github.ref == 'refs/heads/main'",
+    "jobs.send.permissions": {},
+    "jobs.send.environment": "warehouse",
+    "jobs.send.env": null,
+    "jobs.send.steps.0.uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+    "jobs.send.steps.1.run": "sha256sum --check --strict SHA256SUMS",
+    "jobs.send.steps.2.env": {
+      "WAREHOUSE_KEY": "${{ secrets.WAREHOUSE_KEY }}"
+    },
+    "jobs.send.steps.2.run": "printf 'Authorization: Bearer %s' \"$WAREHOUSE_KEY\" | curl -sS -f --header @- --upload-file dist/stockline.pyz https://warehouse.example/packages/stockline.pyz"
+  },
+  "notRun": {
+    "send": "The warehouse is invented; the line was tried with a small server on the same machine."
+  },
+  "startErrors": [
+    "permission not needed: write-all",
+    "job tests: no timeout-minutes",
+    "job comment, step 1: text from outside inside the command: github.event.comment.body",
+    "job send, step 5: action without a full commit SHA: example-org/notify-warehouse@main",
+    "missing command: python -m pip install --require-hashes -r requirements/dev.txt",
+    "on.issue_comment: expected (nothing), found {\"types\": [\"created\"]}",
+    "env: expected (nothing), found {\"WAREHOUSE_KEY\": \"${{ secrets.WAREHOUSE_KEY }}\"}",
+    "permissions: expected {\"contents\": \"read\"}, found write-all",
+    "jobs.tests.steps.0.with.persist-credentials: expected false, found (nothing)",
+    "jobs.package.needs: expected tests, found (nothing)",
+    "jobs.package.steps.3.with.path: expected dist, found (nothing)",
+    "jobs.send.needs: expected package, found (nothing)",
+    "jobs.send.permissions: expected {}, found (nothing)",
+    "jobs.send.environment: expected warehouse, found (nothing)",
+    "jobs.send.steps.0.uses: expected actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333, found actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "jobs.send.steps.1.run: expected sha256sum --check --strict SHA256SUMS, found (nothing)",
+    "jobs.send.steps.2.env: expected {\"WAREHOUSE_KEY\": \"${{ secrets.WAREHOUSE_KEY }}\"}, found (nothing)",
+    "jobs.send.steps.2.run: expected printf 'Authorization: Bearer %s' \"$WAREHOUSE_KEY\" | curl -sS -f --header @- --upload-file dist/stockline.pyz https://warehouse.example/packages/stockline.pyz, found python tools/package.py"
+  ],
+  "defects": [
+    {
+      "name": "any comment starts the delivery",
+      "find": "  pull_request:\n",
+      "replace": "  pull_request:\n  issue_comment:\n    types: [created]\n",
+      "errors": [
+        "on.issue_comment: expected (nothing), found {\"types\": [\"created\"]}"
+      ]
+    },
+    {
+      "name": "every job receives every permission",
+      "find": "permissions:\n  contents: read\n",
+      "replace": "permissions: write-all\n",
+      "errors": [
+        "permission not needed: write-all",
+        "permissions: expected {\"contents\": \"read\"}, found write-all"
+      ]
+    },
+    {
+      "name": "every step receives the key",
+      "find": "permissions:\n  contents: read\n",
+      "replace": "permissions:\n  contents: read\n\nenv:\n  WAREHOUSE_KEY: ${{ secrets.WAREHOUSE_KEY }}\n",
+      "errors": [
+        "env: expected (nothing), found {\"WAREHOUSE_KEY\": \"${{ secrets.WAREHOUSE_KEY }}\"}"
+      ]
+    },
+    {
+      "name": "a tool without a version runs in the pipeline",
+      "find": "run: python -m pip install --require-hashes -r requirements/dev.txt",
+      "replace": "run: python -m pip install ruff",
+      "errors": [
+        "missing command: python -m pip install --require-hashes -r requirements/dev.txt"
+      ]
+    },
+    {
+      "name": "the package does not wait for the tests",
+      "find": "    needs: tests\n",
+      "replace": "",
+      "errors": [
+        "jobs.package.needs: expected tests, found (nothing)"
+      ]
+    },
+    {
+      "name": "everything goes to the artifact",
+      "find": "          path: dist\n          if-no-files-found",
+      "replace": "          path: .\n          include-hidden-files: true\n          if-no-files-found",
+      "errors": [
+        "jobs.package.steps.3.with.path: expected dist, found .",
+        "jobs.package.steps.3.with.include-hidden-files: expected (nothing), found true"
+      ]
+    },
+    {
+      "name": "the key has no environment",
+      "find": "    environment: warehouse\n",
+      "replace": "",
+      "errors": [
+        "jobs.send.environment: expected warehouse, found (nothing)"
+      ]
+    },
+    {
+      "name": "the key goes in the address",
+      "find": "          printf 'Authorization: Bearer %s' \"$WAREHOUSE_KEY\" | curl -sS -f --header @- --upload-file dist/stockline.pyz https://warehouse.example/packages/stockline.pyz",
+      "replace": "          curl -sS -f --upload-file dist/stockline.pyz \"https://warehouse.example/packages/stockline.pyz?key=$WAREHOUSE_KEY\"",
+      "errors": [
+        "jobs.send.steps.2.run: expected printf 'Authorization: Bearer %s' \"$WAREHOUSE_KEY\" | curl -sS -f --header @- --upload-file dist/stockline.pyz https://warehouse.example/packages/stockline.pyz, found curl -sS -f --upload-file dist/stockline.pyz \"https://warehouse.example/packages/stockline.pyz?key=$WAREHOUSE_KEY\""
+      ]
+    },
+    {
+      "name": "an action of a stranger receives the key",
+      "find": "      - name: Send it to the warehouse\n",
+      "replace": "      - uses: example-org/notify-warehouse@main\n        with:\n          key: ${{ secrets.WAREHOUSE_KEY }}\n      - name: Send it to the warehouse\n",
+      "errors": [
+        "job send, step 3: action without a full commit SHA: example-org/notify-warehouse@main",
+        "jobs.send.steps.2.env: expected {\"WAREHOUSE_KEY\": \"${{ secrets.WAREHOUSE_KEY }}\"}, found (nothing)",
+        "jobs.send.steps.2.run: expected printf 'Authorization: Bearer %s' \"$WAREHOUSE_KEY\" | curl -sS -f --header @- --upload-file dist/stockline.pyz https://warehouse.example/packages/stockline.pyz, found (nothing)"
+      ]
+    },
+    {
+      "name": "the delivery does not wait for the package",
+      "find": "    needs: package\n",
+      "replace": "",
+      "errors": [
+        "jobs.send.needs: expected package, found (nothing)"
+      ]
+    }
+  ]
+}

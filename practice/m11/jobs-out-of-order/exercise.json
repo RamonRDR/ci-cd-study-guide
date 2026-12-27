@@ -1,0 +1,93 @@
+{
+  "file": "candidate.yml",
+  "triggers": [
+    "push"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python tools/package.py",
+    "python dist/stockline.pyz --version | grep -x -F \"stockline $NUMBER\""
+  ],
+  "values": {
+    "jobs.version.outputs.number": "${{ steps.read.outputs.number }}",
+    "jobs.package.needs": [
+      "version",
+      "test"
+    ],
+    "jobs.package.steps.3.env.NUMBER": "${{ needs.version.outputs.number }}",
+    "jobs.warn.needs": [
+      "version",
+      "test",
+      "package"
+    ],
+    "jobs.warn.if": "${{ failure() }}"
+  },
+  "expressions": {
+    "needs.version.outputs.number": "0.2.0",
+    "needs.version.result": "success",
+    "needs.test.result": "failure",
+    "needs.package.result": "skipped"
+  },
+  "actionlint": [
+    "property \"version\" is not defined in object type"
+  ],
+  "startErrors": [
+    "missing command: python dist/stockline.pyz --version | grep -x -F \"stockline $NUMBER\"",
+    "jobs.version.outputs.number: expected ${{ steps.read.outputs.number }}, found ${{ steps.version.outputs.number }}",
+    "jobs.package.needs: expected [\"version\", \"test\"], found [\"version\"]",
+    "jobs.warn.needs: expected [\"version\", \"test\", \"package\"], found [\"package\"]",
+    "jobs.warn.if: expected ${{ failure() }}, found needs.package.result == 'failure'"
+  ],
+  "defects": [
+    {
+      "name": "the output reads a step that does not exist",
+      "find": "steps.read.outputs",
+      "replace": "steps.version.outputs",
+      "errors": [
+        "jobs.version.outputs.number: expected ${{ steps.read.outputs.number }}, found ${{ steps.version.outputs.number }}"
+      ]
+    },
+    {
+      "name": "the package does not wait for the tests",
+      "find": "    needs: [version, test]\n",
+      "replace": "    needs: [version]\n",
+      "errors": [
+        "jobs.package.needs: expected [\"version\", \"test\"], found [\"version\"]"
+      ]
+    },
+    {
+      "name": "the version arrives empty",
+      "find": "    needs: [version, test]\n",
+      "replace": "    needs: [test]\n",
+      "errors": [
+        "jobs.package.needs: expected [\"version\", \"test\"], found [\"test\"]"
+      ]
+    },
+    {
+      "name": "the warning sees only the last job",
+      "find": "needs: [version, test, package]",
+      "replace": "needs: [package]",
+      "errors": [
+        "jobs.warn.needs: expected [\"version\", \"test\", \"package\"], found [\"package\"]"
+      ]
+    },
+    {
+      "name": "a condition without a status function",
+      "find": "if: ${{ failure() }}",
+      "replace": "if: needs.package.result == 'failure'",
+      "errors": [
+        "jobs.warn.if: expected ${{ failure() }}, found needs.package.result == 'failure'"
+      ]
+    },
+    {
+      "name": "any version is accepted when the number is empty",
+      "find": "grep -x -F",
+      "replace": "grep -F",
+      "errors": [
+        "missing command: python dist/stockline.pyz --version | grep -x -F \"stockline $NUMBER\""
+      ]
+    }
+  ]
+}

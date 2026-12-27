@@ -1,0 +1,121 @@
+{
+  "file": "release.yml",
+  "triggers": [
+    "push"
+  ],
+  "commands": [
+    "git merge-base --is-ancestor HEAD origin/main",
+    "python tools/check_release.py \"$TAG\" --notes notes.md",
+    "python -W error -m unittest discover -s tests",
+    "test \"$(python dist/stockline.pyz --version)\" = \"stockline ${TAG#v}\"",
+    "sha256sum BUILD.txt >> SHA256SUMS"
+  ],
+  "values": {
+    "on.push.tags": [
+      "v*"
+    ],
+    "permissions": {
+      "contents": "read"
+    },
+    "concurrency.cancel-in-progress": "false",
+    "jobs.candidate.permissions": null,
+    "jobs.candidate.steps.0.with.fetch-depth": "0",
+    "jobs.draft.needs": "candidate",
+    "jobs.draft.permissions": {
+      "contents": "write"
+    },
+    "jobs.draft.steps.1.run": "sha256sum --check --strict SHA256SUMS",
+    "jobs.draft.steps.3.if": "steps.found.outputs.draft == 'false'",
+    "jobs.draft.steps.3.run": "echo \"::error title=Already published::$TAG is public. Correct it with a new version.\" && exit 1",
+    "jobs.draft.steps.4.if": "steps.found.outputs.draft == 'true'",
+    "jobs.draft.steps.5.run": "gh release create \"$TAG\" --verify-tag --draft --title \"Stockline $TAG\" --notes-file dist/notes.md dist/stockline.pyz dist/BUILD.txt dist/SHA256SUMS",
+    "jobs.draft.steps.7.run": "cmp received/SHA256SUMS dist/SHA256SUMS && cd received && sha256sum --check --strict SHA256SUMS"
+  },
+  "expressions": {
+    "github.ref_name": "v0.2.0"
+  },
+  "notRun": {
+    "candidate.3": "The copy of Stockline has no Git history; act ran it in a repository.",
+    "draft": "Only GitHub has the release; act ran it with a small script in the place of gh."
+  },
+  "startErrors": [
+    "missing command: git merge-base --is-ancestor HEAD origin/main",
+    "missing command: python tools/check_release.py \"$TAG\" --notes notes.md",
+    "missing command: python -W error -m unittest discover -s tests",
+    "missing command: test \"$(python dist/stockline.pyz --version)\" = \"stockline ${TAG#v}\"",
+    "missing command: sha256sum BUILD.txt >> SHA256SUMS",
+    "concurrency.cancel-in-progress: expected false, found true",
+    "jobs.candidate.steps.0.with.fetch-depth: expected 0, found (nothing)",
+    "jobs.draft.steps.1.run: expected sha256sum --check --strict SHA256SUMS, found sha256sum stockline.pyz BUILD.txt",
+    "jobs.draft.steps.3.run: expected echo \"::error title=Already published::$TAG is public. Correct it with a new version.\" && exit 1, found echo \"::warning title=Already published::$TAG is public.\"",
+    "jobs.draft.steps.4.if: expected steps.found.outputs.draft == 'true', found steps.found.outputs.draft != ''",
+    "jobs.draft.steps.5.run: expected gh release create \"$TAG\" --verify-tag --draft --title \"Stockline $TAG\" --notes-file dist/notes.md dist/stockline.pyz dist/BUILD.txt dist/SHA256SUMS, found gh release create \"$TAG\" --title \"Stockline $TAG\" --generate-notes dist/stockline.pyz dist/SHA256SUMS",
+    "jobs.draft.steps.7.run: expected cmp received/SHA256SUMS dist/SHA256SUMS && cd received && sha256sum --check --strict SHA256SUMS, found ls -l received"
+  ],
+  "defects": [
+    {
+      "name": "the history of main does not arrive",
+      "find": "          fetch-depth: 0\n",
+      "replace": "",
+      "errors": [
+        "jobs.candidate.steps.0.with.fetch-depth: expected 0, found (nothing)"
+      ]
+    },
+    {
+      "name": "a tag on any branch is released",
+      "find": "run: git merge-base --is-ancestor HEAD origin/main",
+      "replace": "run: git log --oneline -1",
+      "errors": [
+        "missing command: git merge-base --is-ancestor HEAD origin/main"
+      ]
+    },
+    {
+      "name": "the package is not asked for its version",
+      "find": "run: test \"$(python dist/stockline.pyz --version)\" = \"stockline ${TAG#v}\"",
+      "replace": "run: python dist/stockline.pyz --version",
+      "errors": [
+        "missing command: test \"$(python dist/stockline.pyz --version)\" = \"stockline ${TAG#v}\""
+      ]
+    },
+    {
+      "name": "one file is not in the list",
+      "find": "          sha256sum BUILD.txt >> SHA256SUMS\n",
+      "replace": "",
+      "errors": [
+        "missing command: sha256sum BUILD.txt >> SHA256SUMS"
+      ]
+    },
+    {
+      "name": "the list is not compared",
+      "find": "        working-directory: dist\n        run: sha256sum --check --strict SHA256SUMS",
+      "replace": "        working-directory: dist\n        run: sha256sum stockline.pyz BUILD.txt",
+      "errors": [
+        "jobs.draft.steps.1.run: expected sha256sum --check --strict SHA256SUMS, found sha256sum stockline.pyz BUILD.txt"
+      ]
+    },
+    {
+      "name": "the second run deletes a public release",
+      "find": "if: steps.found.outputs.draft == 'true'",
+      "replace": "if: steps.found.outputs.draft != ''",
+      "errors": [
+        "jobs.draft.steps.4.if: expected steps.found.outputs.draft == 'true', found steps.found.outputs.draft != ''"
+      ]
+    },
+    {
+      "name": "the release is public before a person reads it",
+      "find": " --draft --title",
+      "replace": " --title",
+      "errors": [
+        "jobs.draft.steps.5.run: expected gh release create \"$TAG\" --verify-tag --draft --title \"Stockline $TAG\" --notes-file dist/notes.md dist/stockline.pyz dist/BUILD.txt dist/SHA256SUMS, found gh release create \"$TAG\" --verify-tag --title \"Stockline $TAG\" --notes-file dist/notes.md dist/stockline.pyz dist/BUILD.txt dist/SHA256SUMS"
+      ]
+    },
+    {
+      "name": "a new run cuts the one that is halfway",
+      "find": "cancel-in-progress: false",
+      "replace": "cancel-in-progress: true",
+      "errors": [
+        "concurrency.cancel-in-progress: expected false, found true"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# This file has problems on purpose. Find and repair them.
+name: Release branches
+on:
+  push:
+    branches: [main, "release*"]
+    # Texts do not need a run.
+    paths: ["!**.md"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Run the tests
+        run: python -W error -m unittest discover -s tests
+      - name: Build the package
+        run: |
+          python tools/package.py
+          cd dist
+      - name: Run the package from its own folder
+        run: python stockline.pyz --version

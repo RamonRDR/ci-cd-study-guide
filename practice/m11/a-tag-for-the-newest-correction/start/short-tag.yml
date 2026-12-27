@@ -1,0 +1,56 @@
+# Bad example: a vulnerable file. The name of a tag enters a command. Repair it before you copy it to a repository.
+name: Short tag
+on:
+  release:
+    types: [created]
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: stockline-short-tag
+  cancel-in-progress: true
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      image: ${{ steps.names.outputs.image }}
+      short: ${{ steps.names.outputs.short }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag, the code and the changelog must agree
+        run: python3 tools/check_release.py "${{ github.event.release.tag_name }}"
+      - name: Prepare the two names
+        id: names
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          number="${TAG#v}"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+          echo "short=${number%.*}" >> "$GITHUB_OUTPUT"
+
+  tag:
+    needs: version
+    if: github.event.release.prerelease == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      IMAGE: ${{ needs.version.outputs.image }}
+      SHORT: ${{ needs.version.outputs.short }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Log in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Give the short tag to the image of this commit
+        run: |
+          docker build --tag "$IMAGE:$SHORT" .
+          docker push "$IMAGE:$SHORT"

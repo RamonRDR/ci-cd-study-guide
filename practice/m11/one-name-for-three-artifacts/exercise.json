@@ -1,0 +1,90 @@
+{
+  "file": "versions.yml",
+  "triggers": [
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -W error -m unittest discover -s tests 2>&1 | tee \"results/python-$PYTHON.txt\""
+  ],
+  "values": {
+    "jobs.test.strategy.fail-fast": "false",
+    "jobs.test.steps.2.env.PYTHON": "${{ matrix.python }}",
+    "jobs.test.steps.3.if": "${{ !cancelled() }}",
+    "jobs.test.steps.3.with.name": "result-${{ matrix.python }}",
+    "jobs.table.needs": "test",
+    "jobs.table.if": "${{ !cancelled() }}",
+    "jobs.table.steps.0.with": {
+      "pattern": "result-*",
+      "path": "results",
+      "merge-multiple": "true"
+    }
+  },
+  "expressions": {
+    "matrix.python": "3.12"
+  },
+  "notRun": {
+    "table": "needs the artifacts of the other job"
+  },
+  "startErrors": [
+    "missing command: python -W error -m unittest discover -s tests 2>&1 | tee \"results/python-$PYTHON.txt\"",
+    "jobs.test.strategy.fail-fast: expected false, found (nothing)",
+    "jobs.test.steps.2.env.PYTHON: expected ${{ matrix.python }}, found (nothing)",
+    "jobs.test.steps.3.if: expected ${{ !cancelled() }}, found (nothing)",
+    "jobs.test.steps.3.with.name: expected result-${{ matrix.python }}, found result",
+    "jobs.table.if: expected ${{ !cancelled() }}, found (nothing)",
+    "jobs.table.steps.0.with: expected {\"pattern\": \"result-*\", \"path\": \"results\", \"merge-multiple\": \"true\"}, found {\"name\": \"result\", \"path\": \"results\"}"
+  ],
+  "defects": [
+    {
+      "name": "three jobs with one name",
+      "find": "name: result-${{ matrix.python }}",
+      "replace": "name: result",
+      "errors": [
+        "jobs.test.steps.3.with.name: expected result-${{ matrix.python }}, found result"
+      ]
+    },
+    {
+      "name": "three files with one name",
+      "find": "\"results/python-$PYTHON.txt\"",
+      "replace": "results/python.txt",
+      "errors": [
+        "missing command: python -W error -m unittest discover -s tests 2>&1 | tee \"results/python-$PYTHON.txt\""
+      ]
+    },
+    {
+      "name": "the first failure cancels the others",
+      "find": "      fail-fast: false\n",
+      "replace": "",
+      "errors": [
+        "jobs.test.strategy.fail-fast: expected false, found (nothing)"
+      ]
+    },
+    {
+      "name": "no evidence when the tests fail",
+      "find": "      - name: Send the text of this version\n        if: ${{ !cancelled() }}\n",
+      "replace": "      - name: Send the text of this version\n",
+      "errors": [
+        "jobs.test.steps.3.if: expected ${{ !cancelled() }}, found (nothing)"
+      ]
+    },
+    {
+      "name": "no table when one version fails",
+      "find": "    needs: test\n    if: ${{ !cancelled() }}\n",
+      "replace": "    needs: test\n",
+      "errors": [
+        "jobs.table.if: expected ${{ !cancelled() }}, found (nothing)"
+      ]
+    },
+    {
+      "name": "each text in its own folder",
+      "find": "          merge-multiple: true\n",
+      "replace": "",
+      "errors": [
+        "jobs.table.steps.0.with: expected {\"pattern\": \"result-*\", \"path\": \"results\", \"merge-multiple\": \"true\"}, found {\"pattern\": \"result-*\", \"path\": \"results\"}"
+      ]
+    }
+  ]
+}

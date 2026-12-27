@@ -1,0 +1,41 @@
+# This file has problems on purpose. Find and repair them.
+name: Sites
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [north, south]
+    permissions:
+      contents: read
+      packages: write
+    environment: production
+    concurrency:
+      group: stockline-production
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Log in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Put the image to run
+        run: |
+          STOCKLINE_IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:main"
+          export STOCKLINE_IMAGE
+          docker compose up --detach --wait --wait-timeout 60
+      - name: Show the log of the container
+        if: failure()
+        run: docker compose logs
+      - name: Remove the container and its data
+        run: docker compose down --volumes

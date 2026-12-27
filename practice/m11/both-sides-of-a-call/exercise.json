@@ -1,0 +1,122 @@
+{
+  "file": "database-check.yml",
+  "triggers": [
+    "workflow_call"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -W error -m unittest discover -s tests_postgres"
+  ],
+  "values": {
+    "on.workflow_call.inputs.python-version.type": "string",
+    "on.workflow_call.outputs.server.value": "${{ jobs.database.outputs.server }}",
+    "jobs.database.outputs.server": "${{ steps.server.outputs.server }}",
+    "jobs.database.services.db.options": "--health-cmd \"pg_isready -h 127.0.0.1 -U postgres\" --health-interval 2s --health-timeout 5s --health-retries 15",
+    "jobs.database.steps.1.with.python-version": "${{ inputs.python-version }}"
+  },
+  "notRun": {
+    "database": "needs the PostgreSQL service"
+  },
+  "actionlint": [
+    "\"type\" is missing"
+  ],
+  "also": {
+    "candidate.yml": {
+      "triggers": [
+        "push"
+      ],
+      "permissions": {
+        "contents": "read"
+      },
+      "values": {
+        "jobs.database.uses": "./.github/workflows/database-check.yml",
+        "jobs.database.with": {
+          "python-version": "${{ matrix.python }}"
+        },
+        "jobs.database.strategy.matrix.python": [
+          "3.12",
+          "3.14"
+        ],
+        "jobs.report.needs": "database",
+        "jobs.report.steps.0.env.SERVER": "${{ needs.database.outputs.server }}"
+      },
+      "expressions": {
+        "needs.database.outputs.server": "170012"
+      }
+    }
+  },
+  "startErrors": [
+    "permission not needed: contents: write",
+    "on.workflow_call.inputs.python-version.type: expected string, found (nothing)",
+    "on.workflow_call.outputs.server.value: expected ${{ jobs.database.outputs.server }}, found ${{ steps.server.outputs.server }}",
+    "jobs.database.outputs.server: expected ${{ steps.server.outputs.server }}, found (nothing)",
+    "jobs.database.services.db.options: expected --health-cmd \"pg_isready -h 127.0.0.1 -U postgres\" --health-interval 2s --health-timeout 5s --health-retries 15, found (nothing)",
+    "jobs.database.steps.1.with.python-version: expected ${{ inputs.python-version }}, found ${{ env.PYTHON }}",
+    "candidate.yml: job database: this key does not work together with uses: env",
+    "candidate.yml: jobs.database.with: expected {\"python-version\": \"${{ matrix.python }}\"}, found (nothing)",
+    "candidate.yml: jobs.report.steps.0.env.SERVER: expected ${{ needs.database.outputs.server }}, found ${{ needs.database.outputs.server-version }}"
+  ],
+  "defects": [
+    {
+      "name": "an input without a type",
+      "find": "        type: string\n",
+      "replace": "",
+      "errors": [
+        "on.workflow_call.inputs.python-version.type: expected string, found (nothing)"
+      ]
+    },
+    {
+      "name": "the call reads a step instead of a job",
+      "find": "value: ${{ jobs.database",
+      "replace": "value: ${{ steps.database",
+      "errors": [
+        "on.workflow_call.outputs.server.value: expected ${{ jobs.database.outputs.server }}, found ${{ steps.database.outputs.server }}"
+      ]
+    },
+    {
+      "name": "the job does not publish the value",
+      "find": "    outputs:\n      server: ${{ steps.server.outputs.server }}\n",
+      "replace": "",
+      "errors": [
+        "jobs.database.outputs.server: expected ${{ steps.server.outputs.server }}, found (nothing)"
+      ]
+    },
+    {
+      "name": "the called file asks for more than it received",
+      "find": "contents: read",
+      "replace": "contents: write",
+      "errors": [
+        "permission not needed: contents: write"
+      ]
+    },
+    {
+      "name": "a server that may not answer yet",
+      "find": "        options: --health-cmd \"pg_isready -h 127.0.0.1 -U postgres\" --health-interval 2s --health-timeout 5s --health-retries 15\n",
+      "replace": "",
+      "errors": [
+        "jobs.database.services.db.options: expected --health-cmd \"pg_isready -h 127.0.0.1 -U postgres\" --health-interval 2s --health-timeout 5s --health-retries 15, found (nothing)"
+      ]
+    },
+    {
+      "name": "a variable that never crosses the border",
+      "file": "candidate.yml",
+      "find": "    with:\n      python-version: ${{ matrix.python }}\n",
+      "replace": "    env:\n      python-version: ${{ matrix.python }}\n",
+      "errors": [
+        "candidate.yml: job database: this key does not work together with uses: env",
+        "candidate.yml: jobs.database.with: expected {\"python-version\": \"${{ matrix.python }}\"}, found (nothing)"
+      ]
+    },
+    {
+      "name": "the report reads a name that nobody declared",
+      "file": "candidate.yml",
+      "find": "outputs.server }}",
+      "replace": "outputs.server-version }}",
+      "errors": [
+        "candidate.yml: jobs.report.steps.0.env.SERVER: expected ${{ needs.database.outputs.server }}, found ${{ needs.database.outputs.server-version }}"
+      ]
+    }
+  ]
+}

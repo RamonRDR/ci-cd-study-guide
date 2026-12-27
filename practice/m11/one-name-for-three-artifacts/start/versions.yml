@@ -1,0 +1,50 @@
+# This file has problems on purpose. Find and repair them.
+name: Versions
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the tests and keep the text
+        shell: bash
+        run: |
+          mkdir results
+          python -W error -m unittest discover -s tests 2>&1 | tee results/python.txt
+      - name: Send the text of this version
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: result
+          path: results
+          if-no-files-found: error
+          retention-days: 3
+
+  table:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Bring the texts of all versions
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: result
+          path: results
+      - name: Show the last line of each one
+        run: |
+          for file in results/*.txt; do
+            echo "- $(basename "$file" .txt): $(tail -n 1 "$file")" >> "$GITHUB_STEP_SUMMARY"
+          done

@@ -1,0 +1,1378 @@
+[
+  {
+    "id": "quiz-junior-01",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m00.the-stockline-project"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A step runs only the command below. This option does not exist, so the program prints `usage: stockline [--version]` and ends with code 2. What does the pipeline show?",
+      "pt-BR": "Uma etapa executa só o comando abaixo. Essa opção não existe, então o programa mostra `usage: stockline [--version]` e termina com código 2. O que o pipeline mostra?",
+      "es": "Un paso ejecuta solo el comando de abajo. Esa opción no existe, así que el programa muestra `usage: stockline [--version]` y termina con código 2. ¿Qué muestra el pipeline?"
+    },
+    "language": "bash",
+    "code": "python -m app.server --versions",
+    "options": [
+      {
+        "en": "A green step, because the program only printed help",
+        "pt-BR": "Uma etapa verde, porque o programa só mostrou uma ajuda",
+        "es": "Un paso verde, porque el programa solo mostró una ayuda"
+      },
+      {
+        "en": "A warning, because only the code 1 means a failure",
+        "pt-BR": "Um aviso, porque só o código 1 significa falha",
+        "es": "Una advertencia, porque solo el código 1 significa fallo"
+      },
+      {
+        "en": "A red step, because the exit code is not zero",
+        "pt-BR": "Uma etapa vermelha, porque o código de saída não é zero",
+        "es": "Un paso rojo, porque el código de salida no es cero"
+      },
+      {
+        "en": "A green step, unless a later command reads the message",
+        "pt-BR": "Uma etapa verde, a não ser que outro comando leia a mensagem",
+        "es": "Un paso verde, salvo que otro comando lea el mensaje"
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "A pipeline reads the exit code, and any number other than zero is a failure. The code 2 often means a wrong use of the command, but for the step it is as red as 1. The text that the program prints is for people: it can be polite and still come with a failure, or look alarming and come with zero.",
+      "pt-BR": "O pipeline lê o código de saída, e qualquer número diferente de zero é uma falha. O código 2 costuma indicar uso errado do comando, mas para a etapa ele é tão vermelho quanto 1. O texto que o programa mostra é para pessoas: pode ser educado e vir com uma falha, ou parecer alarmante e vir com zero.",
+      "es": "El pipeline lee el código de salida, y cualquier número distinto de cero es un fallo. El código 2 suele indicar un uso incorrecto del comando, pero para el paso es tan rojo como 1. El texto que muestra el programa es para las personas: puede ser amable y venir con un fallo, o parecer alarmante y venir con cero."
+    },
+    "check": {
+      "run": "bash",
+      "output": [],
+      "exitCode": 2
+    }
+  },
+  {
+    "id": "quiz-junior-02",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m00.integration-delivery-deployment"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Each change that enters `main` is tested, packed once and started in a test environment by the pipeline. Then the person on duty presses a button, and the same package goes to production. Which change would turn this into continuous deployment?",
+      "pt-BR": "Cada mudança que entra em `main` é testada, empacotada uma vez e iniciada em um ambiente de teste pelo pipeline. Depois, a pessoa de plantão aperta um botão, e o mesmo pacote vai para produção. Qual mudança transformaria isso em deploy contínuo?",
+      "es": "Cada cambio que entra en `main` se prueba, se empaqueta una vez y se inicia en un entorno de prueba con el pipeline. Después, la persona de guardia presiona un botón, y el mismo paquete va a producción. ¿Qué cambio convertiría esto en despliegue continuo?"
+    },
+    "options": [
+      {
+        "en": "Remove the button, so each change that passes goes to production",
+        "pt-BR": "Tirar o botão, para cada mudança aprovada ir para produção",
+        "es": "Quitar el botón, para que cada cambio aprobado vaya a producción"
+      },
+      {
+        "en": "Build a new package for production after the button is pressed",
+        "pt-BR": "Construir um pacote novo para produção depois do botão",
+        "es": "Construir un paquete nuevo para producción después del botón"
+      },
+      {
+        "en": "Run the same tests on every branch, not only on `main`",
+        "pt-BR": "Executar os mesmos testes em toda branch, não só em `main`",
+        "es": "Ejecutar las mismas pruebas en toda rama, no solo en `main`"
+      },
+      {
+        "en": "Let the pipeline press the button once a day, at a fixed hour",
+        "pt-BR": "Deixar o pipeline apertar o botão uma vez por dia, em hora fixa",
+        "es": "Dejar que el pipeline presione el botón una vez al día, a hora fija"
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "What separates delivery from continuous deployment is who decides. Today a person decides, so this is continuous delivery, and a good one. Without the button, each change that passes the checks reaches the users. Building again would make production receive a file that nobody tested, and tests on more branches improve integration, not the last step. A daily schedule changes the hour of the delivery, but groups changes instead of sending each one.",
+      "pt-BR": "O que separa a entrega do deploy contínuo é quem decide. Hoje uma pessoa decide, então isso é entrega contínua, e das boas. Sem o botão, cada mudança que passa nas verificações chega aos usuários. Construir de novo faria a produção receber um arquivo que ninguém testou, e testes em mais branches melhoram a integração, não o último passo. Um horário diário muda a hora da entrega, mas agrupa mudanças em vez de enviar cada uma.",
+      "es": "Lo que separa la entrega del despliegue continuo es quién decide. Hoy decide una persona, así que esto es entrega continua, y de las buenas. Sin el botón, cada cambio que pasa las comprobaciones llega a los usuarios. Construir de nuevo haría que producción recibiera un archivo que nadie probó, y las pruebas en más ramas mejoran la integración, no el último paso. Un horario diario cambia la hora de la entrega, pero agrupa cambios en lugar de enviar cada uno."
+    }
+  },
+  {
+    "id": "quiz-junior-03",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m00.checking-workflows-locally"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "You ran actionlint, the checker of the guide and every command of the workflow on your machine, and all of them were fine. Which problem can still appear only on GitHub?",
+      "pt-BR": "Você executou o actionlint, o verificador do guia e cada comando do workflow na sua máquina, e tudo estava certo. Qual problema ainda pode aparecer só no GitHub?",
+      "es": "Ejecutaste actionlint, el verificador de la guía y cada comando del workflow en tu máquina, y todo estaba bien. ¿Qué problema todavía puede aparecer solo en GitHub?"
+    },
+    "options": [
+      {
+        "en": "A key of a job is written with a letter missing",
+        "pt-BR": "Uma chave de um job está escrita com uma letra a menos",
+        "es": "Una clave de un job está escrita con una letra menos"
+      },
+      {
+        "en": "A job has no limit of time and could run for hours",
+        "pt-BR": "Um job não tem limite de tempo e poderia durar horas",
+        "es": "Un job no tiene límite de tiempo y podría durar horas"
+      },
+      {
+        "en": "The test command points to a folder that does not exist",
+        "pt-BR": "O comando de teste aponta para uma pasta que não existe",
+        "es": "El comando de prueba apunta a una carpeta que no existe"
+      },
+      {
+        "en": "The token of the job has no permission for one of the steps",
+        "pt-BR": "O token do job não tem permissão para uma das etapas",
+        "es": "El token del job no tiene permiso para uno de los pasos"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "Local tools read the file or run its commands with your own access. Neither uses the token of the job, so only a real run shows a permission that is missing. A misspelled key is found by actionlint, a missing time limit by the checker of the guide, and a wrong folder when you run the command.",
+      "pt-BR": "As ferramentas locais leem o arquivo ou executam os comandos com o seu próprio acesso. Nenhuma usa o token do job, então só uma execução real mostra uma permissão que falta. Uma chave escrita errada é achada pelo actionlint, um limite de tempo ausente pelo verificador do guia, e uma pasta errada quando você executa o comando.",
+      "es": "Las herramientas locales leen el archivo o ejecutan los comandos con tu propio acceso. Ninguna usa el token del job, así que solo una ejecución real muestra un permiso que falta. Una clave mal escrita la encuentra actionlint, un límite de tiempo ausente lo encuentra el verificador de la guía, y una carpeta equivocada aparece al ejecutar el comando."
+    }
+  },
+  {
+    "id": "quiz-junior-04",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m01.events-and-filters"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A workflow has the triggers below. In the same repository, you push the new branch `add-report`, open a pull request from it to `main`, and then push one more commit to `add-report`. How many runs of this workflow start?",
+      "pt-BR": "Um workflow tem os eventos abaixo. No mesmo repositório, você envia a nova branch `add-report`, abre um pull request dela para `main` e depois envia mais um commit para `add-report`. Quantas execuções desse workflow começam?",
+      "es": "Un workflow tiene los eventos de abajo. En el mismo repositorio, envías la rama nueva `add-report`, abres un pull request de ella hacia `main` y después envías un commit más a `add-report`. ¿Cuántas ejecuciones de este workflow empiezan?"
+    },
+    "language": "yaml",
+    "code": "on:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]",
+    "options": [
+      {
+        "en": "Four: each push starts one, and so does each change of the pull request",
+        "pt-BR": "Quatro: cada envio inicia uma, e cada mudança do pull request também",
+        "es": "Cuatro: cada envío inicia una, y cada cambio del pull request también"
+      },
+      {
+        "en": "Two: one for the pull request, and one for the later commit",
+        "pt-BR": "Duas: uma pelo pull request e uma pelo commit posterior",
+        "es": "Dos: una por el pull request y una por el commit posterior"
+      },
+      {
+        "en": "One: the later commit only updates the run that exists",
+        "pt-BR": "Uma: o commit posterior só atualiza a execução que existe",
+        "es": "Una: el commit posterior solo actualiza la ejecución que existe"
+      },
+      {
+        "en": "None: `add-report` is not in any of the two filters",
+        "pt-BR": "Nenhuma: `add-report` não está em nenhum dos dois filtros",
+        "es": "Ninguna: `add-report` no está en ninguno de los dos filtros"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "In `push`, the filter looks at the branch that received the commit. That branch is `add-report`, so neither push matches. In `pull_request`, it looks at the branch that will receive the change, which is `main`. Opening the pull request starts one run, and the new commit starts another, because the default types include `synchronize`. A new run does not erase the previous one.",
+      "pt-BR": "Em `push`, o filtro olha a branch que recebeu o commit. Essa branch é `add-report`, então nenhum dos dois envios combina. Em `pull_request`, ele olha a branch que vai receber a mudança, que é `main`. Abrir o pull request inicia uma execução, e o commit novo inicia outra, porque os tipos padrão incluem `synchronize`. Uma execução nova não apaga a anterior.",
+      "es": "En `push`, el filtro mira la rama que recibió el commit. Esa rama es `add-report`, así que ninguno de los dos envíos coincide. En `pull_request`, mira la rama que recibirá el cambio, que es `main`. Abrir el pull request inicia una ejecución, y el commit nuevo inicia otra, porque los tipos predeterminados incluyen `synchronize`. Una ejecución nueva no borra la anterior."
+    }
+  },
+  {
+    "id": "quiz-junior-05",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m01.jobs-and-runners",
+      "m01.steps-and-shells"
+    ],
+    "type": "boolean",
+    "prompt": {
+      "en": "The first step of a job installs a program in a folder of the `PATH`. The second step of the same job is a new shell, but it can use this program without installing it again.",
+      "pt-BR": "A primeira etapa de um job instala um programa em uma pasta do `PATH`. A segunda etapa do mesmo job é um shell novo, mas pode usar esse programa sem instalar de novo.",
+      "es": "El primer paso de un job instala un programa en una carpeta del `PATH`. El segundo paso del mismo job es un shell nuevo, pero puede usar ese programa sin instalarlo de nuevo."
+    },
+    "answer": true,
+    "explanation": {
+      "en": "Two things are easy to mix here. The shell is new in each step, so variables and `cd` are lost. The machine is the same until the job ends, so files and installed programs stay. Another job is the case in which the program would be missing.",
+      "pt-BR": "Duas coisas se misturam com facilidade aqui. O shell é novo em cada etapa, então variáveis e `cd` se perdem. A máquina é a mesma até o fim do job, então arquivos e programas instalados ficam. Outro job é o caso em que o programa faltaria.",
+      "es": "Aquí es fácil mezclar dos cosas. El shell es nuevo en cada paso, así que las variables y `cd` se pierden. La máquina es la misma hasta el final del job, así que los archivos y los programas instalados permanecen. Otro job es el caso en el que el programa faltaría."
+    }
+  },
+  {
+    "id": "quiz-junior-06",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m01.using-actions"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A colleague pinned the checkout as in the file below and says that it is safe, because the comment has the version. What is the problem?",
+      "pt-BR": "Alguém da equipe fixou o checkout como no arquivo abaixo e diz que está seguro, porque o comentário tem a versão. Qual é o problema?",
+      "es": "Alguien del equipo fijó el checkout como en el archivo de abajo y dice que es seguro, porque el comentario tiene la versión. ¿Cuál es el problema?"
+    },
+    "language": "yaml",
+    "code": "name: Version\non:\n  pull_request:\npermissions:\n  contents: read\njobs:\n  version:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - uses: actions/checkout@3d3c42e # v7.0.1\n        with:\n          persist-credentials: false\n      - run: python3 -m app.server --version",
+    "options": [
+      {
+        "en": "The job does not declare `permissions`, so it can write",
+        "pt-BR": "O job não declara `permissions`, então pode escrever",
+        "es": "El job no declara `permissions`, así que puede escribir"
+      },
+      {
+        "en": "`persist-credentials: false` stops the download of the code",
+        "pt-BR": "`persist-credentials: false` impede o download do código",
+        "es": "`persist-credentials: false` impide la descarga del código"
+      },
+      {
+        "en": "The job has no `needs`, so it can start before the checkout",
+        "pt-BR": "O job não tem `needs`, então pode começar antes do checkout",
+        "es": "El job no tiene `needs`, así que puede empezar antes del checkout"
+      },
+      {
+        "en": "The commit after `@` is shortened, and it must be complete",
+        "pt-BR": "O commit depois de `@` está encurtado, e precisa ser completo",
+        "es": "El commit después de `@` está acortado, y debe estar completo"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "After `@` there are only seven characters of the commit. GitHub does not accept a shortened commit, and the checker asks for the 40 characters. The comment informs people and decides nothing. The workflow already declares `permissions`, and the only job of the file does not need a `needs`. `persist-credentials: false` is right for a job that only reads the code once.",
+      "pt-BR": "Depois de `@` há só sete caracteres do commit. O GitHub não aceita um commit encurtado, e o verificador pede os 40 caracteres. O comentário informa pessoas e não decide nada. O workflow já declara `permissions`, e o único job do arquivo não precisa de `needs`. `persist-credentials: false` está certo para um job que só lê o código uma vez.",
+      "es": "Después de `@` hay solo siete caracteres del commit. GitHub no acepta un commit acortado, y el verificador pide los 40 caracteres. El comentario informa a las personas y no decide nada. El workflow ya declara `permissions`, y el único job del archivo no necesita `needs`. `persist-credentials: false` es correcto para un job que solo lee el código una vez."
+    },
+    "check": {
+      "problems": [
+        "job version, step 1: action without a full commit SHA: actions/checkout@3d3c42e"
+      ]
+    }
+  },
+  {
+    "id": "quiz-junior-07",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m02.matrix-builds"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "How many jobs does this matrix create? Write only the number.",
+      "pt-BR": "Quantos jobs esta matriz cria? Escreva só o número.",
+      "es": "¿Cuántos jobs crea esta matriz? Escribe solo el número."
+    },
+    "language": "yaml",
+    "code": "strategy:\n  matrix:\n    os: [ubuntu-latest, windows-latest]\n    python: [\"3.12\", \"3.13\", \"3.14\"]\n    exclude:\n      - os: windows-latest\n        python: \"3.14\"",
+    "answer": "5",
+    "explanation": {
+      "en": "Two systems and three versions give six combinations. The item of `exclude` has both values, so it removes exactly one: Windows with 3.14. If it had only `python: \"3.14\"`, it would remove that version on both systems, and four jobs would be left.",
+      "pt-BR": "Dois sistemas e três versões dão seis combinações. O item de `exclude` tem os dois valores, então remove exatamente uma: Windows com 3.14. Se tivesse só `python: \"3.14\"`, removeria essa versão nos dois sistemas, e sobrariam quatro jobs.",
+      "es": "Dos sistemas y tres versiones dan seis combinaciones. El elemento de `exclude` tiene los dos valores, así que quita exactamente una: Windows con 3.14. Si tuviera solo `python: \"3.14\"`, quitaría esa versión en los dos sistemas, y quedarían cuatro jobs."
+    },
+    "check": {
+      "run": "python",
+      "output": [
+        "5"
+      ],
+      "code": "from itertools import product\nall_of_them = set(product([\"ubuntu-latest\", \"windows-latest\"], [\"3.12\", \"3.13\", \"3.14\"]))\nprint(len(all_of_them - {(\"windows-latest\", \"3.14\")}))"
+    }
+  },
+  {
+    "id": "quiz-junior-08",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m02.timeouts-and-failures",
+      "m02.status-functions-and-cleanup"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "The job has a limit of 10 minutes. The program that `Ask the warehouse` calls never answers. What happens?",
+      "pt-BR": "O job tem um limite de 10 minutos. O programa que `Ask the warehouse` chama nunca responde. O que acontece?",
+      "es": "El job tiene un límite de 10 minutos. El programa que llama `Ask the warehouse` nunca responde. ¿Qué pasa?"
+    },
+    "language": "yaml",
+    "code": "steps:\n  - name: Ask the warehouse\n    timeout-minutes: 2\n    run: ./ask-warehouse.sh > answer.log\n  - name: Use the answer\n    run: ./use-answer.sh\n  - name: Show the log\n    if: failure()\n    run: cat answer.log",
+    "options": [
+      {
+        "en": "After 10 minutes the job stops, and only then the step counts as failed",
+        "pt-BR": "Depois de 10 minutos o job para, e só então a etapa conta como falha",
+        "es": "Después de 10 minutos el job se detiene, y solo entonces el paso cuenta como fallo"
+      },
+      {
+        "en": "After 2 minutes the step is left behind, and `Use the answer` runs",
+        "pt-BR": "Depois de 2 minutos a etapa fica para trás, e `Use the answer` roda",
+        "es": "Después de 2 minutos el paso queda atrás, y `Use the answer` se ejecuta"
+      },
+      {
+        "en": "After 2 minutes the step fails, `Show the log` runs, and the job is red",
+        "pt-BR": "Depois de 2 minutos a etapa falha, `Show the log` roda, e o job fica vermelho",
+        "es": "Después de 2 minutos el paso falla, `Show the log` se ejecuta, y el job queda rojo"
+      },
+      {
+        "en": "After 2 minutes the whole job stops, and `Show the log` does not run",
+        "pt-BR": "Depois de 2 minutos o job inteiro para, e `Show the log` não roda",
+        "es": "Después de 2 minutos el job entero se detiene, y `Show the log` no se ejecuta"
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The limit of the step is reached first, and it turns a stuck step into a failed one. From there the usual rules apply: the steps without a condition are skipped, the one with `failure()` runs, and the job is red. The limit of the job would only matter if the sum of the steps reached 10 minutes. A limit is not a `continue-on-error`, so nothing is forgiven.",
+      "pt-BR": "O limite da etapa chega primeiro e transforma uma etapa presa em uma etapa com falha. Daí em diante valem as regras de sempre: as etapas sem condição são puladas, a que tem `failure()` roda, e o job fica vermelho. O limite do job só importaria se a soma das etapas chegasse a 10 minutos. Um limite não é um `continue-on-error`, então nada é perdoado.",
+      "es": "El límite del paso llega primero y convierte un paso atascado en un paso con fallo. Desde ahí valen las reglas de siempre: los pasos sin condición se omiten, el que tiene `failure()` se ejecuta, y el job queda rojo. El límite del job solo importaría si la suma de los pasos llegara a 10 minutos. Un límite no es un `continue-on-error`, así que no se perdona nada."
+    }
+  },
+  {
+    "id": "quiz-junior-09",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m03.tests-in-the-pipeline"
+    ],
+    "type": "boolean",
+    "prompt": {
+      "en": "A step runs the program below. Because 5 is greater than 4, the first test makes the step red.",
+      "pt-BR": "Uma etapa executa o programa abaixo. Como 5 é maior que 4, o primeiro teste deixa a etapa vermelha.",
+      "es": "Un paso ejecuta el programa de abajo. Como 5 es mayor que 4, la primera prueba deja el paso en rojo."
+    },
+    "language": "python",
+    "code": "import unittest\n\n\nclass LimitTests(unittest.TestCase):\n    def test_units_are_below_the_limit(self):\n        5 <= 4\n\n    def test_total(self):\n        self.assertEqual(2 + 2, 4)\n\n\nunittest.main()",
+    "answer": false,
+    "explanation": {
+      "en": "The first test calculates a comparison and does nothing with the answer. Without an assertion, a test passes when no error appears, so both pass and the exit code is 0. The pipeline cannot notice this: it runs the questions that someone wrote, and here one of them was never asked. The repair is `self.assertLessEqual(5, 4)`, which fails as it should.",
+      "pt-BR": "O primeiro teste calcula uma comparação e não faz nada com a resposta. Sem uma asserção, um teste passa quando nenhum erro aparece, então os dois passam e o código de saída é 0. O pipeline não tem como notar: ele executa as perguntas que alguém escreveu, e aqui uma delas nunca foi feita. O conserto é `self.assertLessEqual(5, 4)`, que falha como deveria.",
+      "es": "La primera prueba calcula una comparación y no hace nada con la respuesta. Sin una aserción, una prueba pasa cuando no aparece ningún error, así que las dos pasan y el código de salida es 0. El pipeline no puede notarlo: ejecuta las preguntas que alguien escribió, y aquí una de ellas nunca se hizo. La reparación es `self.assertLessEqual(5, 4)`, que falla como debe."
+    },
+    "check": {
+      "run": "python",
+      "output": []
+    }
+  },
+  {
+    "id": "quiz-junior-10",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m03.caching-dependencies"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A job is green, but today it took one minute more than yesterday. The log says that the cache of pip was not found, and then all the packages were downloaded and installed with their hashes. Nobody changed the code. What do you do?",
+      "pt-BR": "Um job está verde, mas hoje demorou um minuto a mais do que ontem. O log diz que o cache do pip não foi encontrado, e depois todos os pacotes foram baixados e instalados com seus hashes. Ninguém mudou o código. O que você faz?",
+      "es": "Un job está verde, pero hoy tardó un minuto más que ayer. El log dice que no se encontró la caché de pip, y después todos los paquetes se descargaron e instalaron con sus hashes. Nadie cambió el código. ¿Qué haces?"
+    },
+    "options": [
+      {
+        "en": "Nothing: the result is good, and the next run should be fast again",
+        "pt-BR": "Nada: o resultado é bom, e a próxima execução deve voltar a ser rápida",
+        "es": "Nada: el resultado es bueno, y la próxima ejecución debería volver a ser rápida"
+      },
+      {
+        "en": "Run it again until the cache is found, because this green is not reliable",
+        "pt-BR": "Executar de novo até achar o cache, porque este verde não é confiável",
+        "es": "Ejecutarlo de nuevo hasta encontrar la caché, porque este verde no es confiable"
+      },
+      {
+        "en": "Make the job fail without a cache, so that nobody waits by surprise",
+        "pt-BR": "Fazer o job falhar sem o cache, para ninguém esperar de surpresa",
+        "es": "Hacer que el job falle sin la caché, para que nadie espere por sorpresa"
+      },
+      {
+        "en": "Skip the installation when the cache is missing, to save the minute",
+        "pt-BR": "Pular a instalação quando o cache faltar, para economizar o minuto",
+        "es": "Omitir la instalación cuando falte la caché, para ahorrar el minuto"
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "A cache may disappear at any time, and a healthy job is only slower without it. This one did all its work and probably saved a new cache at the end. A second run would show a green that you already have. A job that fails without the cache turns something optional into a dependency. Skipping the installation would test with packages that may not exist.",
+      "pt-BR": "Um cache pode sumir a qualquer momento, e um job saudável só fica mais lento sem ele. Este fez todo o trabalho e provavelmente salvou um cache novo no fim. Uma segunda execução mostraria um verde que você já tem. Um job que falha sem o cache transforma algo opcional em dependência. Pular a instalação seria testar com pacotes que talvez não existam.",
+      "es": "Una caché puede desaparecer en cualquier momento, y un job sano solo es más lento sin ella. Este hizo todo su trabajo y probablemente guardó una caché nueva al final. Una segunda ejecución mostraría un verde que ya tienes. Un job que falla sin la caché convierte algo opcional en una dependencia. Omitir la instalación sería probar con paquetes que quizá no existan."
+    }
+  },
+  {
+    "id": "quiz-junior-11",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m04.token-permissions"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A workflow has `contents: read` as its general permission. A new job, `comment`, writes one comment in the pull request and does not use the code. What do you add?",
+      "pt-BR": "Um workflow tem `contents: read` como permissão geral. Um job novo, `comment`, escreve um comentário no pull request e não usa o código. O que você acrescenta?",
+      "es": "Un workflow tiene `contents: read` como permiso general. Un job nuevo, `comment`, escribe un comentario en el pull request y no usa el código. ¿Qué añades?"
+    },
+    "options": [
+      {
+        "en": "`pull-requests: write` at the top, so all the jobs agree",
+        "pt-BR": "`pull-requests: write` no topo, para todos os jobs ficarem iguais",
+        "es": "`pull-requests: write` al principio, para que todos los jobs sean iguales"
+      },
+      {
+        "en": "`pull-requests: write`, only in the job `comment`",
+        "pt-BR": "`pull-requests: write`, só no job `comment`",
+        "es": "`pull-requests: write`, solo en el job `comment`"
+      },
+      {
+        "en": "`contents: write` in the job, because a comment is content",
+        "pt-BR": "`contents: write` no job, porque um comentário é conteúdo",
+        "es": "`contents: write` en el job, porque un comentario es contenido"
+      },
+      {
+        "en": "`write-all` in the job, until you know what it uses",
+        "pt-BR": "`write-all` no job, até você saber o que ele usa",
+        "es": "`write-all` en el job, hasta que sepas qué usa"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "The job needs one thing, so its own list has one line. The list of a job replaces the general one, and here that is good: the job does not need the code. At the top of the file, the same line would also reach the job that runs the tests. `contents: write` is about files, branches and releases, not about comments, and `write-all` gives everything in order to avoid reading one error message.",
+      "pt-BR": "O job precisa de uma coisa, então a lista dele tem uma linha. A lista de um job substitui a geral, e aqui isso é bom: o job não precisa do código. No topo do arquivo, a mesma linha também chegaria ao job que executa os testes. `contents: write` trata de arquivos, branches e releases, não de comentários, e `write-all` dá tudo para evitar a leitura de uma mensagem de erro.",
+      "es": "El job necesita una cosa, así que su lista tiene una línea. La lista de un job reemplaza a la general, y aquí eso es bueno: el job no necesita el código. Al principio del archivo, la misma línea también llegaría al job que ejecuta las pruebas. `contents: write` trata de archivos, ramas y releases, no de comentarios, y `write-all` da todo para evitar leer un mensaje de error."
+    }
+  },
+  {
+    "id": "quiz-junior-12",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m05.sharing-artifacts"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "The program compares SHA-256 checksums. Write the line that it prints.",
+      "pt-BR": "O programa compara checksums SHA-256. Escreva a linha que ele mostra.",
+      "es": "El programa compara checksums SHA-256. Escribe la línea que muestra."
+    },
+    "language": "python",
+    "code": "from hashlib import sha256\nfrom pathlib import Path\n\none, two = Path(\"report.txt\"), Path(\"copy-of-report.txt\")\none.write_bytes(b\"10 units\")\ntwo.write_bytes(one.read_bytes())\nfirst = sha256(one.read_bytes()).digest() == sha256(two.read_bytes()).digest()\ntwo.write_bytes(b\"10 units\\n\")\nsecond = sha256(one.read_bytes()).digest() == sha256(two.read_bytes()).digest()\nprint(first, second)",
+    "answer": "True False",
+    "explanation": {
+      "en": "A checksum is calculated from the content and does not know the name of the file. The copy has the same bytes under another name, so the first comparison is true. Then one line break is added at the end. Nobody sees it on the screen, but the content is different and so is the checksum.",
+      "pt-BR": "Um checksum é calculado a partir do conteúdo e não conhece o nome do arquivo. A cópia tem os mesmos bytes com outro nome, então a primeira comparação é verdadeira. Depois uma quebra de linha é acrescentada no fim. Ninguém a vê na tela, mas o conteúdo é diferente, e o checksum também.",
+      "es": "Un checksum se calcula a partir del contenido y no conoce el nombre del archivo. La copia tiene los mismos bytes con otro nombre, así que la primera comparación es verdadera. Después se añade un salto de línea al final. Nadie lo ve en la pantalla, pero el contenido es distinto, y el checksum también."
+    },
+    "check": {
+      "run": "python",
+      "output": [
+        "True False"
+      ]
+    }
+  },
+  {
+    "id": "quiz-mid-01",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m01.steps-and-shells"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "This step has `shell: bash`. Write the last line that it prints. The version is 0.2.0, and `wc -l` counts lines.",
+      "pt-BR": "Esta etapa tem `shell: bash`. Escreva a última linha que ela mostra. A versão é 0.2.0, e `wc -l` conta linhas.",
+      "es": "Este paso tiene `shell: bash`. Escribe la última línea que muestra. La versión es 0.2.0, y `wc -l` cuenta líneas."
+    },
+    "language": "bash",
+    "code": "python -m app.server --version > version.txt\ngrep \"0.3.0\" version.txt | wc -l | tr -d ' '\necho \"checked\"",
+    "answer": "0",
+    "explanation": {
+      "en": "`grep` finds nothing and ends with code 1, while `wc` receives an empty text and prints 0. With `shell: bash`, `pipefail` is on, so the failure of `grep` becomes the failure of the whole chain, and `-e` stops the step before `checked`. Without the key `shell`, Ubuntu uses only `bash -e`: the code of `wc` would count, `checked` would appear, and the step would be green.",
+      "pt-BR": "O `grep` não acha nada e termina com código 1, enquanto o `wc` recebe um texto vazio e mostra 0. Com `shell: bash`, o `pipefail` está ligado, então a falha do `grep` vira a falha da cadeia inteira, e `-e` para a etapa antes de `checked`. Sem a chave `shell`, o Ubuntu usa só `bash -e`: valeria o código do `wc`, `checked` apareceria, e a etapa ficaria verde.",
+      "es": "`grep` no encuentra nada y termina con código 1, mientras `wc` recibe un texto vacío y muestra 0. Con `shell: bash`, `pipefail` está activo, así que el fallo de `grep` se vuelve el fallo de toda la cadena, y `-e` detiene el paso antes de `checked`. Sin la clave `shell`, Ubuntu usa solo `bash -e`: valdría el código de `wc`, `checked` aparecería, y el paso quedaría verde."
+    },
+    "check": {
+      "run": "bash",
+      "output": [
+        "0"
+      ],
+      "exitCode": 1
+    }
+  },
+  {
+    "id": "quiz-mid-02",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m02.expressions-and-conditions"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A job should announce only version tags, such as `v0.3.0`. Its workflow starts at every push, and the job has `if: contains(github.ref, 'release')`. Someone pushes the branch `fix-release-notes`. What happens?",
+      "pt-BR": "Um job deve anunciar só tags de versão, como `v0.3.0`. O workflow dele começa a cada push, e o job tem `if: contains(github.ref, 'release')`. Alguém envia a branch `fix-release-notes`. O que acontece?",
+      "es": "Un job debe anunciar solo etiquetas de versión, como `v0.3.0`. Su workflow empieza con cada push, y el job tiene `if: contains(github.ref, 'release')`. Alguien envía la rama `fix-release-notes`. ¿Qué pasa?"
+    },
+    "options": [
+      {
+        "en": "The job is skipped, because `github.ref` is empty for a branch",
+        "pt-BR": "O job é pulado, porque `github.ref` fica vazio para uma branch",
+        "es": "El job se omite, porque `github.ref` queda vacío para una rama"
+      },
+      {
+        "en": "The job runs, because the name of the branch has that text inside",
+        "pt-BR": "O job roda, porque o nome da branch tem esse texto dentro",
+        "es": "El job se ejecuta, porque el nombre de la rama tiene ese texto dentro"
+      },
+      {
+        "en": "The job is skipped, because `contains` compares the complete name",
+        "pt-BR": "O job é pulado, porque `contains` compara o nome completo",
+        "es": "El job se omite, porque `contains` compara el nombre completo"
+      },
+      {
+        "en": "The job fails, because `contains` works only with a list",
+        "pt-BR": "O job falha, porque `contains` só funciona com uma lista",
+        "es": "El job falla, porque `contains` solo funciona con una lista"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "`github.ref` has the full name, `refs/heads/fix-release-notes`, and `contains` looks for the text in any position. So the announcement goes out for a branch, and it would not go out for the tag `v0.3.0`, which does not have that word. The condition that says what the team wants is `startsWith(github.ref, 'refs/tags/v')`.",
+      "pt-BR": "`github.ref` tem o nome completo, `refs/heads/fix-release-notes`, e `contains` procura o texto em qualquer posição. Assim o anúncio sai para uma branch, e não sairia para a tag `v0.3.0`, que não tem essa palavra. A condição que diz o que a equipe quer é `startsWith(github.ref, 'refs/tags/v')`.",
+      "es": "`github.ref` tiene el nombre completo, `refs/heads/fix-release-notes`, y `contains` busca el texto en cualquier posición. Así el anuncio sale para una rama, y no saldría para la etiqueta `v0.3.0`, que no tiene esa palabra. La condición que dice lo que el equipo quiere es `startsWith(github.ref, 'refs/tags/v')`."
+    }
+  },
+  {
+    "id": "quiz-mid-03",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.required-checks",
+      "m02.matrix-builds"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "The ruleset of `main` requires the check `test (3.12)`, which comes from the matrix of the job `test`. A pull request changes the matrix from 3.12 to 3.13, and every job passes. What does its author see?",
+      "pt-BR": "O ruleset de `main` exige a verificação `test (3.12)`, que vem da matriz do job `test`. Um pull request troca a matriz de 3.12 para 3.13, e todos os jobs passam. O que a pessoa que abriu o pull request vê?",
+      "es": "El ruleset de `main` exige la comprobación `test (3.12)`, que viene de la matriz del job `test`. Un pull request cambia la matriz de 3.12 a 3.13, y todos los jobs pasan. ¿Qué ve la persona que lo abrió?"
+    },
+    "options": [
+      {
+        "en": "The merge is allowed, because the rule follows the job to its new name",
+        "pt-BR": "O merge é permitido, porque a regra acompanha o job no nome novo",
+        "es": "El merge está permitido, porque la regla sigue al job con su nombre nuevo"
+      },
+      {
+        "en": "The merge is allowed, because a missing check counts as skipped",
+        "pt-BR": "O merge é permitido, porque uma verificação ausente conta como pulada",
+        "es": "El merge está permitido, porque una comprobación ausente cuenta como omitida"
+      },
+      {
+        "en": "The merge is blocked, with a red check that says that 3.12 failed",
+        "pt-BR": "O merge fica bloqueado, com uma verificação vermelha dizendo que 3.12 falhou",
+        "es": "El merge queda bloqueado, con una comprobación roja que dice que 3.12 falló"
+      },
+      {
+        "en": "The merge is blocked, waiting for a check that will never report",
+        "pt-BR": "O merge fica bloqueado, esperando uma verificação que nunca vai chegar",
+        "es": "El merge queda bloqueado, esperando una comprobación que nunca llegará"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "The rule knows only a name. The job now reports as `test (3.13)`, and nobody reports the old name, so the pull request waits without any red check. Nothing moves the rule to the new name, and a check that never reports does not count as skipped. This is why it is better to require one job with a stable name that needs all the others.",
+      "pt-BR": "A regra só conhece um nome. O job agora se apresenta como `test (3.13)`, e ninguém informa o nome antigo, então o pull request espera sem nenhuma verificação vermelha. Nada leva a regra para o nome novo, e uma verificação que nunca se apresenta não conta como pulada. Por isso é melhor exigir um job de nome estável que dependa de todos os outros.",
+      "es": "La regla solo conoce un nombre. El job ahora se presenta como `test (3.13)`, y nadie informa el nombre anterior, así que el pull request espera sin ninguna comprobación roja. Nada mueve la regla al nombre nuevo, y una comprobación que nunca se presenta no cuenta como omitida. Por eso es mejor exigir un job de nombre estable que dependa de todos los demás."
+    }
+  },
+  {
+    "id": "quiz-mid-04",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m03.service-containers"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "The job runs directly on the runner, without `container`. Its service is below, and PostgreSQL listens on its usual port inside the container. Which address must the tests use?",
+      "pt-BR": "O job roda direto no runner, sem `container`. O serviço dele está abaixo, e o PostgreSQL escuta na porta de sempre dentro do container. Qual endereço os testes devem usar?",
+      "es": "El job se ejecuta directo en el runner, sin `container`. Su servicio está abajo, y PostgreSQL escucha en su puerto habitual dentro del contenedor. ¿Qué dirección deben usar las pruebas?"
+    },
+    "language": "yaml",
+    "code": "services:\n  db:\n    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325\n    ports: [\"5544:5432\"]",
+    "options": [
+      {
+        "en": "`127.0.0.1:5544`",
+        "pt-BR": "`127.0.0.1:5544`",
+        "es": "`127.0.0.1:5544`"
+      },
+      {
+        "en": "`127.0.0.1:5432`",
+        "pt-BR": "`127.0.0.1:5432`",
+        "es": "`127.0.0.1:5432`"
+      },
+      {
+        "en": "`db:5432`",
+        "pt-BR": "`db:5432`",
+        "es": "`db:5432`"
+      },
+      {
+        "en": "`db:5544`",
+        "pt-BR": "`db:5544`",
+        "es": "`db:5544`"
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "In `ports`, the first number is the door of the runner and the second is the one of the container. The tests run on the runner, so they knock on the first, at `127.0.0.1`. The name `db` exists only in the network of the containers, and it would be right, with port 5432, if the job itself had `container`.",
+      "pt-BR": "Em `ports`, o primeiro número é a porta do runner e o segundo é a do container. Os testes rodam no runner, então batem na primeira, em `127.0.0.1`. O nome `db` só existe na rede dos containers, e estaria certo, com a porta 5432, se o próprio job tivesse `container`.",
+      "es": "En `ports`, el primer número es el puerto del runner y el segundo es el del contenedor. Las pruebas se ejecutan en el runner, así que llaman al primero, en `127.0.0.1`. El nombre `db` solo existe en la red de los contenedores, y sería correcto, con el puerto 5432, si el propio job tuviera `container`."
+    }
+  },
+  {
+    "id": "quiz-mid-05",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m04.script-injection"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "The title of a pull request reached the step by `env`. These two lines show the same value and the command of the step. Write exactly what is printed.",
+      "pt-BR": "O título de um pull request chegou à etapa por `env`. Estas duas linhas mostram o mesmo valor e o comando da etapa. Escreva exatamente o que é mostrado.",
+      "es": "El título de un pull request llegó al paso por `env`. Estas dos líneas muestran el mismo valor y el comando del paso. Escribe exactamente lo que se muestra."
+    },
+    "language": "bash",
+    "code": "TITLE='fix $(date) in reports'\necho \"Title: $TITLE\"",
+    "answer": "Title: fix $(date) in reports",
+    "explanation": {
+      "en": "The shell replaces `$TITLE` by its value and does not read that value again as code, so `$(date)` stays as text. This is the reason to use `env`. With `${{ }}` inside `run`, the title would be part of the script before the shell starts, and the date would appear in its place. In that case the author of the title chooses a command of your job.",
+      "pt-BR": "O shell troca `$TITLE` pelo valor e não lê esse valor de novo como código, então `$(date)` continua sendo texto. Essa é a razão para usar `env`. Com `${{ }}` dentro de `run`, o título faria parte do script antes de o shell começar, e a data apareceria no lugar. Nesse caso, quem escreve o título escolhe um comando do seu job.",
+      "es": "El shell reemplaza `$TITLE` por su valor y no vuelve a leer ese valor como código, así que `$(date)` sigue siendo texto. Esa es la razón para usar `env`. Con `${{ }}` dentro de `run`, el título sería parte del script antes de que el shell empiece, y la fecha aparecería en su lugar. En ese caso, quien escribe el título elige un comando de tu job."
+    },
+    "check": {
+      "run": "bash",
+      "output": [
+        "Title: fix $(date) in reports"
+      ]
+    }
+  },
+  {
+    "id": "quiz-mid-06",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m04.updating-dependencies",
+      "m04.pinning-actions"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A pull request called \"update setup-python\" has only this change, and its checks are green. What changes in the pipeline after the merge?",
+      "pt-BR": "Um pull request chamado \"update setup-python\" tem só esta mudança, e as verificações estão verdes. O que muda no pipeline depois do merge?",
+      "es": "Un pull request llamado \"update setup-python\" tiene solo este cambio, y sus comprobaciones están verdes. ¿Qué cambia en el pipeline después del merge?"
+    },
+    "language": "text",
+    "code": "- uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0\n+ uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.1.0",
+    "options": [
+      {
+        "en": "It uses v7.1.0, because GitHub reads the version in the comment",
+        "pt-BR": "Ele usa v7.1.0, porque o GitHub lê a versão do comentário",
+        "es": "Usa v7.1.0, porque GitHub lee la versión del comentario"
+      },
+      {
+        "en": "It uses v7.1.0, because that tag points to the same commit",
+        "pt-BR": "Ele usa v7.1.0, porque essa tag aponta para o mesmo commit",
+        "es": "Usa v7.1.0, porque esa etiqueta apunta al mismo commit"
+      },
+      {
+        "en": "The next run is refused, because the comment and the commit disagree",
+        "pt-BR": "A próxima execução é recusada, porque comentário e commit discordam",
+        "es": "La próxima ejecución se rechaza, porque comentario y commit no coinciden"
+      },
+      {
+        "en": "Nothing: the same code runs, and the comment is now wrong",
+        "pt-BR": "Nada: o mesmo código roda, e o comentário agora está errado",
+        "es": "Nada: se ejecuta el mismo código, y el comentario ahora está mal"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "The two lines have the same commit, and only the commit decides what runs. The comment is a note for people, and now it is false: the next reader will believe that the update was made. Green checks say nothing here, because they tested the old version again. The right pull request changes the SHA and the comment together, and you compare both with `git ls-remote`.",
+      "pt-BR": "As duas linhas têm o mesmo commit, e só o commit decide o que roda. O comentário é um recado para pessoas, e agora é falso: quem ler depois vai acreditar que a atualização foi feita. As verificações verdes não dizem nada aqui, porque testaram a versão antiga de novo. O pull request certo muda o SHA e o comentário juntos, e você compara os dois com `git ls-remote`.",
+      "es": "Las dos líneas tienen el mismo commit, y solo el commit decide qué se ejecuta. El comentario es una nota para las personas, y ahora es falso: quien lo lea después creerá que la actualización se hizo. Las comprobaciones verdes no dicen nada aquí, porque probaron otra vez la versión anterior. El pull request correcto cambia el SHA y el comentario juntos, y comparas los dos con `git ls-remote`."
+    }
+  },
+  {
+    "id": "quiz-mid-07",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m05.what-to-keep",
+      "m05.sharing-artifacts"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A matrix tests on Ubuntu and on Windows. At the end, each job sends its report with `actions/upload-artifact` and `name: report`. The tests pass on both systems, but one of the jobs is red. What is the best repair?",
+      "pt-BR": "Uma matriz testa no Ubuntu e no Windows. No fim, cada job envia seu relatório com `actions/upload-artifact` e `name: report`. Os testes passam nos dois sistemas, mas um dos jobs fica vermelho. Qual é o melhor conserto?",
+      "es": "Una matriz prueba en Ubuntu y en Windows. Al final, cada job envía su informe con `actions/upload-artifact` y `name: report`. Las pruebas pasan en los dos sistemas, pero uno de los jobs queda rojo. ¿Cuál es la mejor reparación?"
+    },
+    "options": [
+      {
+        "en": "Put the system in the name: `report-${{ matrix.os }}`",
+        "pt-BR": "Pôr o sistema no nome: `report-${{ matrix.os }}`",
+        "es": "Poner el sistema en el nombre: `report-${{ matrix.os }}`"
+      },
+      {
+        "en": "Add `overwrite: true`, so the last job does not find a conflict",
+        "pt-BR": "Acrescentar `overwrite: true`, para o último job não achar conflito",
+        "es": "Añadir `overwrite: true`, para que el último job no encuentre conflicto"
+      },
+      {
+        "en": "Add `continue-on-error` to the upload, because the tests passed",
+        "pt-BR": "Acrescentar `continue-on-error` ao envio, porque os testes passaram",
+        "es": "Añadir `continue-on-error` al envío, porque las pruebas pasaron"
+      },
+      {
+        "en": "Run again only the job that failed, after the other one ends",
+        "pt-BR": "Executar de novo só o job que falhou, depois que o outro terminar",
+        "es": "Ejecutar de nuevo solo el job que falló, cuando el otro termine"
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "Inside one run, each artifact has its own name, and the second job that asks for `report` is refused. The value of the matrix gives two names, and you keep both reports. With `overwrite: true`, the last job deletes the report of the other. `continue-on-error` hides this problem and any other one of the upload. Running the job again finds the same name taken.",
+      "pt-BR": "Dentro de uma execução, cada artefato tem um nome só seu, e o segundo job que pede `report` é recusado. O valor da matriz dá dois nomes, e você guarda os dois relatórios. Com `overwrite: true`, o último job apaga o relatório do outro. `continue-on-error` esconde este problema e qualquer outro do envio. Executar o job de novo encontra o mesmo nome ocupado.",
+      "es": "Dentro de una ejecución, cada artefacto tiene su propio nombre, y el segundo job que pide `report` es rechazado. El valor de la matriz da dos nombres, y conservas los dos informes. Con `overwrite: true`, el último job borra el informe del otro. `continue-on-error` oculta este problema y cualquier otro del envío. Ejecutar el job de nuevo encuentra el mismo nombre ocupado."
+    }
+  },
+  {
+    "id": "quiz-mid-08",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m05.reproducible-builds"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "`tools/package.py` packs only the files of `app`, always with the same date and in the same order, and prints the checksum of the package. Write what this step prints.",
+      "pt-BR": "`tools/package.py` empacota só os arquivos de `app`, sempre com a mesma data e na mesma ordem, e mostra o checksum do pacote. Escreva o que esta etapa mostra.",
+      "es": "`tools/package.py` empaqueta solo los archivos de `app`, siempre con la misma fecha y en el mismo orden, y muestra el checksum del paquete. Escribe lo que muestra este paso."
+    },
+    "language": "bash",
+    "code": "python tools/package.py one > one.txt\necho \"# one more comment\" >> tests/test_stock.py\npython tools/package.py two > two.txt\nif cmp -s one.txt two.txt; then echo \"same\"; else echo \"different\"; fi",
+    "answer": "same",
+    "explanation": {
+      "en": "The only change was in `tests`, and the tests do not enter the package. The input of the build is equal, and a reproducible build then gives equal bytes, although it ran twice. If the build wrote the current date in the file, the answer would normally be the other one, and the checksum would no longer say whether the program changed.",
+      "pt-BR": "A única mudança foi em `tests`, e os testes não entram no pacote. A entrada da construção é igual, e uma construção reproduzível então dá bytes iguais, embora tenha sido feita duas vezes. Se ela gravasse a data atual no arquivo, a resposta normalmente seria a outra, e o checksum não diria mais se o programa mudou.",
+      "es": "El único cambio fue en `tests`, y las pruebas no entran en el paquete. La entrada de la construcción es igual, y una construcción reproducible da entonces bytes iguales, aunque se hizo dos veces. Si grabara la fecha actual en el archivo, la respuesta normalmente sería la otra, y el checksum ya no diría si el programa cambió."
+    },
+    "check": {
+      "run": "bash",
+      "output": [
+        "same"
+      ]
+    }
+  },
+  {
+    "id": "quiz-mid-09",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m06.one-source-of-version",
+      "m06.release-from-a-tag"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "You pushed the tag `v0.2.1`, and the first job of the release stopped at the command below. Its message was `release stopped: the tag says 0.2.1, but app/__init__.py says 0.2.0 and the top of CHANGELOG.md says 0.2.0`. No release or draft was created. What do you do?",
+      "pt-BR": "Você enviou a tag `v0.2.1`, e o primeiro job da release parou no comando abaixo. A mensagem foi `release stopped: the tag says 0.2.1, but app/__init__.py says 0.2.0 and the top of CHANGELOG.md says 0.2.0`. Nenhuma release nem rascunho foi criado. O que você faz?",
+      "es": "Enviaste la etiqueta `v0.2.1`, y el primer job de la release se detuvo en el comando de abajo. Su mensaje fue `release stopped: the tag says 0.2.1, but app/__init__.py says 0.2.0 and the top of CHANGELOG.md says 0.2.0`. No se creó ninguna release ni ningún borrador. ¿Qué haces?"
+    },
+    "language": "bash",
+    "code": "python tools/check_release.py v0.2.1",
+    "options": [
+      {
+        "en": "Merge the change that raises the version, and run the same failed job again",
+        "pt-BR": "Juntar a mudança que sobe a versão e executar de novo o mesmo job que falhou",
+        "es": "Integrar el cambio que sube la versión y ejecutar de nuevo el mismo job que falló"
+      },
+      {
+        "en": "Let the job write the number of the tag in the code, just before the package",
+        "pt-BR": "Deixar o job gravar o número da tag no código, logo antes do pacote",
+        "es": "Dejar que el job escriba el número de la etiqueta en el código, justo antes del paquete"
+      },
+      {
+        "en": "Merge the change that raises the version, delete the tag and create it on that commit",
+        "pt-BR": "Juntar a mudança que sobe a versão, apagar a tag e criá-la nesse commit",
+        "es": "Integrar el cambio que sube la versión, borrar la etiqueta y crearla en ese commit"
+      },
+      {
+        "en": "Move the check to the end, because the files of the package are already correct",
+        "pt-BR": "Levar a verificação para o fim, porque os arquivos do pacote já estão certos",
+        "es": "Mover la comprobación al final, porque los archivos del paquete ya están bien"
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The check says that the tag points to a commit from before the version was raised. The commit cannot change, so the tag must be made again on the right one. Deleting it is acceptable only because nothing was published with it; after a publication, the answer would be a new version. A re-run uses the same commit and gives the same message. Making the number come from the tag, or skipping the check, delivers a program that answers 0.2.0.",
+      "pt-BR": "A verificação diz que a tag aponta para um commit anterior à troca da versão. O commit não pode mudar, então a tag precisa ser feita de novo no commit certo. Apagar a tag só é aceitável porque nada foi publicado com ela; depois de uma publicação, a resposta seria uma versão nova. Uma nova tentativa usa o mesmo commit e dá a mesma mensagem. Fazer o número sair da tag, ou pular a verificação, entrega um programa que responde 0.2.0.",
+      "es": "La comprobación dice que la etiqueta apunta a un commit anterior al cambio de versión. El commit no puede cambiar, así que hay que crear la etiqueta de nuevo en el correcto. Borrarla es aceptable solo porque nada se publicó con ella; después de una publicación, la respuesta sería una versión nueva. Repetir la ejecución usa el mismo commit y da el mismo mensaje. Hacer que el número salga de la etiqueta, u omitir la comprobación, entrega un programa que responde 0.2.0."
+    },
+    "check": {
+      "run": "bash",
+      "output": [],
+      "exitCode": 1
+    }
+  },
+  {
+    "id": "quiz-mid-10",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m06.choosing-a-version"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Stockline is at 1.4.2. The next release has three changes: a request that wrongly answered 500 now answers 422, as the documentation says; there is a new address to export the stock; and `/movements` starts to refuse requests without a new field, `reason`. Which version comes next?",
+      "pt-BR": "O Stockline está em 1.4.2. A próxima release tem três mudanças: um pedido que respondia 500 por erro agora responde 422, como diz a documentação; há um endereço novo para exportar o estoque; e `/movements` passa a recusar pedidos sem um campo novo, `reason`. Qual versão vem agora?",
+      "es": "Stockline está en 1.4.2. La próxima release tiene tres cambios: una petición que respondía 500 por error ahora responde 422, como dice la documentación; hay una dirección nueva para exportar el stock; y `/movements` empieza a rechazar peticiones sin un campo nuevo, `reason`. ¿Qué versión sigue?"
+    },
+    "options": [
+      {
+        "en": "1.5.0, because two of the three changes only add something",
+        "pt-BR": "1.5.0, porque duas das três mudanças só acrescentam algo",
+        "es": "1.5.0, porque dos de los tres cambios solo añaden algo"
+      },
+      {
+        "en": "1.4.3, because the release exists to correct a wrong answer",
+        "pt-BR": "1.4.3, porque a release existe para corrigir uma resposta errada",
+        "es": "1.4.3, porque la release existe para corregir una respuesta incorrecta"
+      },
+      {
+        "en": "1.7.0, because each of the three changes raises the second number",
+        "pt-BR": "1.7.0, porque cada uma das três mudanças sobe o segundo número",
+        "es": "1.7.0, porque cada uno de los tres cambios sube el segundo número"
+      },
+      {
+        "en": "2.0.0, because a request that works today will be refused",
+        "pt-BR": "2.0.0, porque um pedido que funciona hoje vai ser recusado",
+        "es": "2.0.0, porque una petición que funciona hoy será rechazada"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "One release has one number, and the change with the strongest effect decides it. The first change is a fix and the second is an addition, but the third breaks every client that sends movements today. The size of the work does not matter, and adding a field is not harmless when it is mandatory. If `reason` were optional, 1.5.0 would be right.",
+      "pt-BR": "Uma release tem um número, e a mudança de efeito mais forte decide. A primeira é uma correção e a segunda é uma adição, mas a terceira quebra todo cliente que envia movimentos hoje. O tamanho do trabalho não importa, e acrescentar um campo não é inofensivo quando ele é obrigatório. Se `reason` fosse opcional, 1.5.0 estaria certo.",
+      "es": "Una release tiene un número, y el cambio de efecto más fuerte lo decide. El primero es una corrección y el segundo es una adición, pero el tercero rompe a todo cliente que envía movimientos hoy. El tamaño del trabajo no importa, y añadir un campo no es inofensivo cuando es obligatorio. Si `reason` fuera opcional, 1.5.0 sería correcto."
+    }
+  },
+  {
+    "id": "quiz-mid-11",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m07.environments-and-approval",
+      "m07.database-changes"
+    ],
+    "type": "boolean",
+    "prompt": {
+      "en": "The environment `production` asks for the approval of a person. With the jobs below, nothing changes in production before that approval.",
+      "pt-BR": "O ambiente `production` pede a aprovação de uma pessoa. Com os jobs abaixo, nada muda em produção antes dessa aprovação.",
+      "es": "El entorno `production` pide la aprobación de una persona. Con los jobs de abajo, nada cambia en producción antes de esa aprobación."
+    },
+    "language": "yaml",
+    "code": "  migrate:\n    needs: test\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - name: Change the tables of the production database\n        run: ./migrate.sh\n  deploy:\n    needs: migrate\n    environment: production\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - name: Start the new version\n        run: ./deploy.sh",
+    "answer": false,
+    "explanation": {
+      "en": "The approval protects a job that declares the environment, not a server. `migrate` has no `environment`, so it changes the production database as soon as the tests pass, and the question arrives when half of the deployment is done. Put `environment: production` in `migrate` too. Its password should be a secret of that environment, so that no job can use it without passing the door.",
+      "pt-BR": "A aprovação protege um job que declara o ambiente, não um servidor. `migrate` não tem `environment`, então muda o banco de produção assim que os testes passam, e a pergunta chega quando metade do deploy já foi feita. Coloque `environment: production` em `migrate` também. A senha dele deve ser um segredo desse ambiente, para nenhum job usá-la sem passar pela porta.",
+      "es": "La aprobación protege a un job que declara el entorno, no a un servidor. `migrate` no tiene `environment`, así que cambia la base de datos de producción apenas pasan las pruebas, y la pregunta llega cuando la mitad del despliegue ya está hecha. Pon `environment: production` también en `migrate`. Su contraseña debe ser un secreto de ese entorno, para que ningún job la use sin pasar por la puerta."
+    }
+  },
+  {
+    "id": "quiz-mid-12",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m08.works-locally-fails-in-ci"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "On a Windows laptop, this installation works. In the pipeline, on Ubuntu, a colleague added `ls requirements` before it, and the log is below. What is the cause?",
+      "pt-BR": "Em um notebook com Windows, esta instalação funciona. No pipeline, no Ubuntu, alguém acrescentou `ls requirements` antes dela, e o log está abaixo. Qual é a causa?",
+      "es": "En un portátil con Windows, esta instalación funciona. En el pipeline, en Ubuntu, alguien añadió `ls requirements` antes de ella, y el log está abajo. ¿Cuál es la causa?"
+    },
+    "language": "text",
+    "code": "dev.in\ndev.txt\npostgres.in\npostgres.txt\nERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements/Dev.txt'",
+    "options": [
+      {
+        "en": "The checkout did not run, so the project is not there",
+        "pt-BR": "O checkout não rodou, então o projeto não está lá",
+        "es": "El checkout no se ejecutó, así que el proyecto no está ahí"
+      },
+      {
+        "en": "The command writes the name with a capital letter",
+        "pt-BR": "O comando escreve o nome com letra maiúscula",
+        "es": "El comando escribe el nombre con mayúscula"
+      },
+      {
+        "en": "Git ignores the file, so it exists only on the laptop",
+        "pt-BR": "O Git ignora o arquivo, então ele só existe no notebook",
+        "es": "Git ignora el archivo, así que solo existe en el portátil"
+      },
+      {
+        "en": "The step runs in another folder and needs `working-directory`",
+        "pt-BR": "A etapa roda em outra pasta e precisa de `working-directory`",
+        "es": "El paso se ejecuta en otra carpeta y necesita `working-directory`"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "The two facts are in the log: the folder has `dev.txt`, and the command asks for `Dev.txt`. Windows treats both names as the same file, and Linux does not. The list also discards the other ideas. The code arrived and the folder is right, because the files appear, and Git did not ignore the file. Correct the name in the command, not the runner.",
+      "pt-BR": "Os dois fatos estão no log: a pasta tem `dev.txt`, e o comando pede `Dev.txt`. O Windows trata os dois nomes como o mesmo arquivo, e o Linux não. A lista também descarta as outras ideias. O código chegou e a pasta está certa, porque os arquivos aparecem, e o Git não ignorou o arquivo. Corrija o nome no comando, não o runner.",
+      "es": "Los dos hechos están en el log: la carpeta tiene `dev.txt`, y el comando pide `Dev.txt`. Windows trata los dos nombres como el mismo archivo, y Linux no. La lista también descarta las otras ideas. El código llegó y la carpeta es correcta, porque los archivos aparecen, y Git no ignoró el archivo. Corrige el nombre en el comando, no el runner."
+    }
+  },
+  {
+    "id": "quiz-senior-01",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m03.required-checks",
+      "m02.job-dependencies"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "`postgres` runs only when the job `changes` says that the database code changed. In a pull request that changes it, the name of the output has a spelling error, so `postgres` is skipped. The other two jobs succeed. The required check is `result`, below. What does it show?",
+      "pt-BR": "`postgres` só roda quando o job `changes` diz que o código do banco mudou. Em um pull request que muda esse código, o nome da saída tem um erro de escrita, então `postgres` é pulado. Os outros dois jobs têm sucesso. A verificação obrigatória é `result`, abaixo. O que ela mostra?",
+      "es": "`postgres` se ejecuta solo cuando el job `changes` dice que cambió el código de la base de datos. En un pull request que lo cambia, el nombre de la salida tiene un error de escritura, así que `postgres` se omite. Los otros dos jobs tienen éxito. La comprobación obligatoria es `result`, abajo. ¿Qué muestra?"
+    },
+    "language": "yaml",
+    "code": "  result:\n    needs: [changes, test, postgres]\n    if: always()\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - name: Refuse a failure\n        if: contains(needs.*.result, 'failure')\n        run: exit 1",
+    "options": [
+      {
+        "en": "Skipped, because one of the jobs that it needs was skipped",
+        "pt-BR": "Pulada, porque um dos jobs de que ela precisa foi pulado",
+        "es": "Omitida, porque uno de los jobs que necesita fue omitido"
+      },
+      {
+        "en": "Red, because `always()` asks for the success of every job",
+        "pt-BR": "Vermelha, porque `always()` pede o sucesso de todos os jobs",
+        "es": "Roja, porque `always()` pide el éxito de todos los jobs"
+      },
+      {
+        "en": "Pending, because `postgres` never reports a result to it",
+        "pt-BR": "Pendente, porque `postgres` nunca informa um resultado a ela",
+        "es": "Pendiente, porque `postgres` nunca le informa un resultado"
+      },
+      {
+        "en": "Green, because `skipped` is not the word that it looks for",
+        "pt-BR": "Verde, porque `skipped` não é a palavra que ela procura",
+        "es": "Verde, porque `skipped` no es la palabra que busca"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "The condition looks for one word, `failure`, and the three results are `success`, `success` and `skipped`. The step does not run, and the job is green, although no database test ran. `always()` made `result` start, and it does not judge anything. A cancelled job would pass in the same way. Ask for what you want: every result must be `success`, and accept `skipped` for `postgres` only when `changes` says in a clear value that there is nothing to test.",
+      "pt-BR": "A condição procura uma palavra, `failure`, e os três resultados são `success`, `success` e `skipped`. A etapa não roda, e o job fica verde, embora nenhum teste de banco tenha sido feito. `always()` fez `result` começar e não julga nada. Um job cancelado passaria do mesmo jeito. Peça o que você quer: todo resultado deve ser `success`, e aceite `skipped` em `postgres` só quando `changes` disser com um valor claro que não há nada para testar.",
+      "es": "La condición busca una palabra, `failure`, y los tres resultados son `success`, `success` y `skipped`. El paso no se ejecuta, y el job queda verde, aunque no se hizo ninguna prueba de base de datos. `always()` hizo que `result` empezara y no juzga nada. Un job cancelado pasaría del mismo modo. Pide lo que quieres: todo resultado debe ser `success`, y acepta `skipped` en `postgres` solo cuando `changes` diga con un valor claro que no hay nada que probar."
+    }
+  },
+  {
+    "id": "quiz-senior-02",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m04.short-lived-credentials",
+      "m07.environments-and-approval"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A cloud gives access to jobs whose `sub` ends in `environment:production` for your repository. The environment `production` exists, but nobody configured rules in it. Who can obtain this access?",
+      "pt-BR": "Uma nuvem dá acesso a jobs cujo `sub` termina em `environment:production` para o seu repositório. O ambiente `production` existe, mas ninguém configurou regras nele. Quem consegue esse acesso?",
+      "es": "Una nube da acceso a jobs cuyo `sub` termina en `environment:production` para tu repositorio. El entorno `production` existe, pero nadie configuró reglas en él. ¿Quién puede obtener este acceso?"
+    },
+    "options": [
+      {
+        "en": "Any workflow of the repository that declares that environment, from any branch",
+        "pt-BR": "Qualquer workflow do repositório que declare esse ambiente, de qualquer branch",
+        "es": "Cualquier workflow del repositorio que declare ese entorno, desde cualquier rama"
+      },
+      {
+        "en": "Only workflows of `main`, because an environment starts tied to the default branch",
+        "pt-BR": "Só workflows de `main`, porque um ambiente nasce preso à branch padrão",
+        "es": "Solo workflows de `main`, porque un entorno nace atado a la rama predeterminada"
+      },
+      {
+        "en": "Nobody, because an environment without reviewers does not enter the claim",
+        "pt-BR": "Ninguém, porque um ambiente sem revisores não entra no claim",
+        "es": "Nadie, porque un entorno sin revisores no entra en el claim"
+      },
+      {
+        "en": "Any repository of the same owner that has an environment with that name",
+        "pt-BR": "Qualquer repositório do mesmo dono que tenha um ambiente com esse nome",
+        "es": "Cualquier repositorio del mismo dueño que tenga un entorno con ese nombre"
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "The condition of the cloud trusts a name, and the environment decides who may use that name. Without a rule for branches or reviewers, a person who can push a branch writes a workflow with `environment: production` and receives a valid token. The token does not prove that the code came from `main`: when the job has an environment, `sub` shows the environment in place of the branch. The repository is also in `sub`, so others stay out. Close the door in the environment, with allowed branches and an approval.",
+      "pt-BR": "A condição da nuvem confia em um nome, e o ambiente decide quem pode usar esse nome. Sem uma regra de branches ou de revisores, uma pessoa que pode enviar uma branch escreve um workflow com `environment: production` e recebe um token válido. O token não prova que o código veio de `main`: quando o job tem um ambiente, `sub` mostra o ambiente no lugar da branch. O repositório também está em `sub`, então os outros ficam de fora. Feche a porta no ambiente, com branches permitidas e uma aprovação.",
+      "es": "La condición de la nube confía en un nombre, y el entorno decide quién puede usar ese nombre. Sin una regla de ramas o de revisores, una persona que puede enviar una rama escribe un workflow con `environment: production` y recibe un token válido. El token no prueba que el código vino de `main`: cuando el job tiene un entorno, `sub` muestra el entorno en lugar de la rama. El repositorio también está en `sub`, así que los demás quedan fuera. Cierra la puerta en el entorno, con ramas permitidas y una aprobación."
+    }
+  },
+  {
+    "id": "quiz-senior-03",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m06.repeatable-releases"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "Here one file plays the part of a release page: `publish` creates it, or compares with what is there. The step has `shell: bash`. Write the last line that it prints.",
+      "pt-BR": "Aqui um arquivo faz o papel da página de uma release: `publish` cria a página ou compara com o que está lá. A etapa tem `shell: bash`. Escreva a última linha que ela mostra.",
+      "es": "Aquí un archivo hace el papel de la página de una release: `publish` la crea o compara con lo que hay. El paso tiene `shell: bash`. Escribe la última línea que muestra."
+    },
+    "language": "bash",
+    "code": "publish() {\n  if [ ! -e page ]; then\n    cp \"$1\" page\n    echo \"created\"\n  elif cmp -s \"$1\" page; then\n    echo \"unchanged\"\n  else\n    echo \"refused\"\n    return 1\n  fi\n}\npython tools/package.py one > log.txt\npublish one/stockline.pyz\npublish one/stockline.pyz\necho \"# a small comment\" >> app/stock.py\npython tools/package.py two > log.txt\npublish two/stockline.pyz\necho \"finished\"",
+    "answer": "refused",
+    "explanation": {
+      "en": "The first call creates the page, and the second finds the same bytes and changes nothing. Then the code changes, the package has other bytes, and the third call refuses to replace what people may already have. It returns 1, so the step stops there, and `finished` never appears. This is the behavior that you want from a repeated release: free when nothing changed, and red when the same name would receive another content.",
+      "pt-BR": "A primeira chamada cria a página, e a segunda encontra os mesmos bytes e não muda nada. Depois o código muda, o pacote tem outros bytes, e a terceira chamada se recusa a trocar o que as pessoas talvez já tenham. Ela retorna 1, então a etapa para ali, e `finished` nunca aparece. É o comportamento que você quer de uma release repetida: livre quando nada mudou e vermelha quando o mesmo nome receberia outro conteúdo.",
+      "es": "La primera llamada crea la página, y la segunda encuentra los mismos bytes y no cambia nada. Después el código cambia, el paquete tiene otros bytes, y la tercera llamada se niega a reemplazar lo que la gente quizá ya tiene. Devuelve 1, así que el paso se detiene ahí, y `finished` nunca aparece. Es el comportamiento que quieres de una release repetida: libre cuando nada cambió y roja cuando el mismo nombre recibiría otro contenido."
+    },
+    "check": {
+      "run": "bash",
+      "output": [
+        "created",
+        "unchanged",
+        "refused"
+      ],
+      "exitCode": 1
+    }
+  },
+  {
+    "id": "quiz-senior-04",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m04.pull-requests-from-forks"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A workflow with `pull_request` measures the package and saves the number in the artifact `size.txt`. A second one, with `workflow_run` and `pull-requests: write`, writes this number in the pull request, also for forks. How should the second one treat the file?",
+      "pt-BR": "Um workflow com `pull_request` mede o pacote e guarda o número no artefato `size.txt`. Um segundo, com `workflow_run` e `pull-requests: write`, escreve esse número no pull request, também para forks. Como o segundo deve tratar o arquivo?",
+      "es": "Un workflow con `pull_request` mide el paquete y guarda el número en el artefacto `size.txt`. Un segundo, con `workflow_run` y `pull-requests: write`, escribe ese número en el pull request, también para forks. ¿Cómo debe tratar el segundo el archivo?"
+    },
+    "options": [
+      {
+        "en": "As its own file, because an artifact is written by a workflow of the repository",
+        "pt-BR": "Como arquivo próprio, porque um artefato é escrito por um workflow do repositório",
+        "es": "Como archivo propio, porque un artefacto lo escribe un workflow del repositorio"
+      },
+      {
+        "en": "As a hint: bring the code of the pull request and measure the package again",
+        "pt-BR": "Como uma pista: trazer o código do pull request e medir o pacote de novo",
+        "es": "Como una pista: traer el código del pull request y medir el paquete de nuevo"
+      },
+      {
+        "en": "As text from outside: accept only digits, and pass the value by `env`",
+        "pt-BR": "Como texto de fora: aceitar só dígitos e passar o valor por `env`",
+        "es": "Como texto de fuera: aceptar solo dígitos y pasar el valor por `env`"
+      },
+      {
+        "en": "As safe, if the first workflow also saves a checksum and the second compares it",
+        "pt-BR": "Como seguro, se o primeiro workflow guardar um checksum e o segundo comparar",
+        "es": "Como seguro, si el primer workflow guarda un checksum y el segundo lo compara"
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "For `pull_request`, GitHub uses the workflow file of the proposed change, so a stranger can decide everything that the artifact contains. It is data from outside that arrives in a job with a token that writes. If only digits are accepted and the value goes by `env`, the worst case is a false number. Bringing the code to measure again is the exact mistake that this division avoids. A checksum or a signature made in the first run speaks about where the file came from, not about its intention.",
+      "pt-BR": "Em `pull_request`, o GitHub usa o arquivo de workflow da mudança proposta, então uma pessoa desconhecida pode decidir tudo o que o artefato contém. São dados de fora que chegam a um job com um token que escreve. Se só dígitos são aceitos e o valor vai por `env`, o pior caso é um número falso. Trazer o código para medir de novo é exatamente o erro que essa divisão evita. Um checksum ou uma assinatura feitos na primeira execução falam de onde o arquivo veio, não da intenção dele.",
+      "es": "En `pull_request`, GitHub usa el archivo de workflow del cambio propuesto, así que una persona desconocida puede decidir todo lo que contiene el artefacto. Son datos de fuera que llegan a un job con un token que escribe. Si solo se aceptan dígitos y el valor va por `env`, el peor caso es un número falso. Traer el código para medir de nuevo es justo el error que esta división evita. Un checksum o una firma hechos en la primera ejecución hablan de dónde vino el archivo, no de su intención."
+    }
+  },
+  {
+    "id": "quiz-senior-05",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m05.provenance-attestations"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Your workflow signs the package on every branch. A customer verified a package only with `--repo`, and the command accepted it. Later you discover that it came from the branch `experiment`, which nobody reviewed. Is the attestation wrong, and what do you change?",
+      "pt-BR": "Seu workflow assina o pacote em todas as branches. Um cliente verificou um pacote só com `--repo`, e o comando aceitou. Depois você descobre que ele veio da branch `experiment`, que ninguém revisou. O atestado está errado, e o que você muda?",
+      "es": "Tu workflow firma el paquete en todas las ramas. Un cliente verificó un paquete solo con `--repo`, y el comando lo aceptó. Después descubres que vino de la rama `experiment`, que nadie revisó. ¿La atestación está mal, y qué cambias?"
+    },
+    "options": [
+      {
+        "en": "It is false: run the tests before the signature, so it covers the review",
+        "pt-BR": "Está errado: executar os testes antes da assinatura, para ela cobrir a revisão",
+        "es": "Es falsa: ejecutar las pruebas antes de la firma, para que cubra la revisión"
+      },
+      {
+        "en": "It is true: sign only on `main`, and verify with `--source-ref` too",
+        "pt-BR": "Está certo: assinar só em `main` e verificar também com `--source-ref`",
+        "es": "Es verdadera: firmar solo en `main` y verificar también con `--source-ref`"
+      },
+      {
+        "en": "It is true: verify with `--owner`, which looks at the account that signed",
+        "pt-BR": "Está certo: verificar com `--owner`, que olha a conta que assinou",
+        "es": "Es verdadera: verificar con `--owner`, que mira la cuenta que firmó"
+      },
+      {
+        "en": "It is false: publish `SHA256SUMS`, which only the reviewed package matches",
+        "pt-BR": "Está errado: publicar `SHA256SUMS`, que só combina com o pacote revisado",
+        "es": "Es falsa: publicar `SHA256SUMS`, que solo coincide con el paquete revisado"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "The attestation told the truth: this repository made the file, from that branch. The question of the customer was too wide. Sign only what comes from `main`, and publish a verification command that also asks for the branch, because old signatures continue to be valid. A longer build does not change what was asked. Checksums and accounts also do not say from which branch a file came.",
+      "pt-BR": "O atestado disse a verdade: este repositório fez o arquivo, a partir daquela branch. A pergunta do cliente é que foi ampla demais. Assine só o que vem de `main` e publique um comando de verificação que também pergunte pela branch, porque as assinaturas antigas continuam válidas. Uma construção mais longa não muda o que foi perguntado. Checksums e contas também não dizem de qual branch um arquivo veio.",
+      "es": "La atestación dijo la verdad: este repositorio hizo el archivo, a partir de esa rama. La pregunta del cliente fue demasiado amplia. Firma solo lo que viene de `main` y publica un comando de verificación que también pregunte por la rama, porque las firmas anteriores siguen siendo válidas. Una construcción más larga no cambia lo que se preguntó. Los checksums y las cuentas tampoco dicen de qué rama vino un archivo."
+    }
+  },
+  {
+    "id": "quiz-senior-06",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m06.promoting-the-same-artifact"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "From one commit, the pipeline builds two images: one with `--build-arg TARGET=staging` and, after the approval, another with `--build-arg TARGET=production`. The argument only writes the address of the database in the image. The team says that staging approves what goes to production. What is your review?",
+      "pt-BR": "De um commit, o pipeline constrói duas imagens: uma com `--build-arg TARGET=staging` e, depois da aprovação, outra com `--build-arg TARGET=production`. O argumento só grava o endereço do banco na imagem. A equipe diz que staging aprova o que vai para produção. Qual é a sua revisão?",
+      "es": "De un commit, el pipeline construye dos imágenes: una con `--build-arg TARGET=staging` y, después de la aprobación, otra con `--build-arg TARGET=production`. El argumento solo escribe la dirección de la base de datos en la imagen. El equipo dice que staging aprueba lo que va a producción. ¿Cuál es tu revisión?"
+    },
+    "options": [
+      {
+        "en": "Accept it: the same commit and the same recipe give the same program",
+        "pt-BR": "Aceitar: o mesmo commit e a mesma receita dão o mesmo programa",
+        "es": "Aceptarlo: el mismo commit y la misma receta dan el mismo programa"
+      },
+      {
+        "en": "Give both images one tag, so that the approval is valid for the two",
+        "pt-BR": "Dar às duas imagens uma só tag, para a aprovação valer para as duas",
+        "es": "Dar a las dos imágenes una sola etiqueta, para que la aprobación valga para ambas"
+      },
+      {
+        "en": "Build once, pass the address when it starts, and promote that digest",
+        "pt-BR": "Construir uma vez, passar o endereço no início e promover esse digest",
+        "es": "Construir una vez, pasar la dirección al iniciar y promover ese digest"
+      },
+      {
+        "en": "Build the second image earlier, and run the unit tests again on it",
+        "pt-BR": "Construir a segunda imagem antes e repetir nela os testes de unidade",
+        "es": "Construir la segunda imagen antes y repetir en ella las pruebas unitarias"
+      }
+    ],
+    "answer": "C",
+    "explanation": {
+      "en": "The second image has another digest and no test ran on it. The base, a package or the argument itself can differ, and production is the first place where anyone sees it. If the address enters when the container starts, one digest passes through both places. A tag gives two images the same name and does not make them equal. Testing the second image before the approval is better than nothing, but there are still two files, and the difference between them stays inside the image.",
+      "pt-BR": "A segunda imagem tem outro digest, e nenhum teste foi feito nela. A base, um pacote ou o próprio argumento podem ser diferentes, e a produção é o primeiro lugar onde alguém percebe. Se o endereço entra quando o container começa, um só digest passa pelos dois lugares. Uma tag dá o mesmo nome a duas imagens e não as torna iguais. Testar a segunda imagem antes da aprovação é melhor que nada, mas ainda são dois arquivos, e a diferença entre eles continua dentro da imagem.",
+      "es": "La segunda imagen tiene otro digest, y ninguna prueba se hizo sobre ella. La base, un paquete o el propio argumento pueden ser distintos, y producción es el primer lugar donde alguien lo nota. Si la dirección entra cuando el contenedor empieza, un solo digest pasa por los dos lugares. Una etiqueta da el mismo nombre a dos imágenes y no las hace iguales. Probar la segunda imagen antes de la aprobación es mejor que nada, pero siguen siendo dos archivos, y la diferencia entre ellos queda dentro de la imagen."
+    }
+  },
+  {
+    "id": "quiz-senior-07",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m07.database-changes"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "A new version adds an optional column, and the previous version is still running. The last two commands are the insertion of the previous version, written in two ways. Write the line that the program prints.",
+      "pt-BR": "Uma versão nova acrescenta uma coluna opcional, e a versão anterior ainda está em execução. Os dois últimos comandos são a inserção da versão anterior, escrita de duas formas. Escreva a linha que o programa mostra.",
+      "es": "Una versión nueva añade una columna opcional, y la versión anterior todavía está en ejecución. Los dos últimos comandos son la inserción de la versión anterior, escrita de dos formas. Escribe la línea que muestra el programa."
+    },
+    "language": "python",
+    "code": "import sqlite3\n\ntable = sqlite3.connect(\":memory:\")\ntable.execute(\"CREATE TABLE movements (sku TEXT NOT NULL, change INTEGER NOT NULL)\")\ntable.execute(\"ALTER TABLE movements ADD COLUMN reason TEXT\")\n\n\ndef attempt(command):\n    try:\n        table.execute(command)\n        return \"accepted\"\n    except sqlite3.OperationalError:\n        return \"refused\"\n\n\nprint(attempt(\"INSERT INTO movements VALUES ('NUT-M8', 5)\"),\n      attempt(\"INSERT INTO movements (sku, change) VALUES ('NUT-M8', 5)\"))",
+    "answer": "refused accepted",
+    "explanation": {
+      "en": "The new column accepts being empty, so the expansion looks harmless. But the first insertion does not name its columns: it gives two values to a table that now has three, and the database refuses it. The second one names what it writes and does not notice the change. Before you add a column, look at how the version in production writes and reads. A `SELECT *` that expects two values has the same weakness.",
+      "pt-BR": "A coluna nova aceita ficar vazia, então a expansão parece inofensiva. Mas a primeira inserção não diz o nome das colunas: dá dois valores a uma tabela que agora tem três, e o banco recusa. A segunda diz o que escreve e não percebe a mudança. Antes de acrescentar uma coluna, veja como a versão em produção escreve e lê. Um `SELECT *` que espera dois valores tem a mesma fraqueza.",
+      "es": "La columna nueva acepta quedar vacía, así que la expansión parece inofensiva. Pero la primera inserción no nombra sus columnas: da dos valores a una tabla que ahora tiene tres, y la base de datos la rechaza. La segunda nombra lo que escribe y no nota el cambio. Antes de añadir una columna, mira cómo escribe y lee la versión en producción. Un `SELECT *` que espera dos valores tiene la misma debilidad."
+    },
+    "check": {
+      "run": "python",
+      "output": [
+        "refused accepted"
+      ]
+    }
+  },
+  {
+    "id": "quiz-senior-08",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m07.deployment-strategies",
+      "m07.database-changes"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "Four copies of a service read the same table. The new version writes a value that did not exist, `reserved`, in the column `status`, and the current version stops with an error when it reads an unknown value. The tables do not change. How do you deliver it with a rolling deployment?",
+      "pt-BR": "Quatro cópias de um serviço leem a mesma tabela. A versão nova grava um valor que não existia, `reserved`, na coluna `status`, e a versão atual para com um erro quando lê um valor desconhecido. As tabelas não mudam. Como você entrega isso com um deploy rolling?",
+      "es": "Cuatro copias de un servicio leen la misma tabla. La versión nueva escribe un valor que no existía, `reserved`, en la columna `status`, y la versión actual se detiene con un error cuando lee un valor desconocido. Las tablas no cambian. ¿Cómo entregas esto con un despliegue gradual?"
+    },
+    "options": [
+      {
+        "en": "In one delivery, one copy at a time, with a long wait between the copies",
+        "pt-BR": "Em uma entrega, uma cópia por vez, com uma longa espera entre as cópias",
+        "es": "En una entrega, una copia a la vez, con una espera larga entre las copias"
+      },
+      {
+        "en": "In two deliveries: one that only reads the value, and a later one that writes it",
+        "pt-BR": "Em duas entregas: uma que só lê o valor e outra, depois, que o grava",
+        "es": "En dos entregas: una que solo lee el valor y otra, después, que lo escribe"
+      },
+      {
+        "en": "In one delivery with blue-green, which never has two versions at the same time",
+        "pt-BR": "Em uma entrega com blue-green, que nunca tem duas versões ao mesmo tempo",
+        "es": "En una entrega con blue-green, que nunca tiene dos versiones al mismo tiempo"
+      },
+      {
+        "en": "In one delivery, with a rollback that starts at the first error of an old copy",
+        "pt-BR": "Em uma entrega, com volta automática no primeiro erro de uma cópia antiga",
+        "es": "En una entrega, con vuelta automática en el primer error de una copia anterior"
+      }
+    ],
+    "answer": "B",
+    "explanation": {
+      "en": "During a rolling deployment the two versions live together, so the first new copy that writes `reserved` breaks the old ones. A compatible table is not enough: the values are also an agreement between versions. First every copy learns to read the value, and only then someone writes it. This order also keeps the way back open. One copy at a time makes the bad period longer, blue-green still has both versions on the same rows, and a rollback leaves the rows that were already written.",
+      "pt-BR": "Durante um deploy rolling as duas versões vivem juntas, então a primeira cópia nova que gravar `reserved` quebra as antigas. Uma tabela compatível não basta: os valores também são um acordo entre versões. Primeiro toda cópia aprende a ler o valor, e só depois alguém o grava. Essa ordem também mantém aberto o caminho de volta. Uma cópia por vez alonga o período ruim, blue-green ainda tem as duas versões sobre as mesmas linhas, e uma volta de versão deixa as linhas que já foram gravadas.",
+      "es": "Durante un despliegue gradual las dos versiones conviven, así que la primera copia nueva que escriba `reserved` rompe a las anteriores. Una tabla compatible no basta: los valores también son un acuerdo entre versiones. Primero toda copia aprende a leer el valor, y solo después alguien lo escribe. Este orden también mantiene abierto el camino de vuelta. Una copia a la vez alarga el período malo, blue-green todavía tiene las dos versiones sobre las mismas filas, y volver a la versión anterior deja las filas que ya se escribieron."
+    }
+  },
+  {
+    "id": "quiz-senior-09",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m07.rolling-back",
+      "m05.tags-digests-and-labels"
+    ],
+    "type": "boolean",
+    "prompt": {
+      "en": "A bad change was reverted in `main`, and the code is now identical to the one of the last good version. The image that the pipeline publishes from this commit must still pass staging, because it is not the image that worked before.",
+      "pt-BR": "Uma mudança ruim foi revertida em `main`, e o código agora é idêntico ao da última versão boa. A imagem que o pipeline publica a partir desse commit ainda precisa passar por staging, porque não é a imagem que funcionava antes.",
+      "es": "Un cambio malo se revirtió en `main`, y el código ahora es idéntico al de la última versión buena. La imagen que el pipeline publica a partir de ese commit todavía debe pasar por staging, porque no es la imagen que funcionaba antes."
+    },
+    "answer": true,
+    "explanation": {
+      "en": "Equal code does not give an equal image: a new build records other dates and another commit, and can receive another version of what it downloads. We built the image of Stockline twice from the same files, without the cache, and the identifiers were different. The revert repairs the future of `main`. To return now, run the previous digest, which was already tested and is the only one that really worked.",
+      "pt-BR": "Código igual não dá imagem igual: uma construção nova registra outras datas e outro commit, e pode receber outra versão do que baixa. Construímos a imagem do Stockline duas vezes a partir dos mesmos arquivos, sem cache, e os identificadores foram diferentes. A reversão conserta o futuro de `main`. Para voltar agora, execute o digest anterior, que já foi testado e é o único que realmente funcionou.",
+      "es": "Un código igual no da una imagen igual: una construcción nueva registra otras fechas y otro commit, y puede recibir otra versión de lo que descarga. Construimos la imagen de Stockline dos veces a partir de los mismos archivos, sin la caché, y los identificadores fueron distintos. La reversión repara el futuro de `main`. Para volver ahora, ejecuta el digest anterior, que ya se probó y es el único que de verdad funcionó."
+    }
+  },
+  {
+    "id": "quiz-senior-10",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m08.reusable-workflows"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "The called workflow, `deploy.yml`, needs to know the region. A colleague wrote the caller below, and GitHub refuses the file. How does the region get there?",
+      "pt-BR": "O workflow chamado, `deploy.yml`, precisa saber a região. Alguém escreveu o arquivo abaixo, que faz a chamada, e o GitHub o recusa. Como a região chega lá?",
+      "es": "El workflow llamado, `deploy.yml`, necesita saber la región. Alguien escribió el archivo de abajo, que hace la llamada, y GitHub lo rechaza. ¿Cómo llega la región?"
+    },
+    "language": "yaml",
+    "code": "name: Release\non:\n  push:\n    branches: [main]\npermissions:\n  contents: read\njobs:\n  deploy:\n    uses: ./.github/workflows/deploy.yml\n    env:\n      REGION: south",
+    "options": [
+      {
+        "en": "Declare an input in `deploy.yml`, and pass the value by `with`",
+        "pt-BR": "Declarar uma entrada em `deploy.yml` e passar o valor por `with`",
+        "es": "Declarar una entrada en `deploy.yml` y pasar el valor por `with`"
+      },
+      {
+        "en": "Move `env` to the top of the caller, where every job can read it",
+        "pt-BR": "Levar `env` para o topo do arquivo, onde todo job pode lê-lo",
+        "es": "Mover `env` al principio del archivo, donde todo job puede leerlo"
+      },
+      {
+        "en": "Save the region as a secret, and add `secrets: inherit` to the job",
+        "pt-BR": "Guardar a região como segredo e acrescentar `secrets: inherit` ao job",
+        "es": "Guardar la región como secreto y añadir `secrets: inherit` al job"
+      },
+      {
+        "en": "Write it in `GITHUB_ENV` in a first job, and add `needs` to this one",
+        "pt-BR": "Gravá-la em `GITHUB_ENV` em um primeiro job e acrescentar `needs` a este",
+        "es": "Escribirla en `GITHUB_ENV` en un primer job y añadir `needs` a este"
+      }
+    ],
+    "answer": "A",
+    "explanation": {
+      "en": "A job with `uses` takes only a few keys, and `env` is not one of them. Moving `env` to the top of the caller makes the file valid, and that is worse: the variable does not cross to the called workflow, which receives an empty text without any error. A declared input is the contract between the two files, and with `required` a missing value stops the run. `secrets: inherit` would give every secret of the repository in order to pass a word that is not secret.",
+      "pt-BR": "Um job com `uses` aceita poucas chaves, e `env` não é uma delas. Levar `env` para o topo do arquivo que chama torna o arquivo válido, e isso é pior: a variável não atravessa para o workflow chamado, que recebe um texto vazio sem nenhum erro. Uma entrada declarada é o contrato entre os dois arquivos, e com `required` um valor ausente impede a execução. `secrets: inherit` daria todos os segredos do repositório para passar uma palavra que não é secreta.",
+      "es": "Un job con `uses` acepta pocas claves, y `env` no es una de ellas. Mover `env` al principio del archivo que llama hace válido el archivo, y eso es peor: la variable no cruza al workflow llamado, que recibe un texto vacío sin ningún error. Una entrada declarada es el contrato entre los dos archivos, y con `required` un valor ausente impide la ejecución. `secrets: inherit` daría todos los secretos del repositorio para pasar una palabra que no es secreta."
+    },
+    "check": {
+      "problems": [
+        "job deploy: this key does not work together with uses: env"
+      ]
+    }
+  },
+  {
+    "id": "quiz-senior-11",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m08.usage-and-cost",
+      "m03.a-faster-pipeline"
+    ],
+    "type": "text",
+    "prompt": {
+      "en": "Eight small checks run in eight jobs of a private repository. Each job takes 15 seconds to prepare and 5 seconds to check. You join them in one job, which prepares once and runs the eight checks in sequence. If each job is rounded up to a whole minute, how many minutes less does each run cost? Write only the number.",
+      "pt-BR": "Oito verificações pequenas são feitas em oito jobs de um repositório privado. Cada job leva 15 segundos para preparar e 5 segundos para verificar. Você junta tudo em um job, que prepara uma vez e faz as oito verificações em sequência. Se cada job é arredondado para cima até um minuto inteiro, quantos minutos a menos cada execução custa? Escreva só o número.",
+      "es": "Ocho comprobaciones pequeñas se hacen en ocho jobs de un repositorio privado. Cada job tarda 15 segundos en preparar y 5 segundos en comprobar. Juntas todo en un job, que prepara una vez y hace las ocho comprobaciones en secuencia. Si cada job se redondea hacia arriba a un minuto entero, ¿cuántos minutos menos cuesta cada ejecución? Escribe solo el número."
+    },
+    "answer": "7",
+    "explanation": {
+      "en": "Eight jobs of 20 seconds become eight whole minutes. The single job takes 15 seconds plus eight times 5, which is 55 seconds, so it costs one minute. The saving has a price: people wait 55 seconds and not 20, and the first failure stops the next checks unless you give them a condition. For checks this small, that is usually a good exchange. For long ones, it is not.",
+      "pt-BR": "Oito jobs de 20 segundos viram oito minutos inteiros. O job único leva 15 segundos mais oito vezes 5, que são 55 segundos, então custa um minuto. A economia tem um preço: as pessoas esperam 55 segundos e não 20, e a primeira falha impede as verificações seguintes, a não ser que você dê uma condição a elas. Para verificações tão pequenas, costuma ser uma boa troca. Para as longas, não.",
+      "es": "Ocho jobs de 20 segundos se vuelven ocho minutos enteros. El job único tarda 15 segundos más ocho veces 5, que son 55 segundos, así que cuesta un minuto. El ahorro tiene un precio: la gente espera 55 segundos y no 20, y el primer fallo impide las comprobaciones siguientes, salvo que les des una condición. Para comprobaciones tan pequeñas suele ser un buen intercambio. Para las largas, no."
+    },
+    "check": {
+      "run": "python",
+      "output": [
+        "7"
+      ],
+      "code": "from math import ceil\napart = 8 * ceil((15 + 5) / 60)\ntogether = ceil((15 + 8 * 5) / 60)\nprint(apart - together)"
+    }
+  },
+  {
+    "id": "quiz-senior-12",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m08.keeping-a-pipeline-alive"
+    ],
+    "type": "choice",
+    "prompt": {
+      "en": "A weekly security check, started by `schedule`, stopped months ago and nobody noticed. It has already been turned on again. What makes the next silence visible?",
+      "pt-BR": "Uma verificação semanal de segurança, iniciada por `schedule`, parou há meses e ninguém percebeu. Ela já foi ligada de novo. O que torna visível o próximo silêncio?",
+      "es": "Una comprobación semanal de seguridad, iniciada por `schedule`, se detuvo hace meses y nadie lo notó. Ya se activó de nuevo. ¿Qué hace visible el próximo silencio?"
+    },
+    "options": [
+      {
+        "en": "A last step with `if: failure()` that sends a message to the whole team",
+        "pt-BR": "Uma última etapa com `if: failure()` que envia uma mensagem a toda a equipe",
+        "es": "Un último paso con `if: failure()` que envía un mensaje a todo el equipo"
+      },
+      {
+        "en": "A shorter interval, every day, so that a lost run is soon replaced",
+        "pt-BR": "Um intervalo menor, todo dia, para uma execução perdida ser logo substituída",
+        "es": "Un intervalo menor, cada día, para que una ejecución perdida se reemplace pronto"
+      },
+      {
+        "en": "A summary in each run with the number and the date of the checks made",
+        "pt-BR": "Um resumo em cada execução com o número e a data das verificações feitas",
+        "es": "Un resumen en cada ejecución con el número y la fecha de las comprobaciones"
+      },
+      {
+        "en": "A named owner, or an outside monitor, that looks at the date of the last run",
+        "pt-BR": "Uma pessoa responsável, ou um monitor externo, que olha a data da última execução",
+        "es": "Una persona responsable, o un monitor externo, que mira la fecha de la última ejecución"
+      }
+    ],
+    "answer": "D",
+    "explanation": {
+      "en": "A workflow that does not start cannot say that it did not start. A step with `failure()`, a summary and a shorter interval all live inside the thing that stopped. The signal must come from outside: something or someone who expects a result by a date and complains when it does not come. A named person with a day in the calendar is enough for a small team, and an external monitor does the same work without depending on memory.",
+      "pt-BR": "Um workflow que não começa não consegue dizer que não começou. Uma etapa com `failure()`, um resumo e um intervalo menor vivem dentro daquilo que parou. O sinal precisa vir de fora: algo ou alguém que espera um resultado até uma data e reclama quando ele não chega. Uma pessoa com nome e um dia no calendário bastam para uma equipe pequena, e um monitor externo faz o mesmo trabalho sem depender da memória.",
+      "es": "Un workflow que no empieza no puede decir que no empezó. Un paso con `failure()`, un resumen y un intervalo menor viven dentro de lo que se detuvo. La señal debe venir de fuera: algo o alguien que espera un resultado para una fecha y reclama cuando no llega. Una persona con nombre y un día en el calendario bastan para un equipo pequeño, y un monitor externo hace el mismo trabajo sin depender de la memoria."
+    }
+  }
+]

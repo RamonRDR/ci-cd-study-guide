@@ -1,0 +1,96 @@
+{
+  "file": "short-tag.yml",
+  "triggers": [
+    "release"
+  ],
+  "permissions": {
+    "contents": "read",
+    "packages": "write"
+  },
+  "commands": [
+    "python3 tools/check_release.py \"$TAG\""
+  ],
+  "values": {
+    "on.release.types": [
+      "published"
+    ],
+    "permissions": {
+      "contents": "read"
+    },
+    "concurrency.cancel-in-progress": "false",
+    "jobs.tag.needs": "version",
+    "jobs.tag.if": "${{ !github.event.release.prerelease }}",
+    "jobs.tag.permissions": {
+      "packages": "write"
+    },
+    "jobs.tag.steps.1.run": "docker buildx imagetools create --prefer-index=false --tag \"$IMAGE:$SHORT\" \"$IMAGE:$GITHUB_SHA\""
+  },
+  "expressions": {
+    "github.event.release.tag_name": "v0.2.0"
+  },
+  "notRun": {
+    "tag": "needs an image in the registry of GitHub"
+  },
+  "startErrors": [
+    "permission not needed: contents: write",
+    "job version, step 2: text from outside inside the command: github.event.release.tag_name",
+    "missing command: python3 tools/check_release.py \"$TAG\"",
+    "on.release.types: expected [\"published\"], found [\"created\"]",
+    "permissions: expected {\"contents\": \"read\"}, found {\"contents\": \"write\", \"packages\": \"write\"}",
+    "concurrency.cancel-in-progress: expected false, found true",
+    "jobs.tag.if: expected ${{ !github.event.release.prerelease }}, found github.event.release.prerelease == 'false'",
+    "jobs.tag.permissions: expected {\"packages\": \"write\"}, found (nothing)",
+    "jobs.tag.steps.1.run: expected docker buildx imagetools create --prefer-index=false --tag \"$IMAGE:$SHORT\" \"$IMAGE:$GITHUB_SHA\", found echo \"$TOKEN\" | docker login ghcr.io --username \"$GITHUB_ACTOR\" --password-stdin"
+  ],
+  "defects": [
+    {
+      "name": "the draft never starts this event",
+      "find": "types: [published]",
+      "replace": "types: [created]",
+      "errors": [
+        "on.release.types: expected [\"published\"], found [\"created\"]"
+      ]
+    },
+    {
+      "name": "the name of the tag inside the command",
+      "find": "check_release.py \"$TAG\"",
+      "replace": "check_release.py \"${{ github.event.release.tag_name }}\"",
+      "errors": [
+        "job version, step 2: text from outside inside the command: github.event.release.tag_name",
+        "missing command: python3 tools/check_release.py \"$TAG\""
+      ]
+    },
+    {
+      "name": "a boolean compared with a text",
+      "find": "if: ${{ !github.event.release.prerelease }}",
+      "replace": "if: github.event.release.prerelease == 'false'",
+      "errors": [
+        "jobs.tag.if: expected ${{ !github.event.release.prerelease }}, found github.event.release.prerelease == 'false'"
+      ]
+    },
+    {
+      "name": "every job can write packages",
+      "find": "permissions:\n  contents: read\n",
+      "replace": "permissions:\n  contents: read\n  packages: write\n",
+      "errors": [
+        "permissions: expected {\"contents\": \"read\"}, found {\"contents\": \"read\", \"packages\": \"write\"}"
+      ]
+    },
+    {
+      "name": "another image with the same name",
+      "find": "docker buildx imagetools create --prefer-index=false --tag \"$IMAGE:$SHORT\" \"$IMAGE:$GITHUB_SHA\"",
+      "replace": "docker build --tag \"$IMAGE:$SHORT\" --push .",
+      "errors": [
+        "jobs.tag.steps.1.run: expected docker buildx imagetools create --prefer-index=false --tag \"$IMAGE:$SHORT\" \"$IMAGE:$GITHUB_SHA\", found docker build --tag \"$IMAGE:$SHORT\" --push ."
+      ]
+    },
+    {
+      "name": "a tag can be cut halfway",
+      "find": "cancel-in-progress: false",
+      "replace": "cancel-in-progress: true",
+      "errors": [
+        "concurrency.cancel-in-progress: expected false, found true"
+      ]
+    }
+  ]
+}

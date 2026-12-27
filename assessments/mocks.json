@@ -1,0 +1,699 @@
+[
+  {
+    "id": "mock-junior",
+    "seniority": "junior",
+    "difficulty": "foundational",
+    "lessons": [
+      "m00.why-automate",
+      "m00.a-failing-check",
+      "m01.reviewing-a-workflow",
+      "m02.job-dependencies",
+      "m03.installing-dependencies",
+      "m05.sharing-artifacts"
+    ],
+    "minutes": 30,
+    "context": {
+      "en": "You apply for a junior backend position in a small team that maintains a stock API in Python. The code is on GitHub, and GitHub Actions runs the tests. Nobody expects you to know every key by heart. The interviewer wants to hear how you think, how you use evidence, and what you do when you do not know. The names and the situations are fictional.",
+      "pt-BR": "Você se candidata a uma vaga junior de backend em uma equipe pequena que mantém uma API de estoque em Python. O código está no GitHub, e o GitHub Actions executa os testes. Ninguém espera que você saiba cada chave de cor. Quem entrevista quer ouvir como você pensa, como usa evidências e o que faz quando não sabe. Os nomes e as situações são fictícios.",
+      "es": "Te postulas a un puesto junior de backend en un equipo pequeño que mantiene una API de stock en Python. El código está en GitHub, y GitHub Actions ejecuta las pruebas. Nadie espera que sepas cada clave de memoria. Quien entrevista quiere oír cómo piensas, cómo usas la evidencia y qué haces cuando no sabes. Los nombres y las situaciones son ficticios."
+    },
+    "stages": [
+      {
+        "title": {
+          "en": "A pipeline that you know",
+          "pt-BR": "Um pipeline que você conhece",
+          "es": "Un pipeline que conoces"
+        },
+        "minutes": 5,
+        "prompt": {
+          "en": "Tell me about a pipeline that you wrote or studied. What starts it, what does it do, and what does a green result not tell you?",
+          "pt-BR": "Fale de um pipeline que você escreveu ou estudou. O que o inicia, o que ele faz e o que um resultado verde não diz?",
+          "es": "Háblame de un pipeline que escribiste o estudiaste. ¿Qué lo inicia, qué hace y qué no te dice un resultado verde?"
+        },
+        "answer": {
+          "en": "I will use my practice repository, which has a small stock API. The workflow starts when someone opens or updates a pull request, and again when a change enters `main`. It has separate jobs for the style, the unit tests and the tests with a real PostgreSQL. A last job, `result`, joins the three, and the branch rule requires it.\n\nI chose the pull request as the first event because I want the answer before the merge, not after. Each job starts on a clean machine, so if I forget to commit a file, the pipeline finds it.\n\nGreen tells me that the commands ended with code 0. It does not tell me that the program is correct. If nobody wrote a test for a large delivery, the pipeline will not ask that question. I also look at the number of tests that ran, because a filter in the command can leave some out. I practiced this alone, so I have not yet seen it with a large team, and I would like to learn how you do it.",
+          "pt-BR": "Vou usar meu repositório de prática, que tem uma pequena API de estoque. O workflow começa quando alguém abre ou atualiza um pull request, e de novo quando uma mudança entra em `main`. Ele tem jobs separados para o estilo, os testes de unidade e os testes com um PostgreSQL de verdade. Um último job, `result`, junta os três, e a regra da branch o exige.\n\nEscolhi o pull request como primeiro evento porque quero a resposta antes do merge, não depois. Cada job começa em uma máquina limpa, então, se eu esquecer de fazer o commit de um arquivo, o pipeline descobre.\n\nO verde me diz que os comandos terminaram com código 0. Não me diz que o programa está correto. Se ninguém escreveu um teste para uma entrega grande, o pipeline não vai fazer essa pergunta. Também olho o número de testes que rodaram, porque um filtro no comando pode deixar alguns de fora. Pratiquei isso sem uma equipe, então ainda não vi como funciona em um grupo grande, e gostaria de aprender como vocês fazem.",
+          "es": "Voy a usar mi repositorio de práctica, que tiene una pequeña API de stock. El workflow empieza cuando alguien abre o actualiza un pull request, y otra vez cuando un cambio entra en `main`. Tiene jobs separados para el estilo, las pruebas unitarias y las pruebas con un PostgreSQL real. Un último job, `result`, une los tres, y la regla de la rama lo exige.\n\nElegí el pull request como primer evento porque quiero la respuesta antes del merge, no después. Cada job empieza en una máquina limpia, así que, si olvido hacer commit de un archivo, el pipeline lo descubre.\n\nEl verde me dice que los comandos terminaron con código 0. No me dice que el programa sea correcto. Si nadie escribió una prueba para una entrega grande, el pipeline no hará esa pregunta. También miro el número de pruebas que se ejecutaron, porque un filtro en el comando puede dejar algunas fuera. Practiqué esto sin un equipo, así que todavía no vi cómo funciona en un grupo grande, y me gustaría aprender cómo lo hacen ustedes."
+        },
+        "rubric": [
+          {
+            "en": "Names the event and why it comes before the merge",
+            "pt-BR": "Diz qual é o evento e por que ele vem antes do merge",
+            "es": "Dice cuál es el evento y por qué viene antes del merge"
+          },
+          {
+            "en": "Describes the jobs by what they protect, not only by their names",
+            "pt-BR": "Descreve os jobs pelo que protegem, não só pelos nomes",
+            "es": "Describe los jobs por lo que protegen, no solo por sus nombres"
+          },
+          {
+            "en": "Explains that green means exit code 0, and gives one thing that it does not prove",
+            "pt-BR": "Explica que verde significa código de saída 0 e dá um exemplo do que ele não prova",
+            "es": "Explica que verde significa código de salida 0 y da un ejemplo de lo que no prueba"
+          },
+          {
+            "en": "Is honest about the size of the experience",
+            "pt-BR": "É honesto sobre o tamanho da experiência",
+            "es": "Es honesto sobre el tamaño de la experiencia"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Walk me through a workflow",
+          "pt-BR": "Explique um workflow em revisão",
+          "es": "Explica un workflow en revisión"
+        },
+        "minutes": 10,
+        "prompt": {
+          "en": "This file arrives in a pull request. The author says: \"It builds the package once, and a second job proves that it starts.\" Without an argument, `tools/package.py` writes in the folder `dist`. First explain in your words what the file does, then tell me what you would comment. Think aloud.",
+          "pt-BR": "Este arquivo chega em um pull request. Quem o escreveu diz: \"Ele constrói o pacote uma vez, e um segundo job prova que ele inicia.\" Sem argumento, `tools/package.py` grava na pasta `dist`. Primeiro explique com suas palavras o que o arquivo faz, depois diga o que você comentaria. Pense em voz alta.",
+          "es": "Este archivo llega en un pull request. Quien lo escribió dice: \"Construye el paquete una vez, y un segundo job prueba que inicia.\" Sin argumento, `tools/package.py` escribe en la carpeta `dist`. Primero explica con tus palabras qué hace el archivo, después dime qué comentarías. Piensa en voz alta."
+        },
+        "language": "yaml",
+        "code": "# For the interview: this file has problems on purpose.\nname: Package\non:\n  push:\n    branches: [main]\npermissions:\n  contents: read\njobs:\n  package:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0\n        with:\n          python-version: \"3.12\"\n      - name: Build the package\n        run: python tools/package.py\n      - name: Keep the package\n        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2\n        with:\n          name: stockline\n          path: build\n  smoke:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2\n        with:\n          name: stockline\n          path: dist\n      - name: Start the package\n        run: python dist/stockline.pyz --version",
+        "answer": {
+          "en": "I read it from the outside in. It starts only with a push to `main`, the general permission is to read, both jobs have a time limit and the actions are fixed by a full commit. Those last three are good.\n\nThen I follow the package. `tools/package.py` writes in `dist`, but the upload takes `build`. That folder does not exist. By default the action only gives a warning, so `package` would be green and nothing would be kept. This is my first comment: change the path to `dist` and add `if-no-files-found: error`, so that a missing package becomes red.\n\nMy second comment is about the order. `smoke` has no `needs`, so both jobs start together, and it looks for an artifact that does not exist yet. It needs `needs: package`. Even with a correct path, it would fail or depend on luck.\n\nThird, this runs after the merge. I would add `pull_request`, so that we know before. And `smoke` uses the Python of the image, while `package` uses 3.12. I would ask if that is on purpose, because the answer decides whether it is a problem.\n\nThe first two must change before the merge. For the others I would leave a question or a suggestion. And I would try the build once on my machine before writing, to see the folder with my own eyes.",
+          "pt-BR": "Leio de fora para dentro. Ele começa só com um push em `main`, a permissão geral é de leitura, os dois jobs têm limite de tempo e as actions estão fixadas por um commit completo. Essas três últimas coisas são boas.\n\nDepois sigo o pacote. `tools/package.py` grava em `dist`, mas o envio pega `build`. Essa pasta não existe. Por padrão a action só dá um aviso, então `package` ficaria verde e nada seria guardado. Este é meu primeiro comentário: trocar o caminho por `dist` e acrescentar `if-no-files-found: error`, para um pacote ausente ficar vermelho.\n\nMeu segundo comentário é sobre a ordem. `smoke` não tem `needs`, então os dois jobs começam juntos, e ele procura um artefato que ainda não existe. Falta `needs: package`. Mesmo com o caminho certo, ele falharia ou dependeria da sorte.\n\nTerceiro, isso roda depois do merge. Eu acrescentaria `pull_request`, para sabermos antes. E `smoke` usa o Python da imagem, enquanto `package` usa 3.12. Eu perguntaria se é de propósito, porque a resposta decide se isso é um problema.\n\nOs dois primeiros precisam mudar antes do merge. Nos outros eu deixaria uma pergunta ou uma sugestão. E faria a construção uma vez na minha máquina antes de escrever, para ver a pasta com meus próprios olhos.",
+          "es": "Lo leo de afuera hacia adentro. Empieza solo con un push a `main`, el permiso general es de lectura, los dos jobs tienen límite de tiempo y las actions están fijadas por un commit completo. Esas tres últimas cosas son buenas.\n\nDespués sigo el paquete. `tools/package.py` escribe en `dist`, pero el envío toma `build`. Esa carpeta no existe. De forma predeterminada la action solo da una advertencia, así que `package` quedaría verde y no se guardaría nada. Este es mi primer comentario: cambiar la ruta a `dist` y añadir `if-no-files-found: error`, para que un paquete ausente quede rojo.\n\nMi segundo comentario es sobre el orden. `smoke` no tiene `needs`, así que los dos jobs empiezan juntos, y busca un artefacto que todavía no existe. Falta `needs: package`. Incluso con la ruta correcta, fallaría o dependería de la suerte.\n\nTercero, esto se ejecuta después del merge. Yo añadiría `pull_request`, para saberlo antes. Y `smoke` usa el Python de la imagen, mientras `package` usa 3.12. Preguntaría si es a propósito, porque la respuesta decide si es un problema.\n\nLos dos primeros deben cambiar antes del merge. En los otros dejaría una pregunta o una sugerencia. Y haría la construcción una vez en mi máquina antes de escribir, para ver la carpeta con mis propios ojos."
+        },
+        "rubric": [
+          {
+            "en": "Explains the purpose of the file before looking for errors",
+            "pt-BR": "Explica o objetivo do arquivo antes de procurar erros",
+            "es": "Explica el objetivo del archivo antes de buscar errores"
+          },
+          {
+            "en": "Finds that the upload takes a folder that nobody writes, and that the job stays green",
+            "pt-BR": "Percebe que o envio pega uma pasta que ninguém grava e que o job fica verde",
+            "es": "Nota que el envío toma una carpeta que nadie escribe y que el job queda verde"
+          },
+          {
+            "en": "Finds the missing `needs` and says what happens without it",
+            "pt-BR": "Percebe que falta `needs` e diz o que acontece sem ele",
+            "es": "Nota que falta `needs` y dice qué pasa sin él"
+          },
+          {
+            "en": "Notices that nothing runs before the merge",
+            "pt-BR": "Nota que nada roda antes do merge",
+            "es": "Nota que nada se ejecuta antes del merge"
+          },
+          {
+            "en": "Separates what blocks the merge from what is a suggestion",
+            "pt-BR": "Separa o que impede o merge do que é sugestão",
+            "es": "Separa lo que impide el merge de lo que es sugerencia"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "A red pull request",
+          "pt-BR": "Um pull request vermelho",
+          "es": "Un pull request en rojo"
+        },
+        "minutes": 7,
+        "prompt": {
+          "en": "You added a call to another service in `app/server.py`. On your laptop, every test passes. In the pull request, the job is red with the log below, which is shortened. The project normally runs 9 tests. What happened, and what do you do next?",
+          "pt-BR": "Você acrescentou uma chamada a outro serviço em `app/server.py`. No seu notebook, todos os testes passam. No pull request, o job está vermelho com o log abaixo, que está encurtado. O projeto normalmente executa 9 testes. O que aconteceu, e o que você faz em seguida?",
+          "es": "Añadiste una llamada a otro servicio en `app/server.py`. En tu portátil, todas las pruebas pasan. En el pull request, el job está rojo con el log de abajo, que está acortado. El proyecto normalmente ejecuta 9 pruebas. ¿Qué pasó, y qué haces después?"
+        },
+        "language": "text",
+        "code": "ERROR: test_server (unittest.loader._FailedTest.test_server)\nImportError: Failed to import test module: test_server\n    from app.server import main, make_server\n    import requests\nModuleNotFoundError: No module named 'requests'\nRan 7 tests in 0.072s\nFAILED (errors=1)",
+        "answer": {
+          "en": "The first real error is `No module named 'requests'`. The test file could not even be loaded, so this is not a wrong result of a test. The number confirms it: 7 and not 9. The tests of the server were replaced by one loading error, and the others passed.\n\nIt works on my laptop because `requests` is installed there, probably from another project. The runner starts empty and has only what the repository asks for. So the pipeline is right, and my change is incomplete.\n\nTo prove it, I would create a new virtual environment, without that package, and run the same command. I expect the same message.\n\nThen there are two ways. Stockline has no libraries for its normal use, so I would first ask if one call is worth the first dependency, because `urllib.request` of Python can do it. If the team wants the library, I add it to the short list of requirements, generate the complete list with versions and hashes, and install from that list in the job. What I would not do is put `pip install requests` directly in the workflow, without a version: the pipeline would be green and the next person would have the same problem. After the commit, I check that the new run belongs to it and that the 9 tests ran, plus the new ones.",
+          "pt-BR": "O primeiro erro de verdade é `No module named 'requests'`. O arquivo de teste nem pôde ser carregado, então isso não é um resultado errado de um teste. O número confirma: 7 e não 9. Os testes do servidor foram trocados por um erro de carregamento, e os outros passaram.\n\nFunciona no meu notebook porque `requests` está instalado lá, provavelmente por outro projeto. O runner começa vazio e só tem o que o repositório pede. Então o pipeline está certo, e minha mudança está incompleta.\n\nPara provar, eu criaria um ambiente virtual novo, sem esse pacote, e executaria o mesmo comando. Espero a mesma mensagem.\n\nDepois há dois caminhos. O Stockline não tem bibliotecas no uso normal, então eu perguntaria primeiro se uma chamada vale a primeira dependência, porque `urllib.request` do Python consegue fazer isso. Se a equipe quiser a biblioteca, eu a acrescento à lista curta de requisitos, gero a lista completa com versões e hashes e instalo dessa lista no job. O que eu não faria é pôr `pip install requests` direto no workflow, sem versão: o pipeline ficaria verde e a próxima pessoa teria o mesmo problema. Depois do commit, confiro se a nova execução é dele e se os 9 testes rodaram, mais os novos.",
+          "es": "El primer error real es `No module named 'requests'`. El archivo de prueba ni siquiera se pudo cargar, así que esto no es un resultado incorrecto de una prueba. El número lo confirma: 7 y no 9. Las pruebas del servidor fueron reemplazadas por un error de carga, y las demás pasaron.\n\nFunciona en mi portátil porque `requests` está instalado ahí, probablemente por otro proyecto. El runner empieza vacío y solo tiene lo que pide el repositorio. Entonces el pipeline tiene razón, y mi cambio está incompleto.\n\nPara probarlo, crearía un entorno virtual nuevo, sin ese paquete, y ejecutaría el mismo comando. Espero el mismo mensaje.\n\nDespués hay dos caminos. Stockline no tiene bibliotecas en su uso normal, así que primero preguntaría si una llamada vale la primera dependencia, porque `urllib.request` de Python puede hacerlo. Si el equipo quiere la biblioteca, la añado a la lista corta de requisitos, genero la lista completa con versiones y hashes e instalo desde esa lista en el job. Lo que no haría es poner `pip install requests` directo en el workflow, sin versión: el pipeline quedaría verde y la próxima persona tendría el mismo problema. Después del commit, compruebo que la nueva ejecución es la suya y que las 9 pruebas se ejecutaron, más las nuevas."
+        },
+        "rubric": [
+          {
+            "en": "Points to the exact line and says that a file was not loaded",
+            "pt-BR": "Aponta a linha exata e diz que um arquivo não foi carregado",
+            "es": "Señala la línea exacta y dice que un archivo no se cargó"
+          },
+          {
+            "en": "Uses the number of tests as evidence",
+            "pt-BR": "Usa o número de testes como evidência",
+            "es": "Usa el número de pruebas como evidencia"
+          },
+          {
+            "en": "Explains the difference between the laptop and the clean machine, and how to prove it",
+            "pt-BR": "Explica a diferença entre o notebook e a máquina limpa, e como provar",
+            "es": "Explica la diferencia entre el portátil y la máquina limpia, y cómo probarlo"
+          },
+          {
+            "en": "Repairs the list of dependencies, with versions, and not only the workflow",
+            "pt-BR": "Conserta a lista de dependências, com versões, e não só o workflow",
+            "es": "Repara la lista de dependencias, con versiones, y no solo el workflow"
+          },
+          {
+            "en": "Does not propose to run the job again or to skip the test",
+            "pt-BR": "Não propõe executar o job de novo nem pular o teste",
+            "es": "No propone ejecutar el job de nuevo ni omitir la prueba"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Friday afternoon",
+          "pt-BR": "Sexta-feira à tarde",
+          "es": "Viernes por la tarde"
+        },
+        "minutes": 8,
+        "prompt": {
+          "en": "It is Friday at 17:30. A check of your pull request is red, and a more experienced person says: \"Add `|| true` to that command, we need to join this today. We fix it on Monday.\" What do you answer? And if the person insists?",
+          "pt-BR": "É sexta-feira, 17:30. Uma verificação do seu pull request está vermelha, e alguém com mais experiência diz: \"Ponha `|| true` nesse comando, precisamos juntar isso hoje. Consertamos na segunda.\" O que você responde? E se a pessoa insistir?",
+          "es": "Es viernes, 17:30. Una comprobación de tu pull request está roja, y alguien con más experiencia dice: \"Añade `|| true` a ese comando, necesitamos integrar esto hoy. Lo arreglamos el lunes.\" ¿Qué respondes? ¿Y si la persona insiste?"
+        },
+        "answer": {
+          "en": "First I would find out what is red, because the answer depends on that, and it takes two minutes. I would say: \"Give me a moment to read the first error, and I will come back with options.\"\n\nIf a test found an error in my change, joining it puts the error in `main` just before the weekend. I would propose to leave this part out, or to join on Monday. If the check fails for a reason that is not mine, for example a server that does not answer, one new run is fair, and I write down that it happened.\n\nI would explain why I do not want `|| true`. It does not skip this failure only. It makes the command always end well, for everybody, and on Monday nothing will be red to remind us. If the business really cannot wait, there are better ways: join a smaller change, or remove the check from the rule for a defined time, with an issue, an owner and a date, decided by who is responsible for the repository. That leaves a trace.\n\nIf the person insists, I do not fight and I do not hide it either. I say that I am not comfortable making that decision alone, I ask the person responsible, and I write the risk in the pull request. Maybe I am missing some context, so I also ask what happens if this waits until Monday.",
+          "pt-BR": "Primeiro eu descobriria o que está vermelho, porque a resposta depende disso e leva dois minutos. Eu diria: \"Me dê um momento para ler o primeiro erro, e volto com opções.\"\n\nSe um teste achou um erro na minha mudança, juntar agora põe o erro em `main` logo antes do fim de semana. Eu proporia deixar essa parte de fora ou juntar na segunda. Se a verificação falha por uma razão que não é minha, por exemplo um servidor que não responde, uma nova execução é justa, e eu anoto que isso aconteceu.\n\nEu explicaria por que não quero `|| true`. Ele não pula só esta falha. Ele faz o comando sempre terminar bem, para todo mundo, e na segunda nada estará vermelho para nos lembrar. Se o negócio realmente não pode esperar, há caminhos melhores: juntar uma mudança menor, ou tirar a verificação da regra por um tempo definido, com uma issue, uma pessoa responsável e uma data, por decisão de quem responde pelo repositório. Isso deixa um rastro.\n\nSe a pessoa insistir, eu não brigo e também não escondo. Digo que não me sinto à vontade para tomar essa decisão sem mais ninguém, pergunto a quem é responsável e escrevo o risco no pull request. Talvez me falte algum contexto, então também pergunto o que acontece se isso esperar até segunda.",
+          "es": "Primero averiguaría qué está rojo, porque la respuesta depende de eso y toma dos minutos. Diría: \"Dame un momento para leer el primer error, y vuelvo con opciones.\"\n\nSi una prueba encontró un error en mi cambio, integrarlo ahora pone el error en `main` justo antes del fin de semana. Propondría dejar esa parte fuera o integrar el lunes. Si la comprobación falla por una razón que no es mía, por ejemplo un servidor que no responde, una nueva ejecución es justa, y anoto que ocurrió.\n\nExplicaría por qué no quiero `|| true`. No omite solo este fallo. Hace que el comando siempre termine bien, para todo el mundo, y el lunes nada estará rojo para recordárnoslo. Si el negocio de verdad no puede esperar, hay caminos mejores: integrar un cambio menor, o quitar la comprobación de la regla por un tiempo definido, con una issue, una persona responsable y una fecha, por decisión de quien responde por el repositorio. Eso deja un rastro.\n\nSi la persona insiste, no peleo y tampoco lo oculto. Digo que no me siento con comodidad para tomar esa decisión sin nadie más, pregunto a quien es responsable y escribo el riesgo en el pull request. Quizá me falta algún contexto, así que también pregunto qué pasa si esto espera hasta el lunes."
+        },
+        "rubric": [
+          {
+            "en": "Reads the failure before taking a position",
+            "pt-BR": "Lê a falha antes de tomar uma posição",
+            "es": "Lee el fallo antes de tomar una posición"
+          },
+          {
+            "en": "Explains that `|| true` hides every future failure of that command",
+            "pt-BR": "Explica que `|| true` esconde toda falha futura desse comando",
+            "es": "Explica que `|| true` oculta todo fallo futuro de ese comando"
+          },
+          {
+            "en": "Offers at least one real alternative with a small scope",
+            "pt-BR": "Oferece pelo menos uma alternativa real de escopo pequeno",
+            "es": "Ofrece al menos una alternativa real de alcance pequeño"
+          },
+          {
+            "en": "Leaves a trace: an issue, an owner and a date",
+            "pt-BR": "Deixa um rastro: uma issue, uma pessoa responsável e uma data",
+            "es": "Deja un rastro: una issue, una persona responsable y una fecha"
+          },
+          {
+            "en": "Disagrees with respect and knows whom to ask",
+            "pt-BR": "Discorda com respeito e sabe a quem perguntar",
+            "es": "No está de acuerdo, pero con respeto, y sabe a quién preguntar"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mock-mid",
+    "seniority": "mid-level",
+    "difficulty": "intermediate",
+    "lessons": [
+      "m08.reading-a-failed-run",
+      "m08.works-locally-fails-in-ci",
+      "m03.a-faster-pipeline",
+      "m04.secrets",
+      "m04.script-injection",
+      "m06.repeatable-releases",
+      "m06.release-from-a-tag"
+    ],
+    "minutes": 45,
+    "context": {
+      "en": "You apply for a mid-level backend position. The team has six people and publishes a Python API every week from a tag. You would share the care of the pipeline with one more person. The interviewer brings real problems of a normal month and wants to see the order in which you work. The company, the times and the changes are invented; the test failure below was produced with a real program.",
+      "pt-BR": "Você se candidata a uma vaga mid-level de backend. A equipe tem seis pessoas e publica uma API em Python toda semana a partir de uma tag. Você dividiria o cuidado do pipeline com mais uma pessoa. Quem entrevista traz problemas de um mês normal e quer ver a ordem em que você trabalha. A empresa, os tempos e as mudanças são inventados; a falha de teste abaixo foi produzida com um programa de verdade.",
+      "es": "Te postulas a un puesto mid-level de backend. El equipo tiene seis personas y publica una API en Python cada semana a partir de una etiqueta. Compartirías el cuidado del pipeline con una persona más. Quien entrevista trae problemas de un mes normal y quiere ver el orden en que trabajas. La empresa, los tiempos y los cambios son inventados; el fallo de la prueba de abajo se produjo con un programa real."
+    },
+    "stages": [
+      {
+        "title": {
+          "en": "Red, and nobody changed the code",
+          "pt-BR": "Vermelho, e ninguém mudou o código",
+          "es": "Rojo, y nadie cambió el código"
+        },
+        "minutes": 10,
+        "prompt": {
+          "en": "A scheduled run on `main` was green on December 24 and is red on December 27. It is the same commit, the same Python and the same packages. This is the log, shortened. How do you find the cause in general, and what do you see here?",
+          "pt-BR": "Uma execução agendada em `main` estava verde em 24 de dezembro e está vermelha em 27 de dezembro. É o mesmo commit, o mesmo Python e os mesmos pacotes. Este é o log, encurtado. Como você acha a causa em geral, e o que você vê aqui?",
+          "es": "Una ejecución programada en `main` estaba verde el 24 de diciembre y está roja el 27 de diciembre. Es el mismo commit, el mismo Python y los mismos paquetes. Este es el log, acortado. ¿Cómo encuentras la causa en general, y qué ves aquí?"
+        },
+        "language": "text",
+        "code": "F.........\nFAIL: test_a_new_order_is_on_time (test_orders.OrderTests.test_a_new_order_is_on_time)\n    self.assertEqual(status(\"2026-12-24\"), \"on time\")\nAssertionError: 'late' != 'on time'\nRan 10 tests in 1.102s\nFAILED (failures=1)",
+        "answer": {
+          "en": "If the code did not change, something around it did. I open the last green run and the first red one side by side, and I compare from cheap to expensive: the commit, the image and versions in \"Set up job\", the packages that were installed, then the variables, the services outside and, at the end, time itself.\n\nYou already told me that the commit, Python and the packages are equal, so I read the failure. The test expected `on time` and received `late` for a fixed date, December 24. The machine is healthy. The only thing that moved is the calendar: the test compares a date written in the file with today. On the 24th it was still true, and since the 25th it is false.\n\nMy evidence is the date in the test and the dates of the two runs. To confirm, I would give the function a chosen day and see both results on my machine, with nothing else changed.\n\nThe repair is to stop asking the clock inside the rule. The function receives the current day as a value, and the test gives it a fixed one. Then I add the limit cases: the same day and the day after. Moving the date to 2027 would make it green and repeat this conversation in a year. Running it again would change nothing, because tomorrow is even later.\n\nIf the images had been different, I would test that suspect first, by fixing the label in a branch.",
+          "pt-BR": "Se o código não mudou, algo em volta dele mudou. Abro a última execução verde e a primeira vermelha lado a lado e comparo do barato para o caro: o commit, a imagem e as versões em \"Set up job\", os pacotes instalados, depois as variáveis, os serviços de fora e, no fim, o próprio tempo.\n\nVocê já me disse que o commit, o Python e os pacotes são iguais, então leio a falha. O teste esperava `on time` e recebeu `late` para uma data fixa, 24 de dezembro. A máquina está bem. A única coisa que andou foi o calendário: o teste compara uma data escrita no arquivo com o dia de hoje. No dia 24 ainda era verdade, e desde o dia 25 é falso.\n\nMinha evidência é a data do teste e as datas das duas execuções. Para confirmar, eu daria à função um dia escolhido e veria os dois resultados na minha máquina, sem mudar mais nada.\n\nO conserto é parar de perguntar ao relógio dentro da regra. A função recebe o dia atual como um valor, e o teste dá a ela um dia fixo. Depois acrescento os casos do limite: o mesmo dia e o dia seguinte. Levar a data para 2027 deixaria verde e repetiria esta conversa daqui a um ano. Executar de novo não mudaria nada, porque amanhã é ainda mais tarde.\n\nSe as imagens fossem diferentes, eu testaria esse suspeito primeiro, fixando o rótulo em uma branch.",
+          "es": "Si el código no cambió, algo a su alrededor cambió. Abro la última ejecución verde y la primera roja lado a lado y comparo de lo barato a lo caro: el commit, la imagen y las versiones en \"Set up job\", los paquetes instalados, después las variables, los servicios de fuera y, al final, el propio tiempo.\n\nYa me dijiste que el commit, Python y los paquetes son iguales, así que leo el fallo. La prueba esperaba `on time` y recibió `late` para una fecha fija, el 24 de diciembre. La máquina está bien. Lo único que se movió es el calendario: la prueba compara una fecha escrita en el archivo con el día de hoy. El día 24 todavía era cierto, y desde el 25 es falso.\n\nMi evidencia es la fecha de la prueba y las fechas de las dos ejecuciones. Para confirmar, le daría a la función un día elegido y vería los dos resultados en mi máquina, sin cambiar nada más.\n\nLa reparación es dejar de preguntarle al reloj dentro de la regla. La función recibe el día actual como un valor, y la prueba le da uno fijo. Después añado los casos del límite: el mismo día y el día siguiente. Llevar la fecha a 2027 lo dejaría verde y repetiría esta conversación dentro de un año. Ejecutar de nuevo no cambiaría nada, porque mañana es aún más tarde.\n\nSi las imágenes fueran distintas, probaría primero ese sospechoso, fijando la etiqueta en una rama."
+        },
+        "rubric": [
+          {
+            "en": "Compares the last green run with the first red one, in a clear order",
+            "pt-BR": "Compara a última execução verde com a primeira vermelha, em uma ordem clara",
+            "es": "Compara la última ejecución verde con la primera roja, en un orden claro"
+          },
+          {
+            "en": "Names the usual suspects: image, versions, packages, outside services and time",
+            "pt-BR": "Cita os suspeitos de sempre: imagem, versões, pacotes, serviços de fora e tempo",
+            "es": "Nombra a los sospechosos de siempre: imagen, versiones, paquetes, servicios de fuera y tiempo"
+          },
+          {
+            "en": "Finds the fixed date compared with today, and points to the evidence",
+            "pt-BR": "Acha a data fixa comparada com hoje e aponta a evidência",
+            "es": "Encuentra la fecha fija comparada con hoy y señala la evidencia"
+          },
+          {
+            "en": "Confirms the cause by changing one thing",
+            "pt-BR": "Confirma a causa mudando uma coisa só",
+            "es": "Confirma la causa cambiando una sola cosa"
+          },
+          {
+            "en": "Repairs the design, and does not only move the date",
+            "pt-BR": "Conserta o desenho, e não só muda a data",
+            "es": "Repara el diseño, y no solo mueve la fecha"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Review of a diff",
+          "pt-BR": "Revisão de um diff",
+          "es": "Revisión de un diff"
+        },
+        "minutes": 12,
+        "prompt": {
+          "en": "The release failed last week when someone ran it a second time, and this pull request \"makes it robust\". Lines with `-` leave and lines with `+` enter. In the current file, `TAG` comes from `github.ref_name` by `env`, and `smoke` runs the package that was built. All the checks are green. Review it.",
+          "pt-BR": "A release falhou na semana passada quando alguém a executou pela segunda vez, e este pull request \"a deixa robusta\". As linhas com `-` saem e as linhas com `+` entram. No arquivo atual, `TAG` vem de `github.ref_name` por `env`, e `smoke` executa o pacote que foi construído. Todas as verificações estão verdes. Faça a revisão.",
+          "es": "La release falló la semana pasada cuando alguien la ejecutó por segunda vez, y este pull request \"la hace robusta\". Las líneas con `-` salen y las líneas con `+` entran. En el archivo actual, `TAG` viene de `github.ref_name` por `env`, y `smoke` ejecuta el paquete construido. Todas las comprobaciones están verdes. Haz la revisión."
+        },
+        "language": "text",
+        "code": " permissions:\n-  contents: read\n+  contents: write\n jobs:\n   release:\n-    needs: smoke\n+    needs: package\n     runs-on: ubuntu-latest\n     timeout-minutes: 5\n-    permissions:\n-      contents: write\n     steps:\n       (download of the package, not changed)\n       - name: Create the release\n-        run: gh release create \"$TAG\" --verify-tag --draft --notes-file dist/notes.md dist/stockline.pyz\n+        run: gh release create \"${{ github.ref_name }}\" --generate-notes dist/stockline.pyz || true",
+        "answer": {
+          "en": "I start with what the change wants: a second run must not fail. That is a good aim. But the checks are green because a pull request does not run the release, so green says nothing here.\n\nThe most serious line is `|| true`. It does accept a second run, and it also accepts everything else: no permission, no network, a missing file. We would see a green release with no page. I would block the merge for this.\n\nSecond, `needs: package` in place of `smoke`. The release no longer waits for the job that starts the package, so a file that does not run can reach the users. It has no relation with the original problem.\n\nThird, `contents: write` moved to the top. Now the job that runs our code and our dependencies can write to the repository. It should go back to the job `release` only.\n\nFourth, `${{ github.ref_name }}` inside `run`. The name of a tag is text that a person chooses, and there it becomes part of the script. `\"$TAG\"` was right. And without `--draft` and `--verify-tag`, the page is public at once, and nobody reads the notes first.\n\nWhat I would propose is to solve the real case. Before acting, look at what exists for the tag. If there is nothing, create the draft. If there is a draft, send the files again with `--clobber`. If it is published, compare the files: equal is fine, different is an error, and nothing changes. I would try the three cases with a test tag in a practice repository, and I would offer to write it together, because the author found a real problem.",
+          "pt-BR": "Começo pelo que a mudança quer: uma segunda execução não deve falhar. É um bom objetivo. Mas as verificações estão verdes porque um pull request não executa a release, então o verde não diz nada aqui.\n\nA linha mais grave é `|| true`. Ela aceita mesmo uma segunda execução, e aceita também todo o resto: falta de permissão, falta de rede, um arquivo ausente. Veríamos uma release verde sem página. Por isso eu impediria o merge.\n\nSegundo, `needs: package` no lugar de `smoke`. A release não espera mais o job que inicia o pacote, então um arquivo que não funciona pode chegar aos usuários. Isso não tem relação com o problema original.\n\nTerceiro, `contents: write` foi para o topo. Agora o job que executa nosso código e nossas dependências pode escrever no repositório. Deve voltar só para o job `release`.\n\nQuarto, `${{ github.ref_name }}` dentro de `run`. O nome de uma tag é texto que uma pessoa escolhe, e ali ele vira parte do script. `\"$TAG\"` estava certo. E sem `--draft` e `--verify-tag`, a página fica pública na hora, e ninguém lê as notas antes.\n\nO que eu proporia é resolver o caso real. Antes de agir, olhar o que existe para a tag. Se não há nada, criar o rascunho. Se há um rascunho, enviar os arquivos de novo com `--clobber`. Se já foi publicada, comparar os arquivos: iguais, tudo bem; diferentes, é um erro, e nada muda. Eu testaria os três casos com uma tag de teste em um repositório de prática e me ofereceria para escrever junto, porque quem propôs a mudança achou um problema de verdade.",
+          "es": "Empiezo por lo que el cambio quiere: una segunda ejecución no debe fallar. Es un buen objetivo. Pero las comprobaciones están verdes porque un pull request no ejecuta la release, así que el verde no dice nada aquí.\n\nLa línea más grave es `|| true`. Es cierto que acepta una segunda ejecución, y también acepta todo lo demás: falta de permiso, falta de red, un archivo ausente. Veríamos una release verde sin página. Por eso yo impediría el merge.\n\nSegundo, `needs: package` en lugar de `smoke`. La release ya no espera al job que inicia el paquete, así que un archivo que no funciona puede llegar a los usuarios. Esto no tiene relación con el problema original.\n\nTercero, `contents: write` pasó al principio. Ahora el job que ejecuta nuestro código y nuestras dependencias puede escribir en el repositorio. Debe volver solo al job `release`.\n\nCuarto, `${{ github.ref_name }}` dentro de `run`. El nombre de una etiqueta es texto que elige una persona, y ahí se vuelve parte del script. `\"$TAG\"` estaba bien. Y sin `--draft` y `--verify-tag`, la página es pública al instante, y nadie lee las notas antes.\n\nLo que yo propondría es resolver el caso real. Antes de actuar, mirar qué existe para la etiqueta. Si no hay nada, crear el borrador. Si hay un borrador, enviar los archivos de nuevo con `--clobber`. Si ya está publicada, comparar los archivos: iguales, está bien; distintos, es un error, y nada cambia. Probaría los tres casos con una etiqueta de prueba en un repositorio de práctica y ofrecería escribirlo en conjunto, porque quien propuso el cambio encontró un problema real."
+        },
+        "rubric": [
+          {
+            "en": "Says that green checks do not prove a release workflow",
+            "pt-BR": "Diz que verificações verdes não provam um workflow de release",
+            "es": "Dice que las comprobaciones verdes no prueban un workflow de release"
+          },
+          {
+            "en": "Blocks `|| true` and explains which failures it hides",
+            "pt-BR": "Impede `|| true` e explica quais falhas ele esconde",
+            "es": "Impide `|| true` y explica qué fallos oculta"
+          },
+          {
+            "en": "Finds the lost dependency on `smoke` and the wider permission",
+            "pt-BR": "Acha a dependência perdida de `smoke` e a permissão mais ampla",
+            "es": "Encuentra la dependencia perdida de `smoke` y el permiso más amplio"
+          },
+          {
+            "en": "Finds the text of the tag inside the script and the missing draft",
+            "pt-BR": "Acha o texto da tag dentro do script e a falta do rascunho",
+            "es": "Encuentra el texto de la etiqueta dentro del script y la falta del borrador"
+          },
+          {
+            "en": "Proposes a repeatable release that looks at the state first",
+            "pt-BR": "Propõe uma release repetível que olha o estado primeiro",
+            "es": "Propone una release repetible que mira primero el estado"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Twenty-five minutes",
+          "pt-BR": "Vinte e cinco minutos",
+          "es": "Veinticinco minutos"
+        },
+        "minutes": 8,
+        "prompt": {
+          "en": "People complain that a pull request takes 25 minutes. This is the plan of the jobs, with the usual times. Where do you look first, and which times do you expect after your change?",
+          "pt-BR": "As pessoas reclamam que um pull request leva 25 minutos. Este é o plano dos jobs, com os tempos de sempre. Onde você olha primeiro, e quais tempos espera depois da sua mudança?",
+          "es": "La gente se queja de que un pull request tarda 25 minutos. Este es el plan de los jobs, con los tiempos habituales. ¿Dónde miras primero, y qué tiempos esperas después de tu cambio?"
+        },
+        "language": "text",
+        "code": "lint       1 min    no needs\ntest      11 min    needs lint        (4 min install, 7 min tests)\npostgres   5 min    needs test\nimage      8 min    needs postgres",
+        "answer": {
+          "en": "People wait for the longest path. Here everything is one path: 1 plus 11 plus 5 plus 8 is 25 minutes. So before I make anything faster, I ask which waits are real.\n\nThe tests use nothing from `lint`, and the tests with PostgreSQL use nothing from `test`. The image also does not need them in order to be built; it is the publication that must wait. If the four start together, the total becomes the slowest one, 11 minutes, and no check was removed. It also shows all the errors at once. The price is that a style error no longer stops the other jobs, so a bad commit uses more machine time.\n\nNow the longest path is `test`, and more than a third of it is installation, 4 of 11 minutes. I would look at the cache: maybe the key changes at every run. If the installation goes to about 1 minute, `test` takes 8, the same as the image. That number is a hope until I measure it.\n\nAfter that, both must improve to gain anything. I would ask for the slowest tests with `--durations`, because often a few of them only wait. And I would measure some runs before and after, not one. I would leave a job `result` that needs the four, so the required check stays the same, and I would not remove tests to win minutes without saying which risk we accept.",
+          "pt-BR": "As pessoas esperam pelo caminho mais longo. Aqui tudo é um caminho só: 1 mais 11 mais 5 mais 8 dá 25 minutos. Então, antes de acelerar qualquer coisa, pergunto quais esperas são reais.\n\nOs testes não usam nada de `lint`, e os testes com PostgreSQL não usam nada de `test`. A imagem também não precisa deles para ser construída; é a publicação que deve esperar. Se os quatro começam juntos, o total passa a ser o do mais lento, 11 minutos, e nenhuma verificação foi tirada. Isso também mostra todos os erros de uma vez. O preço é que um erro de estilo não impede mais os outros jobs, então um commit ruim usa mais tempo de máquina.\n\nAgora o caminho mais longo é `test`, e mais de um terço dele é instalação, 4 de 11 minutos. Eu olharia o cache: talvez a chave mude a cada execução. Se a instalação cair para cerca de 1 minuto, `test` leva 8, o mesmo que a imagem. Esse número é uma esperança até eu medir.\n\nDepois disso, os dois precisam melhorar para haver ganho. Eu pediria os testes mais lentos com `--durations`, porque muitas vezes alguns só ficam esperando. E mediria algumas execuções antes e depois, não uma. Eu deixaria um job `result` que precisa dos quatro, para a verificação obrigatória continuar a mesma, e não tiraria testes para ganhar minutos sem dizer qual risco aceitamos.",
+          "es": "La gente espera por el camino más largo. Aquí todo es un solo camino: 1 más 11 más 5 más 8 son 25 minutos. Entonces, antes de acelerar algo, pregunto qué esperas son reales.\n\nLas pruebas no usan nada de `lint`, y las pruebas con PostgreSQL no usan nada de `test`. La imagen tampoco las necesita para construirse; es la publicación la que debe esperar. Si los cuatro empiezan juntos, el total pasa a ser el del más lento, 11 minutos, y no se quitó ninguna comprobación. También muestra todos los errores de una vez. El precio es que un error de estilo ya no impide los otros jobs, así que un commit malo usa más tiempo de máquina.\n\nAhora el camino más largo es `test`, y más de un tercio es instalación, 4 de 11 minutos. Miraría la caché: quizá la clave cambia en cada ejecución. Si la instalación baja a cerca de 1 minuto, `test` tarda 8, lo mismo que la imagen. Ese número es una esperanza hasta que lo mida.\n\nDespués de eso, los dos deben mejorar para ganar algo. Pediría las pruebas más lentas con `--durations`, porque muchas veces algunas solo esperan. Y mediría varias ejecuciones antes y después, no una. Dejaría un job `result` que necesita los cuatro, para que la comprobación obligatoria siga igual, y no quitaría pruebas para ganar minutos sin decir qué riesgo aceptamos."
+        },
+        "rubric": [
+          {
+            "en": "Adds up the longest path before choosing a repair",
+            "pt-BR": "Soma o caminho mais longo antes de escolher um conserto",
+            "es": "Suma el camino más largo antes de elegir una reparación"
+          },
+          {
+            "en": "Removes the waits that no job needs, and gives the new total of 11 minutes",
+            "pt-BR": "Tira as esperas de que nenhum job precisa e dá o novo total de 11 minutos",
+            "es": "Quita las esperas que ningún job necesita y da el nuevo total de 11 minutos"
+          },
+          {
+            "en": "Looks at the installation and the cache next, and recalculates the longest path",
+            "pt-BR": "Olha em seguida a instalação e o cache e recalcula o caminho mais longo",
+            "es": "Mira después la instalación y la caché y recalcula el camino más largo"
+          },
+          {
+            "en": "Names a cost of running in parallel",
+            "pt-BR": "Cita um custo de executar em paralelo",
+            "es": "Nombra un costo de ejecutar en paralelo"
+          },
+          {
+            "en": "Measures several runs and removes no check in silence",
+            "pt-BR": "Mede várias execuções e não tira nenhuma verificação em silêncio",
+            "es": "Mide varias ejecuciones y no quita ninguna comprobación en silencio"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "A secret in a log",
+          "pt-BR": "Um segredo em um log",
+          "es": "Un secreto en un log"
+        },
+        "minutes": 9,
+        "prompt": {
+          "en": "A message arrives: the password of the warehouse system is readable in the log of yesterday's run. The repository is public. The step wrote it in base64 \"to debug\", so GitHub did not hide it. You are the only person available. What do you do, minute by minute, and what do you change afterwards?",
+          "pt-BR": "Chega uma mensagem: a senha do sistema do armazém está legível no log da execução de ontem. O repositório é público. A etapa a escreveu em base64 \"para depurar\", então o GitHub não a escondeu. Você é a única pessoa disponível. O que você faz, minuto a minuto, e o que muda depois?",
+          "es": "Llega un mensaje: la contraseña del sistema del almacén se puede leer en el log de la ejecución de ayer. El repositorio es público. El paso la escribió en base64 \"para depurar\", así que GitHub no la ocultó. Eres la única persona disponible. ¿Qué haces, minuto a minuto, y qué cambias después?"
+        },
+        "answer": {
+          "en": "I treat the password as known by strangers from yesterday on. Base64 is a way of writing, not protection.\n\nFirst, I make it useless: I create a new password in the warehouse system and disable the old one. If I do not have that access, I call the person who has it, now. Deleting the log comes second, because copies may already exist. If changing it stops something in production, I say that aloud, and we choose a short stop over an open door. Then I save the new value as the secret and see one normal run work.\n\nSecond, I reduce what is still visible. I note the address and the time of the run, for the investigation, and I delete its log. I look for other runs of the same step, because it may have printed the value more than once.\n\nThird, I ask if it was used: the access records of the warehouse from that hour until the change, and what that account could do. I write it with times and tell the responsible person, also if I find nothing.\n\nAfterwards I repair the cause. The debug line goes away, only the step that needs the secret receives it, and it is an environment secret if only production uses it. To verify that a secret arrived, a step can say \"present\" and never show it. A narrower account limits the next accident, and where the system accepts it, a short access by OIDC leaves no password to leak. I would tell the story to the team without blaming anyone: the lesson is that hiding by GitHub works for the exact text, not for its copies.",
+          "pt-BR": "Trato a senha como conhecida por estranhos desde ontem. Base64 é uma forma de escrever, não uma proteção.\n\nPrimeiro, eu a torno inútil: crio uma senha nova no sistema do armazém e desativo a antiga. Se não tenho esse acesso, ligo agora para quem tem. Apagar o log vem depois, porque já podem existir cópias. Se a troca parar algo em produção, digo isso em voz alta, e preferimos uma parada curta a uma porta aberta. Depois salvo o valor novo como segredo e vejo uma execução normal funcionar.\n\nSegundo, reduzo o que ainda está visível. Anoto o endereço e a hora da execução, para a investigação, e apago o log dela. Procuro outras execuções da mesma etapa, porque ela pode ter mostrado o valor mais de uma vez.\n\nTerceiro, pergunto se ela foi usada: os registros de acesso do armazém daquela hora até a troca, e o que aquela conta podia fazer. Escrevo com horários e aviso a pessoa responsável, mesmo se não achar nada.\n\nDepois conserto a causa. A linha de depuração sai, só a etapa que precisa do segredo o recebe, e ele vira um segredo de ambiente se só a produção o usa. Para conferir se um segredo chegou, uma etapa pode dizer \"presente\" e nunca mostrá-lo. Uma conta mais restrita limita o próximo acidente e, onde o sistema aceita, um acesso curto por OIDC não deixa senha para vazar. Eu contaria a história à equipe sem culpar ninguém: a lição é que o GitHub esconde o texto exato, não as cópias dele.",
+          "es": "Trato la contraseña como conocida por extraños desde ayer. Base64 es una forma de escribir, no una protección.\n\nPrimero, la vuelvo inútil: creo una contraseña nueva en el sistema del almacén y desactivo la anterior. Si no tengo ese acceso, llamo ahora a quien lo tiene. Borrar el log viene después, porque ya pueden existir copias. Si el cambio detiene algo en producción, lo digo en voz alta, y preferimos una parada corta a una puerta abierta. Después guardo el valor nuevo como secreto y veo funcionar una ejecución normal.\n\nSegundo, reduzco lo que todavía se ve. Anoto la dirección y la hora de la ejecución, para la investigación, y borro su log. Busco otras ejecuciones del mismo paso, porque pudo mostrar el valor más de una vez.\n\nTercero, pregunto si se usó: los registros de acceso del almacén desde esa hora hasta el cambio, y qué podía hacer esa cuenta. Lo escribo con horas y aviso a la persona responsable, incluso si no encuentro nada.\n\nDespués reparo la causa. La línea de depuración se va, solo el paso que necesita el secreto lo recibe, y pasa a ser un secreto de entorno si solo producción lo usa. Para comprobar que un secreto llegó, un paso puede decir \"presente\" y nunca mostrarlo. Una cuenta más restringida limita el próximo accidente y, donde el sistema lo acepta, un acceso corto por OIDC no deja contraseña que filtrar. Contaría la historia al equipo sin culpar a nadie: la lección es que GitHub oculta el texto exacto, no sus copias."
+        },
+        "rubric": [
+          {
+            "en": "Changes the password first, and deletes the log later",
+            "pt-BR": "Troca a senha primeiro e apaga o log depois",
+            "es": "Cambia la contraseña primero y borra el log después"
+          },
+          {
+            "en": "Knows that base64 and masking do not protect it",
+            "pt-BR": "Sabe que base64 e o mascaramento não a protegem",
+            "es": "Sabe que base64 y el enmascaramiento no la protegen"
+          },
+          {
+            "en": "Looks for use between the leak and the change, and for other logs",
+            "pt-BR": "Procura uso entre o vazamento e a troca, e outros logs",
+            "es": "Busca uso entre la filtración y el cambio, y otros logs"
+          },
+          {
+            "en": "Tells the responsible person, with times and facts",
+            "pt-BR": "Avisa a pessoa responsável, com horários e fatos",
+            "es": "Avisa a la persona responsable, con horas y hechos"
+          },
+          {
+            "en": "Prevents the next one: fewer steps with the secret, a narrower account or OIDC",
+            "pt-BR": "Previne o próximo: menos etapas com o segredo, uma conta mais restrita ou OIDC",
+            "es": "Previene el próximo: menos pasos con el secreto, una cuenta más restringida u OIDC"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "A check that people dislike",
+          "pt-BR": "Uma verificação de que ninguém gosta",
+          "es": "Una comprobación que nadie quiere"
+        },
+        "minutes": 6,
+        "prompt": {
+          "en": "The tests on Windows failed twice this month because of the runner, not the code. Half of the team wants to delete them. Two customers run the program on Windows. How do you take this conversation to a decision?",
+          "pt-BR": "Os testes no Windows falharam duas vezes neste mês por causa do runner, não do código. Metade da equipe quer apagá-los. Dois clientes usam o programa no Windows. Como você leva essa conversa a uma decisão?",
+          "es": "Las pruebas en Windows fallaron dos veces este mes por el runner, no por el código. La mitad del equipo quiere borrarlas. Dos clientes usan el programa en Windows. ¿Cómo llevas esta conversación a una decisión?"
+        },
+        "answer": {
+          "en": "I would first agree on the question. It is not \"do we like this job?\", but \"what do we lose without it, and what does it cost?\".\n\nFor the value, I would look at the last months: did this job ever find an error that Ubuntu did not? Differences in paths and line endings are typical. For the cost, I count the two false failures, the minutes that people waited, and the time to understand each one. I bring this in a short list, so we do not vote on a feeling.\n\nTwo customers use Windows, so deleting it means that they become our test. I would say that clearly to the person who speaks with them, because it is a product decision too.\n\nBetween \"required\" and \"deleted\" there are other places. We can run the Windows job on each change of `main` and every week, and keep it out of the required check, with one person who looks at the result. Or we keep it required and repair the cause, if both failures have the same one. I would propose the first for one month, with a date to review the numbers.\n\nIf the team decides to delete it anyway, I accept, and I ask that we write the decision and tell the customers that Windows is no longer tested. What I want to avoid is the middle: a red job that everybody learns to ignore.",
+          "pt-BR": "Primeiro eu combinaria qual é a pergunta. Não é \"gostamos deste job?\", e sim \"o que perdemos sem ele, e quanto ele custa?\".\n\nPara o valor, eu olharia os últimos meses: este job já achou um erro que o Ubuntu não achou? Diferenças de caminhos e de fim de linha são típicas. Para o custo, conto as duas falhas falsas, os minutos que as pessoas esperaram e o tempo para entender cada uma. Levo isso em uma lista curta, para não votarmos em uma sensação.\n\nDois clientes usam Windows, então apagar significa que eles passam a ser o nosso teste. Eu diria isso claramente a quem fala com eles, porque também é uma decisão de produto.\n\nEntre \"obrigatório\" e \"apagado\" há outros lugares. Podemos executar o job do Windows a cada mudança de `main` e toda semana, fora da verificação obrigatória, com uma pessoa que olha o resultado. Ou o mantemos obrigatório e consertamos a causa, se as duas falhas tiverem a mesma. Eu proporia o primeiro por um mês, com uma data para rever os números.\n\nSe a equipe decidir apagar mesmo assim, eu aceito e peço que a decisão seja escrita e que os clientes saibam que o Windows não é mais testado. O que quero evitar é o meio-termo: um job vermelho que todo mundo aprende a ignorar.",
+          "es": "Primero acordaría cuál es la pregunta. No es \"¿nos gusta este job?\", sino \"¿qué perdemos sin él, y cuánto cuesta?\".\n\nPara el valor, miraría los últimos meses: ¿este job encontró alguna vez un error que Ubuntu no encontró? Las diferencias de rutas y de fin de línea son típicas. Para el costo, cuento los dos fallos falsos, los minutos que la gente esperó y el tiempo para entender cada uno. Lo llevo en una lista corta, para no votar por una sensación.\n\nDos clientes usan Windows, así que borrarlo significa que ellos pasan a ser nuestra prueba. Se lo diría claramente a quien habla con ellos, porque también es una decisión de producto.\n\nEntre \"obligatorio\" y \"borrado\" hay otros lugares. Podemos ejecutar el job de Windows en cada cambio de `main` y cada semana, fuera de la comprobación obligatoria, con una persona que mira el resultado. O lo mantenemos obligatorio y reparamos la causa, si los dos fallos tienen la misma. Yo propondría lo primero por un mes, con una fecha para revisar los números.\n\nSi el equipo decide borrarlo de todos modos, lo acepto y pido que la decisión quede escrita y que los clientes sepan que Windows ya no se prueba. Lo que quiero evitar es el punto medio: un job rojo que todo el mundo aprende a ignorar."
+        },
+        "rubric": [
+          {
+            "en": "Turns the opinion into value against cost, with data",
+            "pt-BR": "Transforma a opinião em valor contra custo, com dados",
+            "es": "Convierte la opinión en valor contra costo, con datos"
+          },
+          {
+            "en": "Remembers the two customers and who speaks for them",
+            "pt-BR": "Lembra dos dois clientes e de quem fala por eles",
+            "es": "Recuerda a los dos clientes y a quien habla por ellos"
+          },
+          {
+            "en": "Offers a middle option with an owner and a date to review",
+            "pt-BR": "Oferece uma opção intermediária com uma pessoa responsável e uma data de revisão",
+            "es": "Ofrece una opción intermedia con una persona responsable y una fecha de revisión"
+          },
+          {
+            "en": "Accepts a decision against the own opinion, and writes it down",
+            "pt-BR": "Aceita uma decisão contrária à própria opinião e a registra",
+            "es": "Acepta una decisión contraria a la propia opinión y la registra"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mock-senior",
+    "seniority": "senior",
+    "difficulty": "advanced",
+    "lessons": [
+      "m06.promoting-the-same-artifact",
+      "m07.checks-after-deployment",
+      "m07.rolling-back",
+      "m07.database-changes",
+      "m04.pull-requests-from-forks",
+      "m08.reruns-and-flaky-checks",
+      "m07.environments-and-approval"
+    ],
+    "minutes": 60,
+    "context": {
+      "en": "You apply for a senior position in a company whose main product is a stock API. Twelve people change it, it runs on three copies and it uses one PostgreSQL. The pipeline grew without a plan, and you would be responsible for its direction. The interviewer cares less about keys of YAML and more about risks, order and reasons. The company is fictional; the deployment log was produced on a test machine.",
+      "pt-BR": "Você se candidata a uma vaga senior em uma empresa cujo produto principal é uma API de estoque. Doze pessoas a modificam, ela funciona em três cópias e usa um PostgreSQL. O pipeline cresceu sem plano, e você seria responsável pela direção dele. Quem entrevista se importa menos com chaves de YAML e mais com riscos, ordem e razões. A empresa é fictícia; o log do deploy foi produzido em uma máquina de teste.",
+      "es": "Te postulas a un puesto senior en una empresa cuyo producto principal es una API de stock. Doce personas la modifican, funciona en tres copias y usa un PostgreSQL. El pipeline creció sin plan, y serías responsable de su dirección. A quien entrevista le importan menos las claves de YAML y más los riesgos, el orden y las razones. La empresa es ficticia; el log del despliegue se produjo en una máquina de prueba."
+    },
+    "stages": [
+      {
+        "title": {
+          "en": "From pull request to production",
+          "pt-BR": "Do pull request à produção",
+          "es": "Del pull request a producción"
+        },
+        "minutes": 16,
+        "prompt": {
+          "en": "Design the path of a change of this API, from the pull request to production. You can start from zero. Tell me which questions you ask first, what each stage proves, where a person decides, and what you leave out in the first month.",
+          "pt-BR": "Desenhe o caminho de uma mudança desta API, do pull request à produção. Você pode começar do zero. Diga quais perguntas faz primeiro, o que cada etapa prova, onde uma pessoa decide e o que deixa de fora no primeiro mês.",
+          "es": "Diseña el camino de un cambio de esta API, del pull request a producción. Puedes empezar de cero. Dime qué preguntas haces primero, qué prueba cada etapa, dónde decide una persona y qué dejas fuera el primer mes."
+        },
+        "answer": {
+          "en": "Before drawing, I ask three things: how often do we want to deliver, how long can the service be bad, and who answers at night? I will assume several deliveries per week, some minutes, and a small group on call. Another answer would change the design.\n\nIn the pull request, I want a fast answer: style, unit tests and the tests with a real PostgreSQL, in parallel, and one required job that joins them and refuses a result that is not success. These jobs only read, and they receive no secrets, because they run code that nobody approved yet.\n\nAfter the merge, the pipeline builds the image once, starts it, tests it and only then publishes it. Its digest is the name that travels. Only the job that publishes can write packages.\n\nStaging receives that digest, with its own configuration. The check asks from outside: is it healthy, is it this version, does one movement go in and out? Then a person approves production. The approval belongs to the environment, which accepts only `main`, and deployments wait for each other in one group. In production, the copies are replaced one at a time, with the same check, and the page records digest, version and commit.\n\nThe way back exists from the first day: the same workflow door, with the previous digest, and I would rehearse it every month. Database changes go in steps that the previous version accepts, or this way back is false.\n\nIn the first month I leave out canary, several regions and automatic rollback. They need measurements that we do not have yet. I would first measure the time from merge to production and how many deployments need a correction. If those numbers are good for some time, removing the human approval is a fair conversation. If I could keep only two pieces, I would keep one image for every place and a rehearsed way back.",
+          "pt-BR": "Antes de desenhar, pergunto três coisas: com que frequência queremos entregar, por quanto tempo o serviço pode ficar ruim e quem responde à noite? Vou supor várias entregas por semana, alguns minutos e um grupo pequeno de plantão. Outra resposta mudaria o desenho.\n\nNo pull request, quero uma resposta rápida: estilo, testes de unidade e os testes com um PostgreSQL de verdade, em paralelo, e um job obrigatório que os junta e recusa um resultado que não seja sucesso. Esses jobs só leem e não recebem segredos, porque executam código que ninguém aprovou ainda.\n\nDepois do merge, o pipeline constrói a imagem uma vez, inicia, testa e só então publica. O digest dela é o nome que viaja. Só o job que publica pode escrever pacotes.\n\nStaging recebe esse digest, com a própria configuração. A verificação pergunta de fora: está saudável, é esta versão, um movimento entra e sai? Então uma pessoa aprova a produção. A aprovação pertence ao ambiente, que aceita só `main`, e os deploys esperam uns pelos outros em um grupo. Em produção, as cópias são trocadas uma por vez, com a mesma verificação, e a página registra digest, versão e commit.\n\nO caminho de volta existe desde o primeiro dia: a mesma porta do workflow, com o digest anterior, e eu o ensaiaria todo mês. Mudanças de banco vão em passos que a versão anterior aceita, senão esse caminho de volta é falso.\n\nNo primeiro mês deixo de fora canary, várias regiões e volta automática. Eles precisam de medições que ainda não temos. Primeiro eu mediria o tempo do merge até a produção e quantos deploys precisam de correção. Se esses números forem bons por algum tempo, tirar a aprovação humana é uma conversa justa. Se eu pudesse manter só duas peças, manteria uma imagem para todos os lugares e um caminho de volta ensaiado.",
+          "es": "Antes de dibujar, pregunto tres cosas: ¿con qué frecuencia queremos entregar, cuánto tiempo puede estar mal el servicio y quién responde de noche? Voy a suponer varias entregas por semana, algunos minutos y un grupo pequeño de guardia. Otra respuesta cambiaría el diseño.\n\nEn el pull request, quiero una respuesta rápida: estilo, pruebas unitarias y las pruebas con un PostgreSQL real, en paralelo, y un job obligatorio que los une y rechaza un resultado que no sea éxito. Estos jobs solo leen y no reciben secretos, porque ejecutan código que nadie aprobó todavía.\n\nDespués del merge, el pipeline construye la imagen una vez, la inicia, la prueba y solo entonces la publica. Su digest es el nombre que viaja. Solo el job que publica puede escribir paquetes.\n\nStaging recibe ese digest, con su propia configuración. La comprobación pregunta desde fuera: ¿está sano, es esta versión, un movimiento entra y sale? Entonces una persona aprueba producción. La aprobación pertenece al entorno, que acepta solo `main`, y los despliegues se esperan unos a otros en un grupo. En producción, las copias se reemplazan una a la vez, con la misma comprobación, y la página registra digest, versión y commit.\n\nEl camino de vuelta existe desde el primer día: la misma puerta del workflow, con el digest anterior, y lo ensayaría cada mes. Los cambios de base de datos van en pasos que la versión anterior acepta, o ese camino de vuelta es falso.\n\nEl primer mes dejo fuera canary, varias regiones y la vuelta automática. Necesitan mediciones que todavía no tenemos. Primero mediría el tiempo del merge a producción y cuántos despliegues necesitan una corrección. Si esos números son buenos durante un tiempo, quitar la aprobación humana es una conversación justa. Si pudiera conservar solo dos piezas, conservaría una imagen para todos los lugares y un camino de vuelta ensayado."
+        },
+        "rubric": [
+          {
+            "en": "Asks about frequency, risk and people before drawing",
+            "pt-BR": "Pergunta sobre frequência, risco e pessoas antes de desenhar",
+            "es": "Pregunta por frecuencia, riesgo y personas antes de dibujar"
+          },
+          {
+            "en": "Builds once and carries the same digest to production",
+            "pt-BR": "Constrói uma vez e leva o mesmo digest até a produção",
+            "es": "Construye una vez y lleva el mismo digest hasta producción"
+          },
+          {
+            "en": "Separates permissions: proposed code never runs with secrets or write access",
+            "pt-BR": "Separa permissões: código proposto nunca roda com segredos ou acesso de escrita",
+            "es": "Separa permisos: el código propuesto nunca se ejecuta con secretos ni acceso de escritura"
+          },
+          {
+            "en": "Says what each stage proves, and includes a check after the deployment and a rehearsed way back",
+            "pt-BR": "Diz o que cada etapa prova e inclui uma verificação depois do deploy e um caminho de volta ensaiado",
+            "es": "Dice qué prueba cada etapa e incluye una comprobación después del despliegue y un camino de vuelta ensayado"
+          },
+          {
+            "en": "Leaves something out on purpose and says when it would change",
+            "pt-BR": "Deixa algo de fora de propósito e diz quando mudaria isso",
+            "es": "Deja algo fuera a propósito y dice cuándo lo cambiaría"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "A deployment that went wrong",
+          "pt-BR": "Um deploy que deu errado",
+          "es": "Un despliegue que salió mal"
+        },
+        "minutes": 14,
+        "prompt": {
+          "en": "One customer has a smaller installation, with one container and SQLite, that uses the same images. Version 0.3.0 passed staging. In production, the check gives the first part of the log. The person on duty then runs the previous image, 0.2.0, which worked this morning, and receives the second part. The last lines are from the program. In today's deployment, `compose.yaml` also received the line `user: \"10002\"`; the image normally uses the user 10001. Explain what you see and lead the next thirty minutes.",
+          "pt-BR": "Um cliente tem uma instalação menor, com um container e SQLite, que usa as mesmas imagens. A versão 0.3.0 passou em staging. Em produção, a verificação dá a primeira parte do log. A pessoa de plantão então executa a imagem anterior, 0.2.0, que funcionava de manhã, e recebe a segunda parte. As últimas linhas são do programa. No deploy de hoje, `compose.yaml` também recebeu a linha `user: \"10002\"`; a imagem normalmente usa o usuário 10001. Explique o que você vê e conduza os próximos trinta minutos.",
+          "es": "Un cliente tiene una instalación más pequeña, con un contenedor y SQLite, que usa las mismas imágenes. La versión 0.3.0 pasó staging. En producción, la comprobación da la primera parte del log. La persona de guardia ejecuta entonces la imagen anterior, 0.2.0, que funcionaba por la mañana, y recibe la segunda parte. Las últimas líneas son del programa. En el despliegue de hoy, `compose.yaml` también recibió la línea `user: \"10002\"`; la imagen normalmente usa el usuario 10001. Explica qué ves y dirige los próximos treinta minutos."
+        },
+        "language": "text",
+        "code": "ok  healthy\nok  version 0.3.0\ndeployment refused: Remote end closed connection without response\n\nok  healthy\nok  version 0.2.0\ndeployment refused: Remote end closed connection without response\n\n    quantity = self.stock.move(sku, change)\nsqlite3.OperationalError: attempt to write a readonly database",
+        "answer": {
+          "en": "First, the effect: the service reads and does not write. Health is green because it only reads, so any monitor that looks at health says that all is well, while every delivery is refused. I would tell people now that movements are not being recorded, and ask who can note them on paper.\n\nSecond, the diagnosis. The previous image fails in the same way, and it worked this morning. So the image is not the cause; what stayed is. The program says `attempt to write a readonly database`. The new line runs it as the user 10002, and the file of the database belongs to 10001. The other user can read it and cannot write. All the evidence agrees.\n\nThird, the action. A deployment has an image and a configuration, and we returned only half. I go back to both, 0.2.0 and the `compose.yaml` of this morning, by the usual path, and I run the same check. I do not open the permissions of the file to everybody and I do not copy a new line by hand at this hour: both create a state that nobody recorded. When the three lines are `ok` and the movement works, I tell people that it is over, and then the movements on paper enter.\n\nAfter that, two questions. Why did staging pass? Probably its volume was new and belonged to the new user, so it never had old data. I would confirm that, and test each deployment on a volume that a previous version created. And why did the way back fail? Because our rollback receives only a digest. I would record the commit of the configuration together with the digest, and return both.\n\n0.3.0 itself may be good. It goes again tomorrow, without the change of user. That change comes alone, with a step that gives the files to the new owner and a written way back.",
+          "pt-BR": "Primeiro, o efeito: o serviço lê e não escreve. A saúde está verde porque só lê, então qualquer monitor que olha a saúde diz que está tudo bem, enquanto toda entrega é recusada. Eu avisaria agora que os movimentos não estão sendo registrados e perguntaria quem pode anotá-los no papel.\n\nSegundo, o diagnóstico. A imagem anterior falha do mesmo jeito, e funcionava de manhã. Então a imagem não é a causa; a causa é o que ficou. O programa diz `attempt to write a readonly database`. A linha nova o executa como o usuário 10002, e o arquivo do banco pertence ao 10001. O outro usuário consegue ler e não consegue escrever. Todas as evidências concordam.\n\nTerceiro, a ação. Um deploy tem uma imagem e uma configuração, e voltamos só metade. Volto as duas, 0.2.0 e o `compose.yaml` da manhã, pelo caminho de sempre, e executo a mesma verificação. Não abro as permissões do arquivo para todo mundo e não copio uma linha nova à mão nessa hora: as duas coisas criam um estado que ninguém registrou. Quando as três linhas estiverem `ok` e o movimento funcionar, aviso que terminou, e então entram os movimentos do papel.\n\nDepois, duas perguntas. Por que staging passou? Provavelmente o volume de lá era novo e pertencia ao novo usuário, então nunca teve dados antigos. Eu confirmaria isso e testaria cada deploy em um volume criado por uma versão anterior. E por que o caminho de volta falhou? Porque nosso rollback recebe só um digest. Eu registraria o commit da configuração junto com o digest e voltaria os dois.\n\nA própria 0.3.0 pode estar boa. Ela vai de novo amanhã, sem a troca de usuário. Essa troca vem sozinha, com um passo que passa os arquivos para o novo dono e um caminho de volta escrito.",
+          "es": "Primero, el efecto: el servicio lee y no escribe. La salud está verde porque solo lee, así que cualquier monitor que mira la salud dice que todo va bien, mientras cada entrega se rechaza. Avisaría ahora que los movimientos no se están registrando y preguntaría quién puede anotarlos en papel.\n\nSegundo, el diagnóstico. La imagen anterior falla del mismo modo, y funcionaba por la mañana. Entonces la imagen no es la causa; la causa es lo que quedó. El programa dice `attempt to write a readonly database`. La línea nueva lo ejecuta como el usuario 10002, y el archivo de la base de datos pertenece al 10001. El otro usuario puede leer y no puede escribir. Toda la evidencia coincide.\n\nTercero, la acción. Un despliegue tiene una imagen y una configuración, y volvimos solo la mitad. Vuelvo las dos, 0.2.0 y el `compose.yaml` de la mañana, por el camino de siempre, y ejecuto la misma comprobación. No abro los permisos del archivo a todo el mundo y no copio una línea nueva a mano a esta hora: las dos cosas crean un estado que nadie registró. Cuando las tres líneas estén en `ok` y el movimiento funcione, aviso que terminó, y entonces entran los movimientos del papel.\n\nDespués, dos preguntas. ¿Por qué pasó staging? Probablemente su volumen era nuevo y pertenecía al nuevo usuario, así que nunca tuvo datos anteriores. Lo confirmaría, y probaría cada despliegue en un volumen creado por una versión anterior. ¿Y por qué falló el camino de vuelta? Porque nuestro rollback recibe solo un digest. Registraría el commit de la configuración junto con el digest y volvería los dos.\n\nLa propia 0.3.0 puede estar bien. Va de nuevo mañana, sin el cambio de usuario. Ese cambio viene solo, con un paso que entrega los archivos al nuevo dueño y un camino de vuelta escrito."
+        },
+        "rubric": [
+          {
+            "en": "Says who is affected first, and that health is green while writing fails",
+            "pt-BR": "Diz primeiro quem é afetado e que a saúde está verde enquanto a escrita falha",
+            "es": "Dice primero a quién afecta y que la salud está verde mientras la escritura falla"
+          },
+          {
+            "en": "Concludes from the second part that the image is not the cause",
+            "pt-BR": "Conclui pela segunda parte que a imagem não é a causa",
+            "es": "Concluye por la segunda parte que la imagen no es la causa"
+          },
+          {
+            "en": "Connects the user, the owner of the file and the message of the program",
+            "pt-BR": "Liga o usuário, o dono do arquivo e a mensagem do programa",
+            "es": "Relaciona el usuario, el dueño del archivo y el mensaje del programa"
+          },
+          {
+            "en": "Returns image and configuration by the usual path, and proves it with the same check",
+            "pt-BR": "Volta imagem e configuração pelo caminho de sempre e prova com a mesma verificação",
+            "es": "Vuelve imagen y configuración por el camino de siempre y lo prueba con la misma comprobación"
+          },
+          {
+            "en": "Corrects the process: old data in staging, and configuration recorded with the digest",
+            "pt-BR": "Corrige o processo: dados antigos em staging e configuração registrada com o digest",
+            "es": "Corrige el proceso: datos anteriores en staging y configuración registrada con el digest"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "A mandatory column",
+          "pt-BR": "Uma coluna obrigatória",
+          "es": "Una columna obligatoria"
+        },
+        "minutes": 10,
+        "prompt": {
+          "en": "Every movement must now say to which warehouse it belongs. The table has 40 million rows, the three copies are replaced one at a time, and old rows belong to the only warehouse that existed until today. Give me the plan, and say until which point you can go back.",
+          "pt-BR": "Todo movimento agora deve dizer a qual armazém pertence. A tabela tem 40 milhões de linhas, as três cópias são trocadas uma por vez, e as linhas antigas pertencem ao único armazém que existia até hoje. Dê o plano e diga até que ponto você pode voltar.",
+          "es": "Todo movimiento debe decir ahora a qué almacén pertenece. La tabla tiene 40 millones de filas, las tres copias se reemplazan una a la vez, y las filas anteriores pertenecen al único almacén que existía hasta hoy. Dame el plan y di hasta qué punto puedes volver."
+        },
+        "answer": {
+          "en": "The rule that guides me: at each step, the version that is running and the previous one must both work, because during the replacement they live together.\n\nStep one, I add the column and let it be empty. The current version does not know it, so I first confirm that its insertions name their columns. I also give the command a short limit of waiting for the lock, so that it gives up and does not stop everybody.\n\nStep two, a version that always writes the warehouse and treats an empty value as the old one. From here, new rows are complete. I can still return to the previous version; it would leave some rows empty, and the reading already accepts them.\n\nStep three, when no old copy is running, I fill the old rows in small batches, for example by ranges of the identifier, with a pause between them. It is a job that I can stop and repeat, and it runs outside the deployment, because it can take hours. I count the empty rows until the number is zero and stays there.\n\nStep four, the rule in the database: the column becomes mandatory. In PostgreSQL I would add the rule without checking the old rows, and validate it later, so the table is not closed for a long time. I would rehearse it on a copy with the same size and measure.\n\nThat is my limit. After step four, the version that does not write the column can no longer insert, so I wait some weeks of normal work before it. To go back then, I first remove the rule, which is quick.\n\nThe alternative is a fixed default value in the column. It is simpler, and with one warehouse it is even correct. I would not keep it, because a client that forgets the field would silently record in the wrong place. And clients of the API need a date too: the field starts optional, with a notice.",
+          "pt-BR": "A regra que me guia: em cada passo, a versão em execução e a anterior precisam funcionar, porque durante a troca elas vivem juntas.\n\nPasso um, acrescento a coluna e deixo que fique vazia. A versão atual não a conhece, então antes confirmo que as inserções dela dizem o nome das colunas. Também dou ao comando um limite curto de espera pelo bloqueio, para ele desistir e não parar todo mundo.\n\nPasso dois, uma versão que sempre grava o armazém e trata um valor vazio como o antigo. Daqui em diante, as linhas novas são completas. Ainda posso voltar à versão anterior; ela deixaria algumas linhas vazias, e a leitura já as aceita.\n\nPasso três, quando nenhuma cópia antiga está em execução, preencho as linhas antigas em lotes pequenos, por exemplo por faixas do identificador, com uma pausa entre eles. É um trabalho que posso parar e repetir, e ele fica fora do deploy, porque pode levar horas. Conto as linhas vazias até o número ser zero e continuar assim.\n\nPasso quatro, a regra no banco: a coluna passa a ser obrigatória. No PostgreSQL eu acrescentaria a regra sem verificar as linhas antigas e a validaria depois, para a tabela não ficar fechada por muito tempo. Eu ensaiaria em uma cópia do mesmo tamanho e mediria.\n\nEsse é meu limite. Depois do passo quatro, a versão que não grava a coluna não consegue mais inserir, então espero algumas semanas de trabalho normal antes dele. Para voltar depois disso, primeiro removo a regra, o que é rápido.\n\nA alternativa é um valor padrão fixo na coluna. É mais simples e, com um só armazém, até correto. Eu não o manteria, porque um cliente que esquece o campo gravaria em silêncio no lugar errado. E os clientes da API também precisam de uma data: o campo começa opcional, com um aviso.",
+          "es": "La regla que me guía: en cada paso, la versión en ejecución y la anterior deben funcionar, porque durante el reemplazo conviven.\n\nPaso uno, añado la columna y dejo que quede vacía. La versión actual no la conoce, así que antes confirmo que sus inserciones nombran las columnas. También le doy al comando un límite corto de espera por el bloqueo, para que desista y no detenga a todo el mundo.\n\nPaso dos, una versión que siempre escribe el almacén y trata un valor vacío como el anterior. Desde aquí, las filas nuevas están completas. Todavía puedo volver a la versión anterior; dejaría algunas filas vacías, y la lectura ya las acepta.\n\nPaso tres, cuando ninguna copia anterior está en ejecución, lleno las filas antiguas en lotes pequeños, por ejemplo por rangos del identificador, con una pausa entre ellos. Es un trabajo que puedo detener y repetir, y queda fuera del despliegue, porque puede tardar horas. Cuento las filas vacías hasta que el número sea cero y siga así.\n\nPaso cuatro, la regla en la base de datos: la columna pasa a ser obligatoria. En PostgreSQL añadiría la regla sin comprobar las filas antiguas y la validaría después, para que la tabla no quede cerrada mucho tiempo. Lo ensayaría en una copia del mismo tamaño y mediría.\n\nEse es mi límite. Después del paso cuatro, la versión que no escribe la columna ya no puede insertar, así que espero algunas semanas de trabajo normal antes de él. Para volver después, primero quito la regla, lo que es rápido.\n\nLa alternativa es un valor predeterminado fijo en la columna. Es más simple y, con un solo almacén, hasta correcto. No lo conservaría, porque un cliente que olvida el campo registraría en silencio en el lugar equivocado. Y los clientes de la API también necesitan una fecha: el campo empieza como opcional, con un aviso."
+        },
+        "rubric": [
+          {
+            "en": "Starts from the rule that two versions live together at each step",
+            "pt-BR": "Parte da regra de que duas versões vivem juntas em cada passo",
+            "es": "Parte de la regla de que dos versiones conviven en cada paso"
+          },
+          {
+            "en": "Orders it well: optional column, version that writes it, fill, mandatory",
+            "pt-BR": "Ordena bem: coluna opcional, versão que a grava, preenchimento, obrigatória",
+            "es": "Ordena bien: columna opcional, versión que la escribe, llenado, obligatoria"
+          },
+          {
+            "en": "Fills the old rows in batches that can stop and repeat, outside the deployment",
+            "pt-BR": "Preenche as linhas antigas em lotes que podem parar e repetir, fora do deploy",
+            "es": "Llena las filas antiguas en lotes que pueden parar y repetirse, fuera del despliegue"
+          },
+          {
+            "en": "Says exactly after which step the way back closes, and waits before it",
+            "pt-BR": "Diz exatamente depois de qual passo o caminho de volta se fecha e espera antes dele",
+            "es": "Dice exactamente después de qué paso se cierra el camino de vuelta y espera antes de él"
+          },
+          {
+            "en": "Compares with a simpler alternative, or thinks of the clients of the API",
+            "pt-BR": "Compara com uma alternativa mais simples ou pensa nos clientes da API",
+            "es": "Compara con una alternativa más simple o piensa en los clientes de la API"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Opening the door to contributors",
+          "pt-BR": "Abrir a porta para contribuições",
+          "es": "Abrir la puerta a contribuciones"
+        },
+        "minutes": 10,
+        "prompt": {
+          "en": "The repository becomes public next month, and strangers will send pull requests from forks. Today the tests use a key of the warehouse system. Someone proposes `pull_request_target` \"so that the key works in forks\". What do you decide, and what else do you review before the opening?",
+          "pt-BR": "O repositório fica público no mês que vem, e pessoas desconhecidas vão enviar pull requests a partir de forks. Hoje os testes usam uma chave do sistema do armazém. Alguém propõe `pull_request_target` \"para a chave funcionar nos forks\". O que você decide, e o que mais revisa antes da abertura?",
+          "es": "El repositorio será público el mes que viene, y personas desconocidas enviarán pull requests desde forks. Hoy las pruebas usan una clave del sistema del almacén. Alguien propone `pull_request_target` \"para que la clave funcione en los forks\". ¿Qué decides, y qué más revisas antes de la apertura?"
+        },
+        "answer": {
+          "en": "I say no to the proposal, and I explain it with one sentence: the key would be in the same job as code that a stranger wrote. That event runs with the trust of our repository. To test the change we would have to download it, and then any line of a test can read the key. The empty secret in a fork is the protection, not the problem.\n\nThen I solve the real need. Most tests do not need the true warehouse. I would put a false one, started by the job, with the answers that we care about, and that runs for everybody without a key. The few tests that need the real system run after the merge, on `main`, when a person has read the code. The price is that some problems appear a little later, so that run must have an owner and must stop the delivery when it is red.\n\nBefore the opening, I review in order of damage. First the history: if a password was ever in a commit or a log, it changes before the repository is public, because cleaning the history does not call back the copies. Then the access: read by default in every workflow, write only in the jobs that publish, and those only from `main`. The deployment keys go to an environment that accepts only `main` and asks for an approval. Runs of new contributors wait for approval, and whoever approves reads the changes in the workflow files and in the tests first. I check that no text of a pull request, such as the title or the name of the branch, enters a script. And if some job uses our own machines, it does not serve this repository.\n\nAt the end I write a short page for contributors that says what runs and why some checks appear only after the merge. I would revisit it after the first ten contributions.",
+          "pt-BR": "Digo não à proposta e explico em uma frase: a chave estaria no mesmo job que um código escrito por uma pessoa desconhecida. Esse evento roda com a confiança do nosso repositório. Para testar a mudança teríamos de baixá-la, e então qualquer linha de um teste pode ler a chave. O segredo vazio em um fork é a proteção, não o problema.\n\nDepois resolvo a necessidade real. A maioria dos testes não precisa do armazém verdadeiro. Eu colocaria um falso, iniciado pelo job, com as respostas que importam, e isso funciona para todo mundo sem chave. Os poucos testes que precisam do sistema real rodam depois do merge, em `main`, quando uma pessoa já leu o código. O preço é que alguns problemas aparecem um pouco mais tarde, então essa execução precisa ter uma pessoa responsável e deve impedir a entrega quando ficar vermelha.\n\nAntes da abertura, reviso em ordem de estrago. Primeiro o histórico: se uma senha já esteve em um commit ou log, ela muda antes de o repositório ficar público, porque limpar o histórico não traz as cópias de volta. Depois o acesso: leitura por padrão em todo workflow, escrita só nos jobs que publicam, e esses só a partir de `main`. As chaves de deploy vão para um ambiente que aceita só `main` e pede uma aprovação. Execuções de quem contribui pela primeira vez esperam aprovação, e quem aprova lê antes as mudanças nos arquivos de workflow e nos testes. Verifico que nenhum texto de um pull request, como o título ou o nome da branch, entra em um script. E, se algum job usa máquinas nossas, ele não atende este repositório.\n\nNo fim escrevo uma página curta para quem contribui, dizendo o que roda e por que algumas verificações só aparecem depois do merge. Eu a reveria depois das dez primeiras contribuições.",
+          "es": "Digo no a la propuesta y lo explico en una frase: la clave estaría en el mismo job que un código escrito por una persona desconocida. Ese evento se ejecuta con la confianza de nuestro repositorio. Para probar el cambio tendríamos que descargarlo, y entonces cualquier línea de una prueba puede leer la clave. El secreto vacío en un fork es la protección, no el problema.\n\nDespués resuelvo la necesidad real. La mayoría de las pruebas no necesita el almacén verdadero. Pondría uno falso, iniciado por el job, con las respuestas que nos importan, y eso funciona para todo el mundo sin clave. Las pocas pruebas que necesitan el sistema real se ejecutan después del merge, en `main`, cuando una persona ya leyó el código. El precio es que algunos problemas aparecen un poco más tarde, así que esa ejecución debe tener una persona responsable y debe impedir la entrega cuando quede roja.\n\nAntes de la apertura, reviso en orden de daño. Primero el historial: si una contraseña estuvo alguna vez en un commit o en un log, cambia antes de que el repositorio sea público, porque limpiar el historial no recupera las copias. Después el acceso: lectura por defecto en todo workflow, escritura solo en los jobs que publican, y esos solo desde `main`. Las claves de despliegue van a un entorno que acepta solo `main` y pide una aprobación. Las ejecuciones de quien contribuye por primera vez esperan aprobación, y quien aprueba lee antes los cambios en los archivos de workflow y en las pruebas. Compruebo que ningún texto de un pull request, como el título o el nombre de la rama, entre en un script. Y, si algún job usa máquinas nuestras, no atiende este repositorio.\n\nAl final escribo una página corta para quienes contribuyen, que dice qué se ejecuta y por qué algunas comprobaciones aparecen solo después del merge. La revisaría después de las diez primeras contribuciones."
+        },
+        "rubric": [
+          {
+            "en": "Refuses the proposal and names the mix: trusted event, foreign code and a key",
+            "pt-BR": "Recusa a proposta e cita a mistura: evento confiável, código de fora e uma chave",
+            "es": "Rechaza la propuesta y nombra la mezcla: evento de confianza, código de fuera y una clave"
+          },
+          {
+            "en": "Solves the need with a false service, and real tests after the merge",
+            "pt-BR": "Resolve a necessidade com um serviço falso e testes reais depois do merge",
+            "es": "Resuelve la necesidad con un servicio falso y pruebas reales después del merge"
+          },
+          {
+            "en": "Admits the cost: some problems are found later",
+            "pt-BR": "Admite o custo: alguns problemas são achados mais tarde",
+            "es": "Admite el costo: algunos problemas se encuentran más tarde"
+          },
+          {
+            "en": "Changes every password that was ever in the history or in a log",
+            "pt-BR": "Troca toda senha que já esteve no histórico ou em um log",
+            "es": "Cambia toda contraseña que estuvo alguna vez en el historial o en un log"
+          },
+          {
+            "en": "Reviews permissions, environments, approval of runs and text from outside",
+            "pt-BR": "Revisa permissões, ambientes, aprovação de execuções e texto de fora",
+            "es": "Revisa permisos, entornos, aprobación de ejecuciones y texto de fuera"
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Nobody believes red any more",
+          "pt-BR": "Ninguém mais acredita no vermelho",
+          "es": "Nadie cree ya en el rojo"
+        },
+        "minutes": 10,
+        "prompt": {
+          "en": "Four of every ten runs on `main` are red, and most of them become green when someone presses the button again. People stopped reading the logs. A manager asks you to remove the required check, because it delays everybody. What do you do in the first week, and in the first quarter?",
+          "pt-BR": "Quatro de cada dez execuções em `main` ficam vermelhas, e a maioria fica verde quando alguém aperta o botão de novo. As pessoas pararam de ler os logs. Uma pessoa da gerência pede que você tire a verificação obrigatória, porque ela atrasa todo mundo. O que você faz na primeira semana e no primeiro trimestre?",
+          "es": "Cuatro de cada diez ejecuciones en `main` quedan rojas, y la mayoría se pone verde cuando alguien presiona el botón de nuevo. La gente dejó de leer los logs. Una persona de la gerencia te pide quitar la comprobación obligatoria, porque retrasa a todo el mundo. ¿Qué haces la primera semana y el primer trimestre?"
+        },
+        "answer": {
+          "en": "The manager is right about the cost, so I start there and not with a principle. Today the check delays people and does not protect them, because everybody learned to press the button until it is green. Removing it takes away the delay and leaves a team without any signal. I ask for two weeks and give numbers in return.\n\nIn the first week I classify. I take the last fifty red runs and write the first error of each one. I expect few causes for most of them: three or four tests, one download, one service. This list is worth more than any opinion.\n\nThen I separate the unstable tests from the others. They go to a job that still runs and is not required, each one with an owner and a date. If the date passes, the test is repaired or deleted, and we decide that openly. The required check keeps only what we believe in, so from that day red means something again. I do not add automatic retries around the whole suite. They would hide the same problem, and also a real error that appears only sometimes.\n\nI do say what we lose: while a test is in that list, its rule is not protected. For a rule about money or stock, I would repair it first and not move it.\n\nFor the quarter, I propose two numbers on the wall of the team: how many red runs were not caused by the change, and how long people wait. One person per week looks at the red runs of `main`, by turns, with time reserved for it. If `main` is red for a real reason, repairing it comes before new work, or we revert.\n\nI would show the manager the numbers after two weeks. If the false failures did not fall clearly, I was wrong about the causes, and I would come back with another plan, including the option of removing the check. I would not ask people to trust it. Trust returns when red is right several times in a row.",
+          "pt-BR": "Essa pessoa tem razão sobre o custo, então começo por aí, e não por um princípio. Hoje a verificação atrasa as pessoas e não as protege, porque todo mundo aprendeu a apertar o botão até ficar verde. Tirá-la elimina o atraso e deixa a equipe sem nenhum sinal. Peço duas semanas e dou números em troca.\n\nNa primeira semana eu classifico. Pego as últimas cinquenta execuções vermelhas e escrevo o primeiro erro de cada uma. Espero poucas causas para a maioria: três ou quatro testes, um download, um serviço. Essa lista vale mais que qualquer opinião.\n\nDepois separo os testes instáveis dos outros. Eles vão para um job que continua sendo executado e não é obrigatório, cada um com uma pessoa responsável e uma data. Se a data passar, o teste é consertado ou apagado, e decidimos isso abertamente. A verificação obrigatória fica só com aquilo em que acreditamos, então a partir desse dia o vermelho volta a significar algo. Não acrescento repetições automáticas em volta de todos os testes. Elas esconderiam o mesmo problema, e também um erro real que só aparece às vezes.\n\nDigo também o que perdemos: enquanto um teste está nessa lista, a regra dele não está protegida. Uma regra sobre dinheiro ou estoque eu consertaria primeiro, sem mover.\n\nPara o trimestre, proponho dois números à vista da equipe: quantas execuções vermelhas não foram causadas pela mudança e quanto as pessoas esperam. Uma pessoa por semana olha as execuções vermelhas de `main`, em rodízio, com tempo reservado para isso. Se `main` está vermelha por uma razão real, consertar vem antes de trabalho novo, ou revertemos.\n\nEu mostraria os números à gerência depois de duas semanas. Se as falhas falsas não caíssem claramente, eu teria errado as causas e voltaria com outro plano, incluindo a opção de tirar a verificação. Eu não pediria que as pessoas confiassem nela. A confiança volta quando o vermelho acerta várias vezes seguidas.",
+          "es": "Esa persona tiene razón sobre el costo, así que empiezo por ahí, y no por un principio. Hoy la comprobación retrasa a la gente y no la protege, porque todo el mundo aprendió a presionar el botón hasta que quede verde. Quitarla elimina el retraso y deja al equipo sin ninguna señal. Pido dos semanas y doy números a cambio.\n\nLa primera semana clasifico. Tomo las últimas cincuenta ejecuciones rojas y escribo el primer error de cada una. Espero pocas causas para la mayoría: tres o cuatro pruebas, una descarga, un servicio. Esa lista vale más que cualquier opinión.\n\nDespués separo las pruebas inestables de las demás. Van a un job que se sigue ejecutando y no es obligatorio, cada una con una persona responsable y una fecha. Si la fecha pasa, la prueba se repara o se borra, y lo decidimos abiertamente. La comprobación obligatoria conserva solo aquello en lo que creemos, así que desde ese día el rojo vuelve a significar algo. No añado repeticiones automáticas alrededor de todas las pruebas. Ocultarían el mismo problema, y también un error real que solo aparece a veces.\n\nTambién digo lo que perdemos: mientras una prueba está en esa lista, su regla no está protegida. Una regla sobre dinero o stock la repararía primero, sin moverla.\n\nPara el trimestre, propongo dos números a la vista del equipo: cuántas ejecuciones rojas no fueron causadas por el cambio y cuánto espera la gente. Una persona por semana mira las ejecuciones rojas de `main`, por turnos, con tiempo reservado para eso. Si `main` está roja por una razón real, repararla viene antes del trabajo nuevo, o revertimos.\n\nMostraría los números a la gerencia después de dos semanas. Si los fallos falsos no bajaran claramente, me habría equivocado en las causas y volvería con otro plan, incluida la opción de quitar la comprobación. No pediría a la gente que confiara en ella. La confianza vuelve cuando el rojo acierta varias veces seguidas."
+        },
+        "rubric": [
+          {
+            "en": "Accepts that the complaint is fair, and asks for a short time with numbers in return",
+            "pt-BR": "Aceita que a reclamação é justa e pede um prazo curto, com números em troca",
+            "es": "Acepta que la queja es justa y pide un plazo corto, con números a cambio"
+          },
+          {
+            "en": "Classifies real failures before choosing a repair",
+            "pt-BR": "Classifica falhas reais antes de escolher um conserto",
+            "es": "Clasifica fallos reales antes de elegir una reparación"
+          },
+          {
+            "en": "Takes unstable tests out of the required check, with an owner and a date, and says what is lost",
+            "pt-BR": "Tira os testes instáveis da verificação obrigatória, com responsável e data, e diz o que se perde",
+            "es": "Saca las pruebas inestables de la comprobación obligatoria, con responsable y fecha, y dice qué se pierde"
+          },
+          {
+            "en": "Does not hide the problem with automatic repetition",
+            "pt-BR": "Não esconde o problema com repetição automática",
+            "es": "No oculta el problema con repetición automática"
+          },
+          {
+            "en": "Defines how to know if the plan failed",
+            "pt-BR": "Define como saber se o plano falhou",
+            "es": "Define cómo saber si el plan falló"
+          }
+        ]
+      }
+    ]
+  }
+]

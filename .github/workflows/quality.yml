@@ -72,5 +72,7 @@ jobs:
         run: python -m scripts.deployment_smoke
       - name: Exercises, planted defects and the commands of each answer
         run: python -m scripts.practice_contract --run
+      - name: Pages of the assessments, and the quizzes that can be proved
+        run: python -m scripts.assessments --run
       - name: External workflow checkers (fixed versions, verified hashes)
         run: python -m scripts.external_checkers

@@ -7,7 +7,7 @@ import zipfile
 from contextlib import redirect_stdout
 from pathlib import Path
 
-from practice.check import PRACTICE, ROOT, main, read_exercise
+from practice.check import PRACTICE, ROOT, exercise_errors, main, read_exercise
 from scripts.external_checkers import DOWNLOADS, extract
 from scripts.practice_contract import contract_errors, fill, names
 from scripts.workflow import Unreadable, load, step_errors, workflow_errors
@@ -188,6 +188,27 @@ class CommandTests(unittest.TestCase):
         failed, output = self.run_main("--file", "no-such-file.yml")
         self.assertTrue(failed)
         self.assertIn("Result: 1 problem(s).", output)
+
+
+class SeveralFilesTests(unittest.TestCase):
+    exercise = {"file": "a.yml", "kind": "data", "values": {"version": "2"},
+                "also": {"b.yml": {"values": {"jobs.a.steps.0.run": "ls"}}}}
+    workflow = ("on: push\npermissions: {}\njobs:\n  a:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n"
+                "    steps:\n      - run: ls\n")
+
+    def test_each_file_has_its_own_rules(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "a.yml").write_text("version: 2\n", encoding="utf-8")
+            Path(folder, "b.yml").write_text(self.workflow, encoding="utf-8")
+            self.assertEqual(exercise_errors(Path(folder), self.exercise), [])
+            changed = {"a.yml": "version: 1\n", "b.yml": self.workflow.replace("run: ls", "run: pwd")}
+            self.assertEqual(exercise_errors(Path(folder), self.exercise, changed),
+                             ["version: expected 2, found 1", "b.yml: jobs.a.steps.0.run: expected ls, found pwd"])
+
+    def test_the_published_answer(self):
+        failed, output = CommandTests.run_main(self, "m00/first-workflow", "--answer")
+        self.assertFalse(failed)
+        self.assertIn("m00/first-workflow/answer/tests.yml", output)
 
 
 class ExternalCheckerTests(unittest.TestCase):

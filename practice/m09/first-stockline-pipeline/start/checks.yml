@@ -1,0 +1,9 @@
+# Incomplete on purpose: this is all that the team has. Write the pipeline that the project asks for.
+name: Checks
+on: push
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "It works"

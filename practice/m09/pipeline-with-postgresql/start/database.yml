@@ -1,0 +1,121 @@
+# This file has problems on purpose. It is green, and it does not prove what its names say.
+name: Database
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      db:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: only-for-this-test
+        ports:
+          - "5432:5432"
+        options: --health-cmd "pg_isready -h 127.0.0.1 -U postgres" --health-interval 2s --health-timeout 5s --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the exact packages
+        run: python -m pip install --require-hashes -r requirements/postgres.txt
+      - name: Run the PostgreSQL tests
+        env:
+          STOCKLINE_TEST_DB: postgresql://postgres:only-for-this-test@127.0.0.1:5432/postgres
+        run: python -W error -m unittest discover -s tests_postgres
+
+  old-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      db:
+        image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+        env:
+          POSTGRES_PASSWORD: only-for-this-test
+        ports:
+          - "5432:5432"
+        options: --health-cmd "pg_isready -h 127.0.0.1 -U postgres" --health-interval 2s --health-timeout 5s --health-retries 15
+    steps:
+      - name: Bring the code that is already accepted
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements/postgres.txt
+      - name: Install the exact packages
+        run: python -m pip install --require-hashes -r requirements/postgres.txt
+      - name: The old code records three movements
+        env:
+          STOCKLINE_DB: postgresql://postgres:only-for-this-test@127.0.0.1:5432/postgres
+        run: python -c "import os; from app.stock import Stock; s = Stock(os.environ['STOCKLINE_DB']); s.move('BOLT-M8', 40); s.move('BOLT-M8', -15); s.move('NUT-M8', 7)"
+      - name: Take the data out of the database
+        env:
+          DATABASE: ${{ job.services.db.id }}
+        run: docker exec "$DATABASE" pg_dump --username postgres --no-owner postgres > old-stock.sql
+      - name: Keep the data for the next job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: old-stock
+          path: old-stock.sql
+
+  upgrade:
+    needs: old-data
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      db:
+        image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+        env:
+          POSTGRES_PASSWORD: only-for-this-test
+        ports:
+          - "5432:5432"
+        options: --health-cmd "pg_isready -h 127.0.0.1 -U postgres" --health-interval 2s --health-timeout 5s --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements/postgres.txt
+      - name: Install the exact packages
+        run: python -m pip install --require-hashes -r requirements/postgres.txt
+      - name: Bring the old data
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: old-stock
+      - name: Put the old data in this database
+        env:
+          DATABASE: ${{ job.services.db.id }}
+        run: docker exec --interactive "$DATABASE" psql --username postgres --quiet postgres < old-stock.sql
+      - name: The new code reads it and records one more
+        env:
+          STOCKLINE_DB: postgresql://postgres:only-for-this-test@127.0.0.1:5432/postgres
+        run: |
+          python -c "import os; from app.stock import Stock; s = Stock(os.environ['STOCKLINE_DB']); assert s.quantities() == {'BOLT-M8': 25, 'NUT-M8': 7}, s.quantities(); assert s.move('BOLT-M8', -5) == 20"
+
+  database:
+    needs: [tests, upgrade]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Skipped is not good enough
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          [[ "$RESULTS" != *failure* ]]

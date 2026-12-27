@@ -1,0 +1,126 @@
+{
+  "file": "measure.yml",
+  "triggers": [
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "echo \"$NUMBER:$(cat app/*.py | wc -l)\" > facts/size"
+  ],
+  "values": {
+    "jobs.measure.steps.2.with.name": "facts",
+    "jobs.measure.steps.2.with.path": "facts"
+  },
+  "expressions": {
+    "github.event.pull_request.number": "12"
+  },
+  "also": {
+    "comment.yml": {
+      "triggers": [
+        "workflow_run"
+      ],
+      "permissions": {
+        "actions": "read",
+        "pull-requests": "write"
+      },
+      "values": {
+        "on.workflow_run.workflows": [
+          "Measure"
+        ],
+        "permissions": {},
+        "jobs.comment.permissions": {
+          "actions": "read",
+          "pull-requests": "write"
+        },
+        "jobs.comment.steps.0.with.run-id": "${{ github.event.workflow_run.id }}",
+        "jobs.comment.steps.0.with.github-token": "${{ github.token }}",
+        "jobs.comment.steps.1.run": "[[ \"$(cat facts/size)\" =~ ^[0-9]{1,9}:[0-9]{1,9}$ ]]"
+      },
+      "notRun": {
+        "comment": "needs the artifact of another run and a pull request"
+      }
+    }
+  },
+  "startErrors": [
+    "permission not needed: pull-requests: write",
+    "jobs.measure.steps.2.with.path: expected facts, found .",
+    "comment.yml: permission not needed: contents: write",
+    "comment.yml: workflow_run downloads the code of a pull request: job comment, step 1",
+    "comment.yml: on.workflow_run.workflows: expected [\"Measure\"], found [\"measure.yml\"]",
+    "comment.yml: permissions: expected {}, found {\"contents\": \"write\", \"pull-requests\": \"write\"}",
+    "comment.yml: jobs.comment.permissions: expected {\"actions\": \"read\", \"pull-requests\": \"write\"}, found (nothing)",
+    "comment.yml: jobs.comment.steps.0.with.run-id: expected ${{ github.event.workflow_run.id }}, found (nothing)",
+    "comment.yml: jobs.comment.steps.0.with.github-token: expected ${{ github.token }}, found (nothing)",
+    "comment.yml: jobs.comment.steps.1.run: expected [[ \"$(cat facts/size)\" =~ ^[0-9]{1,9}:[0-9]{1,9}$ ]], found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "a write permission beside the code of a stranger",
+      "find": "  contents: read\n",
+      "replace": "  contents: read\n  pull-requests: write\n",
+      "errors": [
+        "permission not needed: pull-requests: write"
+      ]
+    },
+    {
+      "name": "the whole folder travels",
+      "find": "path: facts",
+      "replace": "path: .",
+      "errors": [
+        "jobs.measure.steps.2.with.path: expected facts, found ."
+      ]
+    },
+    {
+      "name": "the name of the file in place of the name of the workflow",
+      "file": "comment.yml",
+      "find": "workflows: [Measure]",
+      "replace": "workflows: [measure.yml]",
+      "errors": [
+        "comment.yml: on.workflow_run.workflows: expected [\"Measure\"], found [\"measure.yml\"]"
+      ]
+    },
+    {
+      "name": "the trusted workflow downloads the proposed code",
+      "file": "comment.yml",
+      "find": "    steps:\n",
+      "replace": "    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          ref: ${{ github.event.workflow_run.head_sha }}\n          persist-credentials: false\n",
+      "errors": [
+        "comment.yml: workflow_run downloads the code of a pull request: job comment, step 1",
+        "comment.yml: jobs.comment.steps.0.with.run-id: expected ${{ github.event.workflow_run.id }}, found (nothing)",
+        "comment.yml: jobs.comment.steps.0.with.github-token: expected ${{ github.token }}, found (nothing)",
+        "comment.yml: jobs.comment.steps.1.run: expected [[ \"$(cat facts/size)\" =~ ^[0-9]{1,9}:[0-9]{1,9}$ ]], found (nothing)"
+      ]
+    },
+    {
+      "name": "the artifact of another run is not found",
+      "file": "comment.yml",
+      "find": "          run-id: ${{ github.event.workflow_run.id }}\n          github-token: ${{ github.token }}\n",
+      "replace": "",
+      "errors": [
+        "comment.yml: jobs.comment.steps.0.with.run-id: expected ${{ github.event.workflow_run.id }}, found (nothing)",
+        "comment.yml: jobs.comment.steps.0.with.github-token: expected ${{ github.token }}, found (nothing)"
+      ]
+    },
+    {
+      "name": "a text that only contains numbers is accepted",
+      "file": "comment.yml",
+      "find": "=~ ^[0-9]{1,9}:[0-9]{1,9}$ ]]",
+      "replace": "=~ [0-9]{1,9}:[0-9]{1,9} ]]",
+      "errors": [
+        "comment.yml: jobs.comment.steps.1.run: expected [[ \"$(cat facts/size)\" =~ ^[0-9]{1,9}:[0-9]{1,9}$ ]], found [[ \"$(cat facts/size)\" =~ [0-9]{1,9}:[0-9]{1,9} ]]"
+      ]
+    },
+    {
+      "name": "a permission that nobody uses",
+      "file": "comment.yml",
+      "find": "      actions: read\n",
+      "replace": "      actions: read\n      contents: write\n",
+      "errors": [
+        "comment.yml: job comment: permission not needed: contents: write",
+        "comment.yml: jobs.comment.permissions: expected {\"actions\": \"read\", \"pull-requests\": \"write\"}, found {\"actions\": \"read\", \"contents\": \"write\", \"pull-requests\": \"write\"}"
+      ]
+    }
+  ]
+}

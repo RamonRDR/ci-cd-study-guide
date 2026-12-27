@@ -1,0 +1,68 @@
+{
+  "file": "wheels.yml",
+  "triggers": [
+    "pull_request",
+    "push"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m pip download --require-hashes -r requirements/postgres.txt --dest wheels",
+    "python -m pip install --no-index --find-links wheels --require-hashes -r requirements/postgres.txt"
+  ],
+  "values": {
+    "jobs.driver.steps.2.id": "wheels",
+    "jobs.driver.steps.2.with.path": "wheels",
+    "jobs.driver.steps.2.with.key": "wheels-${{ runner.os }}-3.12-${{ hashFiles('requirements/postgres.txt') }}",
+    "jobs.driver.steps.3.if": "steps.wheels.outputs.cache-hit != 'true'"
+  },
+  "startErrors": [
+    "missing command: python -m pip install --no-index --find-links wheels --require-hashes -r requirements/postgres.txt",
+    "jobs.driver.steps.2.with.path: expected wheels, found ~/.cache/pip",
+    "jobs.driver.steps.2.with.key: expected wheels-${{ runner.os }}-3.12-${{ hashFiles('requirements/postgres.txt') }}, found wheels-${{ runner.os }}-3.12-${{ github.sha }}",
+    "jobs.driver.steps.3.if: expected steps.wheels.outputs.cache-hit != 'true', found steps.wheels.outputs.cache-hit == 'false'"
+  ],
+  "defects": [
+    {
+      "name": "a folder that this job does not fill",
+      "find": "path: wheels",
+      "replace": "path: ~/.cache/pip",
+      "errors": [
+        "jobs.driver.steps.2.with.path: expected wheels, found ~/.cache/pip"
+      ]
+    },
+    {
+      "name": "a new key at each commit",
+      "find": "hashFiles('requirements/postgres.txt')",
+      "replace": "github.sha",
+      "errors": [
+        "jobs.driver.steps.2.with.key: expected wheels-${{ runner.os }}-3.12-${{ hashFiles('requirements/postgres.txt') }}, found wheels-${{ runner.os }}-3.12-${{ github.sha }}"
+      ]
+    },
+    {
+      "name": "an empty answer is not false",
+      "find": "cache-hit != 'true'",
+      "replace": "cache-hit == 'false'",
+      "errors": [
+        "jobs.driver.steps.3.if: expected steps.wheels.outputs.cache-hit != 'true', found steps.wheels.outputs.cache-hit == 'false'"
+      ]
+    },
+    {
+      "name": "the content of the cache is not checked",
+      "find": "--find-links wheels --require-hashes -r requirements/postgres.txt",
+      "replace": "--find-links wheels psycopg",
+      "errors": [
+        "missing command: python -m pip install --no-index --find-links wheels --require-hashes -r requirements/postgres.txt"
+      ]
+    },
+    {
+      "name": "the condition reads a step without an id",
+      "find": "        id: wheels\n",
+      "replace": "",
+      "errors": [
+        "jobs.driver.steps.2.id: expected wheels, found (nothing)"
+      ]
+    }
+  ]
+}
