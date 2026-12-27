@@ -10,6 +10,10 @@
   "commands": [
     "python -m unittest discover -s tests"
   ],
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
   "startErrors": [
     "job test: continue-on-error hides a failure",
     "job test, step 3: the command ignores its own failure",

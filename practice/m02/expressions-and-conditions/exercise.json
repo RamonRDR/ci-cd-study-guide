@@ -1,0 +1,73 @@
+{
+  "file": "checks.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m unittest discover -s tests",
+    "python -m app.server --version"
+  ],
+  "values": {
+    "jobs.test.steps.3.if": "vars.SHOW_VERSION == 'true'",
+    "jobs.test.steps.4.if": "github.event_name == 'pull_request'",
+    "jobs.test.steps.5.if": "github.event_name == 'push' && github.ref == 'refs/heads/main'"
+  },
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
+  "actionlint": [
+    "is always evaluated to true because extra characters are around ${{ }}"
+  ],
+  "startErrors": [
+    "jobs.test.steps.3.if: expected vars.SHOW_VERSION == 'true', found vars.SHOW_VERSION",
+    "jobs.test.steps.4.if: expected github.event_name == 'pull_request', found ${{ github.event_name }} == 'pull_request'",
+    "jobs.test.steps.5.if: expected github.event_name == 'push' && github.ref == 'refs/heads/main', found github.event_name == 'push' && github.ref == 'main'"
+  ],
+  "defects": [
+    {
+      "name": "text compared with a boolean",
+      "find": "vars.SHOW_VERSION == 'true'",
+      "replace": "vars.SHOW_VERSION == true",
+      "errors": [
+        "jobs.test.steps.3.if: expected vars.SHOW_VERSION == 'true', found vars.SHOW_VERSION == true"
+      ]
+    },
+    {
+      "name": "negation without the expression marks",
+      "find": "vars.SHOW_VERSION == 'true'",
+      "replace": "'!vars.SHOW_VERSION'",
+      "errors": [
+        "jobs.test.steps.3.if: expected vars.SHOW_VERSION == 'true', found !vars.SHOW_VERSION"
+      ]
+    },
+    {
+      "name": "condition that is always true",
+      "find": "if: github.event_name == 'pull_request'",
+      "replace": "if: ${{ github.event_name }} == 'pull_request'",
+      "errors": [
+        "jobs.test.steps.4.if: expected github.event_name == 'pull_request', found ${{ github.event_name }} == 'pull_request'"
+      ]
+    },
+    {
+      "name": "or instead of and",
+      "find": "'push' && github",
+      "replace": "'push' || github",
+      "errors": [
+        "jobs.test.steps.5.if: expected github.event_name == 'push' && github.ref == 'refs/heads/main', found github.event_name == 'push' || github.ref == 'refs/heads/main'"
+      ]
+    },
+    {
+      "name": "no condition",
+      "find": "        if: github.event_name == 'push' && github.ref == 'refs/heads/main'\n",
+      "replace": "",
+      "errors": [
+        "jobs.test.steps.5.if: expected github.event_name == 'push' && github.ref == 'refs/heads/main', found (nothing)"
+      ]
+    }
+  ]
+}

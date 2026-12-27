@@ -1,0 +1,78 @@
+{
+  "file": "tests.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m pip install --require-hashes -r requirements/postgres.txt",
+    "python -c \"import psycopg; print(psycopg.__version__)\""
+  ],
+  "values": {
+    "jobs.driver.steps.1.with.cache": "pip",
+    "jobs.driver.steps.1.with.cache-dependency-path": "requirements/postgres.txt",
+    "jobs.driver.steps.2.if": null
+  },
+  "notRun": {
+    "driver.3": "installs packages, and postgres_smoke installs the same file",
+    "driver.4": "needs the driver"
+  },
+  "startErrors": [
+    "missing command: python -m pip install --require-hashes -r requirements/postgres.txt",
+    "jobs.driver.steps.1.with.cache-dependency-path: expected requirements/postgres.txt, found requirements/postgres.in",
+    "jobs.driver.steps.2.if: expected (nothing), found steps.python.outputs.cache-hit != 'true'"
+  ],
+  "defects": [
+    {
+      "name": "key from the file without hashes",
+      "find": "cache-dependency-path: requirements/postgres.txt",
+      "replace": "cache-dependency-path: requirements/postgres.in",
+      "errors": [
+        "jobs.driver.steps.1.with.cache-dependency-path: expected requirements/postgres.txt, found requirements/postgres.in"
+      ]
+    },
+    {
+      "name": "key from the file of another job",
+      "find": "cache-dependency-path: requirements/postgres.txt",
+      "replace": "cache-dependency-path: requirements/dev.txt",
+      "errors": [
+        "jobs.driver.steps.1.with.cache-dependency-path: expected requirements/postgres.txt, found requirements/dev.txt"
+      ]
+    },
+    {
+      "name": "no path for the key",
+      "find": "          cache-dependency-path: requirements/postgres.txt\n",
+      "replace": "",
+      "errors": [
+        "jobs.driver.steps.1.with.cache-dependency-path: expected requirements/postgres.txt, found (nothing)"
+      ]
+    },
+    {
+      "name": "installation skipped after a hit",
+      "find": "      - name: Install the exact packages\n",
+      "replace": "      - name: Install the exact packages\n        if: steps.python.outputs.cache-hit != 'true'\n",
+      "errors": [
+        "jobs.driver.steps.2.if: expected (nothing), found steps.python.outputs.cache-hit != 'true'"
+      ]
+    },
+    {
+      "name": "cache trusted without hashes",
+      "find": "--require-hashes ",
+      "replace": "",
+      "errors": [
+        "missing command: python -m pip install --require-hashes -r requirements/postgres.txt"
+      ]
+    },
+    {
+      "name": "no cache",
+      "find": "          cache: pip\n",
+      "replace": "",
+      "errors": [
+        "jobs.driver.steps.1.with.cache: expected pip, found (nothing)"
+      ]
+    }
+  ]
+}

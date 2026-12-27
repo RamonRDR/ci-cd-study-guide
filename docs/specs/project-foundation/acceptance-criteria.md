@@ -23,8 +23,20 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-02.01 · Seven M00 lessons in three languages, with the same code, answers and navigation
 - [x] AC-02.02 · Every output shown observed on Linux or in a GitHub run, and each limit of the verification written in the lesson
 - [x] AC-02.03 · The checker accepts each answer and rejects the start and every planted defect
-- [ ] AC-02.04 · actionlint and zizmor, with a fixed version and a verified hash, accept every correct workflow
-- [ ] AC-02.05 · The commands of each answer pass on Ubuntu and Windows
-- [ ] AC-02.06 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-02.07 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-02.08 · Authorized squash and check of main after the merge
+- [x] AC-02.04 · actionlint and zizmor, with a fixed version and a verified hash, accept every correct workflow
+- [x] AC-02.05 · The commands of each answer pass on Ubuntu and Windows
+- [x] AC-02.06 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-02.07 · Codex Review and separate audit on the exact HEAD
+- [x] AC-02.08 · Authorized squash and check of main after the merge
+
+## Sprint 3
+
+- [x] AC-03.01 · Twenty-four lessons of M01, M02 and M03 in three languages, with the same code, answers and navigation
+- [x] AC-03.02 · Every output shown observed on Linux or in a local imitation of GitHub Actions, and each limit of the verification written in the lesson
+- [x] AC-03.03 · The checker accepts each answer and rejects the start and every planted defect
+- [x] AC-03.04 · Stockline 0.2.0 passes the same tests with SQLite, and its PostgreSQL tests pass against a real server
+- [ ] AC-03.05 · actionlint and zizmor accept every correct workflow, on Ubuntu and Windows
+- [ ] AC-03.06 · The commands of each answer pass on Ubuntu, and on Windows where the exercise says so
+- [ ] AC-03.07 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-03.08 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-03.09 · Authorized squash and check of main after the merge

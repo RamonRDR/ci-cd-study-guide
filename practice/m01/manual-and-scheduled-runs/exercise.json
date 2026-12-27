@@ -1,0 +1,88 @@
+{
+  "file": "python-check.yml",
+  "triggers": [
+    "workflow_dispatch",
+    "schedule"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "echo \"Reason: $REASON\"",
+    "python -m unittest discover -s tests"
+  ],
+  "values": {
+    "on.workflow_dispatch.inputs.python.type": "choice",
+    "on.workflow_dispatch.inputs.python.options": [
+      "3.12",
+      "3.13",
+      "3.14"
+    ],
+    "on.schedule.0.cron": "17 6 * * 1",
+    "jobs.test.steps.1.with.python-version": "${{ inputs.python || '3.12' }}",
+    "jobs.test.steps.2.env.REASON": "${{ inputs.reason || 'scheduled run' }}"
+  },
+  "expressions": {
+    "inputs.reason || 'scheduled run'": "scheduled run"
+  },
+  "startErrors": [
+    "missing command: echo \"Reason: $REASON\"",
+    "on.workflow_dispatch.inputs.python.type: expected choice, found string",
+    "on.workflow_dispatch.inputs.python.options: expected [\"3.12\", \"3.13\", \"3.14\"], found (nothing)",
+    "on.schedule.0.cron: expected 17 6 * * 1, found 17 3 * * *",
+    "jobs.test.steps.1.with.python-version: expected ${{ inputs.python || '3.12' }}, found ${{ inputs.python }}",
+    "jobs.test.steps.2.env.REASON: expected ${{ inputs.reason || 'scheduled run' }}, found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "free text instead of a list",
+      "find": "type: choice",
+      "replace": "type: string",
+      "errors": [
+        "on.workflow_dispatch.inputs.python.type: expected choice, found string"
+      ]
+    },
+    {
+      "name": "local time written as UTC",
+      "find": "\"17 6 * * 1\"",
+      "replace": "\"17 3 * * 1\"",
+      "errors": [
+        "on.schedule.0.cron: expected 17 6 * * 1, found 17 3 * * 1"
+      ]
+    },
+    {
+      "name": "fields in the wrong order",
+      "find": "\"17 6 * * 1\"",
+      "replace": "\"6 17 * * 1\"",
+      "errors": [
+        "on.schedule.0.cron: expected 17 6 * * 1, found 6 17 * * 1"
+      ]
+    },
+    {
+      "name": "no value in a scheduled run",
+      "find": " || '3.12' }}",
+      "replace": " }}",
+      "errors": [
+        "jobs.test.steps.1.with.python-version: expected ${{ inputs.python || '3.12' }}, found ${{ inputs.python }}"
+      ]
+    },
+    {
+      "name": "input written inside the command",
+      "find": "echo \"Reason: $REASON\"",
+      "replace": "echo \"Reason: ${{ inputs.reason }}\"",
+      "errors": [
+        "missing command: echo \"Reason: $REASON\""
+      ]
+    },
+    {
+      "name": "no button",
+      "find": "  workflow_dispatch:\n",
+      "replace": "  repository_dispatch:\n",
+      "errors": [
+        "missing trigger: workflow_dispatch",
+        "on.workflow_dispatch.inputs.python.type: expected choice, found (nothing)",
+        "on.workflow_dispatch.inputs.python.options: expected [\"3.12\", \"3.13\", \"3.14\"], found (nothing)"
+      ]
+    }
+  ]
+}

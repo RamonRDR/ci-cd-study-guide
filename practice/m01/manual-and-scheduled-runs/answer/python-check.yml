@@ -1,0 +1,38 @@
+name: Python check
+on:
+  workflow_dispatch:
+    inputs:
+      python:
+        description: Python version
+        type: choice
+        options: ["3.12", "3.13", "3.14"]
+        default: "3.12"
+      reason:
+        description: Why you start it
+        type: string
+        required: true
+  schedule:
+    # Monday, 06:17 UTC (03:17 in Brasilia)
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ inputs.python || '3.12' }}
+      - name: Show the reason
+        env:
+          REASON: ${{ inputs.reason || 'scheduled run' }}
+        run: |
+          echo "Reason: $REASON"
+      - name: Run the tests
+        run: python -m unittest discover -s tests

@@ -1,0 +1,81 @@
+{
+  "file": "count.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "echo \"total=$total\" >> \"$GITHUB_OUTPUT\""
+  ],
+  "values": {
+    "jobs.count.outputs.total": "${{ steps.tests.outputs.total }}",
+    "jobs.count.steps.1.id": "tests",
+    "jobs.report.needs": "count",
+    "jobs.report.steps.0.env.TOTAL": "${{ needs.count.outputs.total }}"
+  },
+  "expressions": {
+    "needs.count.outputs.total": "9"
+  },
+  "actionlint": [
+    "property \"tests\" is not defined in object type {}"
+  ],
+  "startErrors": [
+    "missing command: echo \"total=$total\" >> \"$GITHUB_OUTPUT\"",
+    "jobs.count.steps.1.id: expected tests, found (nothing)",
+    "jobs.report.needs: expected count, found (nothing)",
+    "jobs.report.steps.0.env.TOTAL: expected ${{ needs.count.outputs.total }}, found ${{ steps.tests.outputs.total }}"
+  ],
+  "defects": [
+    {
+      "name": "value only printed",
+      "find": " >> \"$GITHUB_OUTPUT\"",
+      "replace": "",
+      "errors": [
+        "missing command: echo \"total=$total\" >> \"$GITHUB_OUTPUT\""
+      ]
+    },
+    {
+      "name": "old command",
+      "find": "echo \"total=$total\" >> \"$GITHUB_OUTPUT\"",
+      "replace": "echo \"::set-output name=total::$total\"",
+      "errors": [
+        "missing command: echo \"total=$total\" >> \"$GITHUB_OUTPUT\""
+      ]
+    },
+    {
+      "name": "job output missing",
+      "find": "    outputs:\n      total: ${{ steps.tests.outputs.total }}\n",
+      "replace": "",
+      "errors": [
+        "jobs.count.outputs.total: expected ${{ steps.tests.outputs.total }}, found (nothing)"
+      ]
+    },
+    {
+      "name": "no dependency",
+      "find": "    needs: count\n",
+      "replace": "",
+      "errors": [
+        "jobs.report.needs: expected count, found (nothing)"
+      ]
+    },
+    {
+      "name": "step of another job",
+      "find": "${{ needs.count.outputs.total }}",
+      "replace": "${{ steps.tests.outputs.total }}",
+      "errors": [
+        "jobs.report.steps.0.env.TOTAL: expected ${{ needs.count.outputs.total }}, found ${{ steps.tests.outputs.total }}"
+      ]
+    },
+    {
+      "name": "other name in the job output",
+      "find": "      total: ${{",
+      "replace": "      count: ${{",
+      "errors": [
+        "jobs.count.outputs.total: expected ${{ steps.tests.outputs.total }}, found (nothing)"
+      ]
+    }
+  ]
+}

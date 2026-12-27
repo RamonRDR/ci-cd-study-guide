@@ -76,7 +76,7 @@ Después haz el commit, envíalo y abre la pestaña Actions del repositorio. Ant
 
 ```bash
 git add .gitignore app tests
-git commit -m "feat: add Stockline 0.1.0"
+git commit -m "feat: add Stockline"
 git push
 ```
 

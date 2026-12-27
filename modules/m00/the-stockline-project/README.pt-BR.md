@@ -54,7 +54,7 @@ Os testes e a versão, em uma máquina Linux. O tempo muda a cada execução:
 Ran 9 tests in 1.076s
 
 OK
-stockline 0.1.0
+stockline 0.2.0
 ```
 
 As duas respostas da API, como o `curl` mostra. O PowerShell mostra os mesmos dados em forma de tabela:

@@ -3,6 +3,7 @@
 The reader accepts the part of YAML that this guide uses: indented mappings and lists, plain and
 quoted values, [flow, lists], {} and text blocks with |. It refuses the rest instead of guessing.
 """
+import json
 import re
 
 PINNED = re.compile(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)+@[0-9a-f]{40}")
@@ -13,6 +14,7 @@ JOB_KEYS = {"name", "permissions", "needs", "if", "runs-on", "snapshot", "enviro
 STEP_KEYS = {"id", "if", "name", "uses", "run", "working-directory", "shell", "with", "env", "continue-on-error",
              "timeout-minutes", "background", "wait", "wait-all", "cancel", "parallel"}
 ACTIONS = ("uses", "run", "wait", "wait-all", "cancel", "parallel")
+IMAGE = re.compile(r"[a-z0-9./_-]+:[A-Za-z0-9._-]+@sha256:[0-9a-f]{64}")
 KEY = re.compile(r"""("[^"]*"|'[^']*'|[^\s\[\]{}"'#&*!|>%@`,][^:#]*?)\s*:(?:\s+(.*))?$""")
 
 
@@ -178,6 +180,44 @@ def commands(step):
     return [line.strip() for line in script.splitlines()] if isinstance(script, str) else []
 
 
+def lookup(workflow, path):
+    """Follow a path like jobs.test.steps.0.if; a list position is a number. Return None if it is missing."""
+    value = workflow
+    for part in path.split("."):
+        if isinstance(value, list) and part.isdigit() and int(part) < len(value):
+            value = value[int(part)]
+        elif isinstance(value, dict) and part in value:
+            value = value[part]
+        else:
+            return None
+    return value
+
+
+def value_errors(workflow, expected):
+    """An exercise can ask for the exact value of some keys; null means that the key must not exist."""
+    errors = []
+    for path, value in expected.items():
+        actual = lookup(workflow, path)
+        if actual != value:
+            shown = ["(nothing)" if item is None else item if isinstance(item, str) else json.dumps(item)
+                     for item in (value, actual)]
+            errors.append("%s: expected %s, found %s" % (path, shown[0], shown[1]))
+    return errors
+
+
+def image_errors(job, where):
+    services = job.get("services")
+    images = dict(services) if isinstance(services, dict) else {}
+    if "container" in job:
+        images["container"] = job["container"]
+    result = []
+    for name, value in images.items():
+        image = value.get("image", "") if isinstance(value, dict) else value
+        if not (isinstance(image, str) and IMAGE.fullmatch(image)):
+            result.append("%s: image without a tag and a digest: %s: %s" % (where, name, image))
+    return result
+
+
 def step_errors(step, where):
     if not isinstance(step, dict):
         return [where + ": a step must be a mapping"]
@@ -187,7 +227,7 @@ def step_errors(step, where):
     action = step.get("uses", "./")
     if not (isinstance(action, str) and (action.startswith("./") or PINNED.fullmatch(action))):
         errors.append("%s: action without a full commit SHA: %s" % (where, action))
-    if step.get("continue-on-error", "false") != "false":
+    if step.get("continue-on-error") == "true":
         errors.append(where + ": continue-on-error hides a failure")
     if any(re.search(r"\|\|\s*(true|exit 0)\b", line) for line in commands(step)):
         errors.append(where + ": the command ignores its own failure")
@@ -208,8 +248,9 @@ def job_errors(name, job, jobs):
         errors.append(where + ": timeout-minutes must be a whole number of minutes")
     errors.extend("%s: needs a job that does not exist: %s" % (where, needed)
                   for needed in names(job.get("needs", [])) if needed not in jobs)
-    if job.get("continue-on-error", "false") != "false":
+    if job.get("continue-on-error") == "true":
         errors.append(where + ": continue-on-error hides a failure")
+    errors.extend(image_errors(job, where))
     steps = job.get("steps")
     if not isinstance(steps, list):
         return errors + [where + ": no steps"]
@@ -236,7 +277,7 @@ def command_errors(command, jobs):
 
 
 def workflow_errors(text, exercise=None):
-    """List the problems of a workflow. An exercise adds triggers, commands and permissions."""
+    """List the problems of a workflow. An exercise adds triggers, commands, permissions and exact values."""
     exercise = exercise or {}
     try:
         workflow = load(text)
@@ -263,4 +304,4 @@ def workflow_errors(text, exercise=None):
             errors.extend("job %s: %s" % (name, error) for error in permission_errors(job["permissions"], allowed or {}))
     for command in exercise.get("commands", ()):
         errors.extend(command_errors(command, jobs))
-    return errors
+    return errors + value_errors(workflow, exercise.get("values", {}))

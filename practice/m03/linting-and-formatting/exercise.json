@@ -1,0 +1,75 @@
+{
+  "file": "tests.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m pip install --require-hashes -r requirements/dev.txt",
+    "ruff check",
+    "ruff format --check"
+  ],
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
+  "startErrors": [
+    "missing command: python -m pip install --require-hashes -r requirements/dev.txt",
+    "missing command: ruff check",
+    "missing command: ruff format --check"
+  ],
+  "defects": [
+    {
+      "name": "errors fixed instead of reported",
+      "find": "ruff check\n",
+      "replace": "ruff check --fix\n",
+      "errors": [
+        "missing command: ruff check"
+      ]
+    },
+    {
+      "name": "format written instead of compared",
+      "find": "ruff format --check",
+      "replace": "ruff format",
+      "errors": [
+        "missing command: ruff format --check"
+      ]
+    },
+    {
+      "name": "errors shown but accepted",
+      "find": "ruff check\n",
+      "replace": "ruff check --exit-zero\n",
+      "errors": [
+        "missing command: ruff check"
+      ]
+    },
+    {
+      "name": "newest version of the tool",
+      "find": "--require-hashes -r requirements/dev.txt",
+      "replace": "--upgrade ruff",
+      "errors": [
+        "missing command: python -m pip install --require-hashes -r requirements/dev.txt"
+      ]
+    },
+    {
+      "name": "installation without hashes",
+      "find": "--require-hashes ",
+      "replace": "",
+      "errors": [
+        "missing command: python -m pip install --require-hashes -r requirements/dev.txt"
+      ]
+    },
+    {
+      "name": "format failure ignored",
+      "find": "ruff format --check",
+      "replace": "ruff format --check || true",
+      "errors": [
+        "job lint, step 5: the command ignores its own failure",
+        "missing command: ruff format --check"
+      ]
+    }
+  ]
+}

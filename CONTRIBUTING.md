@@ -23,3 +23,9 @@ This one downloads actionlint and zizmor, and needs x86-64 Linux or Windows:
 ```bash
 python -m scripts.external_checkers
 ```
+
+This one needs Linux with Docker. It starts a disposable PostgreSQL, runs the tests of Stockline against it and removes it:
+
+```bash
+python -m scripts.postgres_smoke
+```

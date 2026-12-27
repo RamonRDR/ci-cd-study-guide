@@ -25,3 +25,16 @@ Checked locally on 2026-12-27 on Linux, with Python 3.13:
 - actionlint 1.7.12 and zizmor 1.33.1 report nothing on the correct workflows. actionlint finds two of the three mistakes of the exercise about local checks, as the lesson says.
 
 Not verified: the example workflows were not started on GitHub, the steps on the GitHub pages were read in the documentation and not tried with a new account, and the PowerShell commands of the lessons were run with PowerShell 7 on Linux, not on Windows.
+
+## Sprint 3
+
+Sprint 2 closed on 2026-12-27: PR 3 squashed as `6d8d395`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-27 on Linux:
+
+- The checker accepts the 18 answers and rejects the 18 starts and the 115 planted defects, 92 of them new.
+- The example workflows of the lessons ran with act 0.2.99, which imitates GitHub Actions in containers, except where the lesson says otherwise. The outputs shown come from those runs or from the local commands.
+- Stockline 0.2.0 passes its 9 tests with SQLite and its 5 tests with PostgreSQL 17. Without the lock, the test of simultaneous withdrawals fails in most runs, but not in all.
+- Every package of `stockline/requirements` has an exact version and hashes.
+
+Not verified: nothing of these modules was started on GitHub. act does not imitate concurrency groups, rulesets, the pages of a run or Windows runners, and could not complete the upload of an artifact; those parts come from the documentation read in December 2026. The PowerShell commands were run with PowerShell 7 on Linux.

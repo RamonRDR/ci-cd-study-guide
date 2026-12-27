@@ -23,8 +23,20 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-02.01 · Sete aulas do M00 em três idiomas, com o mesmo código, respostas e navegação
 - [x] AC-02.02 · Toda saída mostrada foi observada no Linux ou em uma execução do GitHub, e cada limite da conferência está escrito na aula
 - [x] AC-02.03 · O verificador aceita cada resposta e recusa o início e todo defeito plantado
-- [ ] AC-02.04 · actionlint e zizmor, com versão fixa e hash conferido, aceitam todo workflow correto
-- [ ] AC-02.05 · Os comandos de cada resposta passam no Ubuntu e no Windows
-- [ ] AC-02.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-02.07 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-02.08 · Squash autorizado e conferência da main depois do merge
+- [x] AC-02.04 · actionlint e zizmor, com versão fixa e hash conferido, aceitam todo workflow correto
+- [x] AC-02.05 · Os comandos de cada resposta passam no Ubuntu e no Windows
+- [x] AC-02.06 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-02.07 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-02.08 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 3
+
+- [x] AC-03.01 · Vinte e quatro aulas do M01, M02 e M03 em três idiomas, com o mesmo código, respostas e navegação
+- [x] AC-03.02 · Toda saída mostrada foi observada no Linux ou em uma imitação local do GitHub Actions, e cada limite da conferência está escrito na aula
+- [x] AC-03.03 · O verificador aceita cada resposta e recusa o início e todo defeito plantado
+- [x] AC-03.04 · O Stockline 0.2.0 passa nos mesmos testes com SQLite, e os testes dele com PostgreSQL passam em um servidor real
+- [ ] AC-03.05 · actionlint e zizmor aceitam todo workflow correto, no Ubuntu e no Windows
+- [ ] AC-03.06 · Os comandos de cada resposta passam no Ubuntu, e no Windows quando o exercício pede
+- [ ] AC-03.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-03.08 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-03.09 · Squash autorizado e conferência da main depois do merge

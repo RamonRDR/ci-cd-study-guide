@@ -9,7 +9,7 @@ from pathlib import Path
 
 from practice.check import PRACTICE, ROOT, main, read_exercise
 from scripts.external_checkers import DOWNLOADS, extract
-from scripts.practice_contract import contract_errors, names
+from scripts.practice_contract import contract_errors, fill, names
 from scripts.workflow import Unreadable, load, workflow_errors
 
 GOOD = (PRACTICE / "m00/first-workflow/answer/tests.yml").read_text(encoding="utf-8")
@@ -85,6 +85,35 @@ class RuleTests(unittest.TestCase):
         text = GOOD + "  other:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - run: make\n"
         self.assertEqual(workflow_errors(text, {"commands": ["make"]}),
                          ["job other, step 1: the code is not on the runner yet"])
+
+    def test_values(self):
+        for path, value, expected in (
+                ("on.push.branches", ["main"], []),
+                ("jobs.test.steps.2.name", "Run the tests", []),
+                ("jobs.test.if", None, []),
+                ("jobs.test.needs", "lint", ["jobs.test.needs: expected lint, found (nothing)"]),
+                ("on.push.branches", None, ['on.push.branches: expected (nothing), found ["main"]']),
+                ("jobs.test.steps.9.run", "x", ["jobs.test.steps.9.run: expected x, found (nothing)"])):
+            with self.subTest(path=path, value=value):
+                self.assertEqual(workflow_errors(GOOD, {"values": {path: value}}), expected)
+
+    def test_images_need_a_tag_and_a_digest(self):
+        digest = "@sha256:" + "a" * 64
+        text = GOOD.replace("    timeout-minutes: 5\n", "    timeout-minutes: 5\n    container: %s\n    services:\n      db:\n        image: %s\n")
+        self.assertEqual(workflow_errors(text % (("python:3.12" + digest,) * 2)), [])
+        self.assertEqual(workflow_errors(text % ("python:3.12", "postgres" + digest)),
+                         ["job test: image without a tag and a digest: db: postgres" + digest,
+                          "job test: image without a tag and a digest: container: python:3.12"])
+
+    def test_a_failure_may_be_allowed_by_an_expression_only(self):
+        text = GOOD.replace("    timeout-minutes: 5\n", "    timeout-minutes: 5\n    continue-on-error: %s\n")
+        self.assertEqual(workflow_errors(text % "${{ matrix.experimental }}"), [])
+        self.assertEqual(workflow_errors(text % "true"), ["job test: continue-on-error hides a failure"])
+
+    def test_expressions_need_a_value(self):
+        self.assertEqual(fill("a ${{ matrix.os }} ${{x}}", {"matrix.os": "b", "x": "c"}), "a b c")
+        with self.assertRaisesRegex(ValueError, "secrets.X"):
+            fill("${{ secrets.X }}", {})
 
     def test_exercises(self):
         self.assertTrue(names())

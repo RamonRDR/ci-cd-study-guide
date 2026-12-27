@@ -1,0 +1,81 @@
+{
+  "file": "matrix.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m unittest discover -s tests"
+  ],
+  "values": {
+    "jobs.test.runs-on": "${{ matrix.os }}",
+    "jobs.test.strategy.fail-fast": "false",
+    "jobs.test.strategy.matrix.os": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "jobs.test.strategy.matrix.python": [
+      "3.12",
+      "3.13"
+    ],
+    "jobs.test.strategy.matrix.exclude": null,
+    "jobs.test.strategy.matrix.include.0.os": "ubuntu-latest",
+    "jobs.test.strategy.matrix.include.0.python": "3.14",
+    "jobs.test.steps.1.with.python-version": "${{ matrix.python }}"
+  },
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
+  "startErrors": [
+    "jobs.test.runs-on: expected ${{ matrix.os }}, found ubuntu-latest",
+    "jobs.test.strategy.fail-fast: expected false, found (nothing)",
+    "jobs.test.strategy.matrix.include.0.os: expected ubuntu-latest, found (nothing)",
+    "jobs.test.steps.1.with.python-version: expected ${{ matrix.python }}, found 3.12"
+  ],
+  "defects": [
+    {
+      "name": "one system for every job",
+      "find": "runs-on: ${{ matrix.os }}",
+      "replace": "runs-on: windows-latest",
+      "errors": [
+        "jobs.test.runs-on: expected ${{ matrix.os }}, found windows-latest"
+      ]
+    },
+    {
+      "name": "one version for every job",
+      "find": "python-version: ${{ matrix.python }}",
+      "replace": "python-version: \"3.13\"",
+      "errors": [
+        "jobs.test.steps.1.with.python-version: expected ${{ matrix.python }}, found 3.13"
+      ]
+    },
+    {
+      "name": "first failure cancels the others",
+      "find": "fail-fast: false",
+      "replace": "fail-fast: true",
+      "errors": [
+        "jobs.test.strategy.fail-fast: expected false, found true"
+      ]
+    },
+    {
+      "name": "new version in every system",
+      "find": "python: [\"3.12\", \"3.13\"]",
+      "replace": "python: [\"3.12\", \"3.13\", \"3.14\"]",
+      "errors": [
+        "jobs.test.strategy.matrix.python: expected [\"3.12\", \"3.13\"], found [\"3.12\", \"3.13\", \"3.14\"]"
+      ]
+    },
+    {
+      "name": "included job without a system",
+      "find": "          - os: ubuntu-latest\n            python: \"3.14\"",
+      "replace": "          - python: \"3.14\"",
+      "errors": [
+        "jobs.test.strategy.matrix.include.0.os: expected ubuntu-latest, found (nothing)"
+      ]
+    }
+  ]
+}

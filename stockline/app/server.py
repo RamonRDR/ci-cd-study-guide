@@ -1,4 +1,5 @@
 """HTTP layer of Stockline (standard library only)."""
+
 import json
 import os
 import signal
@@ -36,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
         length = self.headers.get("Content-Length", "")
         if not (length.isascii() and length.isdigit()) or int(length) > MAX_BODY:
             self.close_connection = True
-            return self.reply(413, {"error": "send Content-Length up to %d" % MAX_BODY})
+            return self.reply(413, {"error": f"send Content-Length up to {MAX_BODY}"})
         body = self.rfile.read(int(length))
         if self.path != "/movements":
             return self.reply(404, {"error": "not found"})
@@ -52,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
         return self.reply(201, {"sku": sku, "quantity": quantity})
 
     def log_message(self, format, *args):
-        print("%s %s" % (self.address_string(), format % args), flush=True)
+        print(f"{self.address_string()} {format % args}", flush=True)
 
 
 def make_server(host, port, database):
@@ -68,9 +69,11 @@ def main(arguments=None):
     if arguments:
         print("usage: stockline [--version]", file=sys.stderr)
         return 2
-    server = make_server(os.environ.get("STOCKLINE_HOST", "127.0.0.1"),
-                         int(os.environ.get("STOCKLINE_PORT", "8090")),
-                         os.environ.get("STOCKLINE_DB", "stockline.db"))
+    server = make_server(
+        os.environ.get("STOCKLINE_HOST", "127.0.0.1"),
+        int(os.environ.get("STOCKLINE_PORT", "8090")),
+        os.environ.get("STOCKLINE_DB", "stockline.db"),
+    )
 
     def stop(signum, frame):
         # shutdown() waits for the serving loop, so it cannot run in this same thread.
@@ -78,7 +81,8 @@ def main(arguments=None):
 
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
-    print("stockline %s listening on %s:%d" % ((__version__,) + server.server_address[:2]), flush=True)
+    host, port = server.server_address[:2]
+    print(f"stockline {__version__} listening on {host}:{port}", flush=True)
     server.serve_forever()
     server.server_close()
     print("stockline stopped", flush=True)

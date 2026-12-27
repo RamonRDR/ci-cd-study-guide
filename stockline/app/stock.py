@@ -1,4 +1,5 @@
 """Stock rules and storage. A quantity is always the sum of its movements."""
+
 import sqlite3
 from contextlib import closing
 
@@ -21,33 +22,48 @@ def check_movement(data):
     if not isinstance(sku, str) or not 1 <= len(sku) <= 40 or not sku.isascii() or not sku.isprintable():
         raise InvalidMovement("sku must be 1 to 40 printable ASCII characters")
     if type(change) is not int or change == 0 or abs(change) > LIMIT:
-        raise InvalidMovement("change must be a nonzero integer from -%d to %d" % (LIMIT, LIMIT))
+        raise InvalidMovement(f"change must be a nonzero integer from -{LIMIT} to {LIMIT}")
     return sku, change
 
 
 class Stock:
-    def __init__(self, path):
-        self.path = path
+    """Movements in a SQLite file or, when the address starts with postgresql://, in PostgreSQL."""
+
+    def __init__(self, address):
+        self.address = address
+        self.postgres = address.startswith("postgresql://")
+        key = "BIGINT GENERATED ALWAYS AS IDENTITY" if self.postgres else "INTEGER"
         with closing(self.connect()) as connection, connection:
-            connection.execute("CREATE TABLE IF NOT EXISTS movements ("
-                               "id INTEGER PRIMARY KEY, sku TEXT NOT NULL, change INTEGER NOT NULL)")
+            if self.postgres:
+                # Two copies that start together would both try to create the table. The number is arbitrary.
+                connection.execute("SELECT pg_advisory_xact_lock(8090)")
+            connection.execute(
+                f"CREATE TABLE IF NOT EXISTS movements (id {key} PRIMARY KEY, sku TEXT NOT NULL, change INTEGER NOT NULL)"
+            )
 
     def connect(self):
-        return sqlite3.connect(self.path, timeout=5)
+        if self.postgres:
+            # Imported only here: with SQLite, Stockline needs no library.
+            import psycopg
+
+            return psycopg.connect(self.address, connect_timeout=5)
+        return sqlite3.connect(self.address, timeout=5)
 
     def quantities(self):
         with closing(self.connect()) as connection:
-            rows = connection.execute("SELECT sku, SUM(change) FROM movements GROUP BY sku ORDER BY sku")
-            return dict(rows.fetchall())
+            rows = connection.execute("SELECT sku, SUM(change) FROM movements GROUP BY sku").fetchall()
+        # Sorted here, because each database orders text in its own way.
+        return dict(sorted(rows))
 
     def move(self, sku, change):
         """Record one movement and return the new quantity."""
+        mark = "%s" if self.postgres else "?"
         with closing(self.connect()) as connection, connection:
             # Take the write lock before reading, so two withdrawals cannot use the same units.
-            connection.execute("BEGIN IMMEDIATE")
-            row = connection.execute("SELECT COALESCE(SUM(change), 0) FROM movements WHERE sku = ?", (sku,))
+            connection.execute("LOCK TABLE movements IN EXCLUSIVE MODE" if self.postgres else "BEGIN IMMEDIATE")
+            row = connection.execute(f"SELECT COALESCE(SUM(change), 0) FROM movements WHERE sku = {mark}", (sku,))
             quantity = row.fetchone()[0] + change
             if quantity < 0:
-                raise NotEnoughStock("only %d in stock" % (quantity - change))
-            connection.execute("INSERT INTO movements (sku, change) VALUES (?, ?)", (sku, change))
+                raise NotEnoughStock(f"only {quantity - change} in stock")
+            connection.execute(f"INSERT INTO movements (sku, change) VALUES ({mark}, {mark})", (sku, change))
         return quantity
