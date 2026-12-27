@@ -15,6 +15,10 @@ STEP_KEYS = {"id", "if", "name", "uses", "run", "working-directory", "shell", "w
              "timeout-minutes", "background", "wait", "wait-all", "cancel", "parallel"}
 ACTIONS = ("uses", "run", "wait", "wait-all", "cancel", "parallel")
 IMAGE = re.compile(r"[a-z0-9./_-]+:[A-Za-z0-9._-]+@sha256:[0-9a-f]{64}")
+OUTSIDE = re.compile(r"\b(?:github\.event\.[\w.]+|github\.head_ref|github\.ref_name|secrets\.\w+)")
+# These triggers run with the permissions and the secrets of the repository, even for a fork.
+TRUSTED_TRIGGERS = ("pull_request_target", "workflow_run")
+PROPOSED = re.compile(r"github\.(?:event\.(?:pull_request|workflow_run)\.(?:head|merge)|head_ref)|refs/pull/")
 KEY = re.compile(r"""("[^"]*"|'[^']*'|[^\s\[\]{}"'#&*!|>%@`,][^:#]*?)\s*:(?:\s+(.*))?$""")
 
 
@@ -218,6 +222,15 @@ def image_errors(job, where):
     return result
 
 
+def outside_errors(step, where):
+    """Text that other people choose must reach a command by env, never inside the script itself."""
+    script = step.get("run")
+    found = [value for expression in re.findall(r"\$\{\{(.*?)\}\}", script if isinstance(script, str) else "")
+             for value in OUTSIDE.findall(expression)]
+    return ["%s: %s inside the command: %s" % (where, "secret" if value.startswith("secrets.") else "text from outside", value)
+            for value in found]
+
+
 def step_errors(step, where):
     if not isinstance(step, dict):
         return [where + ": a step must be a mapping"]
@@ -231,7 +244,7 @@ def step_errors(step, where):
         errors.append(where + ": continue-on-error hides a failure")
     if any(re.search(r"\|\|\s*(true|exit 0)\b", line) for line in commands(step)):
         errors.append(where + ": the command ignores its own failure")
-    return errors
+    return errors + outside_errors(step, where)
 
 
 def job_errors(name, job, jobs):
@@ -302,6 +315,11 @@ def workflow_errors(text, exercise=None):
         errors.extend(job_errors(name, job, jobs))
         if isinstance(job, dict) and "permissions" in job and (allowed is not None or not isinstance(job["permissions"], dict)):
             errors.extend("job %s: %s" % (name, error) for error in permission_errors(job["permissions"], allowed or {}))
+    for trigger in (name for name in TRUSTED_TRIGGERS if name in triggers):
+        errors.extend("%s downloads the code of a pull request: job %s, step %d" % (trigger, name, number)
+                      for name, job in jobs.items() if isinstance(job, dict) and isinstance(job.get("steps"), list)
+                      for number, step in enumerate(job["steps"], 1)
+                      if isinstance(step, dict) and PROPOSED.search(json.dumps(step.get("with", {})) + str(step.get("run", ""))))
     for command in exercise.get("commands", ()):
         errors.extend(command_errors(command, jobs))
     return errors + value_errors(workflow, exercise.get("values", {}))

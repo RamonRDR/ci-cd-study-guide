@@ -71,7 +71,7 @@ O job foi executado com o act. As duas últimas etapas mostram:
 
 ```text
 All checks passed!
-6 files already formatted
+9 files already formatted
 ```
 
 ## Erros comuns

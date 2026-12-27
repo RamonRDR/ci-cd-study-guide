@@ -38,3 +38,16 @@ Verificado localmente el 27/12/2026 en Linux:
 - Cada paquete de `stockline/requirements` tiene versión exacta y hashes.
 
 No verificado: nada de estos módulos se inició en GitHub. act no imita grupos de concurrencia, rulesets, las páginas de una ejecución ni runners Windows, y no pudo completar la subida de un artefacto; esas partes vienen de la documentación leída en diciembre de 2026. Los comandos PowerShell se ejecutaron con PowerShell 7 en Linux.
+
+## Sprint 4
+
+El Sprint 3 se cerró el 27/12/2026: el PR 4 entró por squash como `b48ebf3`, con los cuatro checks obligatorios en verde en `main`.
+
+Verificado localmente el 27/12/2026 en Linux:
+
+- El verificador acepta las 32 respuestas y rechaza los 32 inicios y los 190 defectos plantados, 75 de ellos nuevos.
+- El paquete de Stockline tiene el mismo checksum con Python 3.12 y 3.13. La imagen se construyó, quedó sana, respondió desde fuera y se eliminó.
+- Los workflows de las lecciones se ejecutaron con act 0.2.99, salvo donde la lección dice lo contrario. La subida y la descarga de artefactos se reemplazaron por copias, el registry de GitHub por uno local con inicio de sesión, `gh` por un pequeño script que imita sus releases, y el servicio de identidad por un servidor local.
+- El changelog dice que un archivo SQLite de la 0.1.0 funciona con la 0.2.0. Eso se probó con las dos versiones.
+
+No verificado: nada de estos módulos se inició en GitHub. Los forks, Dependabot, la extensión del lockfile, la firma y su verificación, la publicación en `ghcr.io`, una release real, las releases inmutables, los rulesets de etiquetas y los grupos de concurrencia vienen de la documentación y del código fuente leídos en diciembre de 2026. Los comandos PowerShell se ejecutaron con PowerShell 7 en Linux.

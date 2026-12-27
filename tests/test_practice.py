@@ -10,7 +10,7 @@ from pathlib import Path
 from practice.check import PRACTICE, ROOT, main, read_exercise
 from scripts.external_checkers import DOWNLOADS, extract
 from scripts.practice_contract import contract_errors, fill, names
-from scripts.workflow import Unreadable, load, workflow_errors
+from scripts.workflow import Unreadable, load, step_errors, workflow_errors
 
 GOOD = (PRACTICE / "m00/first-workflow/answer/tests.yml").read_text(encoding="utf-8")
 
@@ -109,6 +109,23 @@ class RuleTests(unittest.TestCase):
         text = GOOD.replace("    timeout-minutes: 5\n", "    timeout-minutes: 5\n    continue-on-error: %s\n")
         self.assertEqual(workflow_errors(text % "${{ matrix.experimental }}"), [])
         self.assertEqual(workflow_errors(text % "true"), ["job test: continue-on-error hides a failure"])
+
+    def test_text_from_outside_never_enters_a_command(self):
+        for value, problem in (("github.event.issue.title", "text from outside"), ("github.head_ref", "text from outside"),
+                               ("github.ref_name", "text from outside"), ("secrets.KEY", "secret")):
+            with self.subTest(value=value):
+                step = {"run": 'echo "${{ %s }}"' % value}
+                self.assertEqual(step_errors(step, "here"), ["here: %s inside the command: %s" % (problem, value)])
+                self.assertEqual(step_errors({"run": 'echo "$VALUE"', "env": {"VALUE": "${{ %s }}" % value}}, "here"), [])
+
+    def test_a_trusted_trigger_does_not_download_the_code_of_a_pull_request(self):
+        text = ("on: %s\npermissions: {}\njobs:\n  one:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n"
+                "      - uses: actions/checkout@" + "a" * 40 + "\n        with:\n          ref: ${{ %s }}\n")
+        head = "github.event.pull_request.head.sha"
+        self.assertEqual(workflow_errors(text % ("pull_request_target", head)),
+                         ["pull_request_target downloads the code of a pull request: job one, step 1"])
+        self.assertEqual(workflow_errors(text % ("pull_request", head)), [])
+        self.assertEqual(workflow_errors(text % ("pull_request_target", "github.sha")), [])
 
     def test_expressions_need_a_value(self):
         self.assertEqual(fill("a ${{ matrix.os }} ${{x}}", {"matrix.os": "b", "x": "c"}), "a b c")

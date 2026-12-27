@@ -64,6 +64,9 @@ jobs:
       - name: Stockline with PostgreSQL in a disposable container
         if: runner.os == 'Linux'
         run: python -m scripts.postgres_smoke
+      - name: Stockline image, built and run in a disposable container
+        if: runner.os == 'Linux'
+        run: python -m scripts.image_smoke
       - name: Exercises, planted defects and the commands of each answer
         run: python -m scripts.practice_contract --run
       - name: External workflow checkers (fixed versions, verified hashes)

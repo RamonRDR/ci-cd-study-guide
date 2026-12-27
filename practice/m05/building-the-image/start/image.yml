@@ -1,0 +1,38 @@
+# This file has problems on purpose. Repair it with the lesson.
+name: Image
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read the version
+        id: source
+        run: echo "version=$(python3 -c 'import app; print(app.__version__)')" >> "$GITHUB_OUTPUT"
+      - name: Build the image
+        env:
+          VERSION: ${{ steps.source.outputs.version }}
+        run: docker build --tag stockline:test .
+      - name: Start it
+        run: docker run --detach --name stockline --publish 127.0.0.1:8090:8090 stockline:test
+      - name: Wait until it is healthy
+        run: sleep 2
+      - name: Ask for the version
+        env:
+          VERSION: ${{ steps.source.outputs.version }}
+        run: curl -sS http://127.0.0.1:8090/version
+      - name: Show the log of the container
+        if: failure()
+        run: docker logs stockline
+      - name: Remove the container
+        run: docker rm --force --volumes stockline

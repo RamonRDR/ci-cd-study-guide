@@ -6,7 +6,7 @@
 
 A free, independent guide to CI/CD with GitHub Actions for backend developers, in English, Portuguese and Spanish. You will learn to run tests on every change, protect secrets and permissions, build and publish a versioned artifact, deploy it with approval and go back when something is wrong. Practice uses Stockline, a small fictional stock API that also runs on your own machine.
 
-**Status:** in development. Stockline runs with SQLite and PostgreSQL, and the first four modules are published: [Getting Started](modules/m00/why-automate/README.md), [Workflows](modules/m01/anatomy-of-a-workflow/README.md), [Data & Flow](modules/m02/variables-and-contexts/README.md) and [Tests & Quality Gates](modules/m03/tests-in-the-pipeline/README.md).
+**Status:** in development. Stockline runs with SQLite and PostgreSQL, packs itself into one file or a container image, and the first seven modules are published: [Getting Started](modules/m00/why-automate/README.md), [Workflows](modules/m01/anatomy-of-a-workflow/README.md), [Data & Flow](modules/m02/variables-and-contexts/README.md), [Tests & Quality Gates](modules/m03/tests-in-the-pipeline/README.md), [Pipeline Security](modules/m04/what-a-pipeline-can-reach/README.md), [Artifacts & Images](modules/m05/what-to-keep/README.md) and [Versions & Releases](modules/m06/choosing-a-version/README.md).
 
 - [Roadmap](docs/roadmap.md)
 - [Specification](docs/specs/project-foundation/specification.md)

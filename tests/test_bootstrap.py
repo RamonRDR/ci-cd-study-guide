@@ -111,6 +111,8 @@ class BootstrapTests(unittest.TestCase):
         for relative in ("scripts/validate.py", "scripts/pipeline_smoke.py", "scripts/validate_curriculum.py",
                          "scripts/workflow.py", "scripts/practice_contract.py", "scripts/external_checkers.py",
                          "scripts/postgres_smoke.py", "tests/test_postgres_smoke.py",
+                         "scripts/image_smoke.py", "tests/test_image_smoke.py", "stockline/tools/package.py",
+                         "stockline/tools/check_release.py", "tests/test_check_release.py",
                          "practice/check.py", "tests/test_practice.py", "tests/test_lessons.py",
                          "stockline/app/stock.py", "stockline/app/server.py",
                          "stockline/tests/test_stock.py", "stockline/tests/test_server.py",
@@ -128,7 +130,7 @@ class BootstrapTests(unittest.TestCase):
                     # The driver is imported only when Stockline connects to PostgreSQL.
                     driver = top == "psycopg" and relative == "stockline/app/stock.py" and node.col_offset > 0
                     with self.subTest(relative=relative, module=name):
-                        self.assertTrue(driver or top in sys.stdlib_module_names or top in ("scripts", "practice", "app"))
+                        self.assertTrue(driver or top in sys.stdlib_module_names or top in ("scripts", "practice", "app", "stockline"))
 
 
 if __name__ == "__main__":

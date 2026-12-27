@@ -1,0 +1,90 @@
+{
+  "file": "release.yml",
+  "triggers": [
+    "push"
+  ],
+  "commands": [
+    "python tools/check_release.py \"$TAG\" --notes dist/notes.md",
+    "python -W error -m unittest discover -s tests",
+    "python tools/package.py"
+  ],
+  "values": {
+    "on.push.tags": [
+      "v*"
+    ],
+    "permissions": {
+      "contents": "read"
+    },
+    "jobs.release.permissions": {
+      "contents": "write"
+    },
+    "jobs.release.needs": "package",
+    "jobs.release.steps.0.uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+    "jobs.release.steps.1.run": "sha256sum --check SHA256SUMS",
+    "jobs.release.steps.2.run": "gh release create \"$TAG\" --verify-tag --draft --title \"Stockline $TAG\" --notes-file dist/notes.md dist/stockline.pyz dist/SHA256SUMS"
+  },
+  "expressions": {
+    "github.ref_name": "v0.2.0"
+  },
+  "notRun": {
+    "release": "it needs the artifact of another job and the releases of GitHub"
+  },
+  "startErrors": [
+    "permissions: expected {\"contents\": \"read\"}, found {\"contents\": \"write\"}",
+    "jobs.release.permissions: expected {\"contents\": \"write\"}, found (nothing)",
+    "jobs.release.needs: expected package, found (nothing)",
+    "jobs.release.steps.0.uses: expected actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333, found actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "jobs.release.steps.1.run: expected sha256sum --check SHA256SUMS, found (nothing)",
+    "jobs.release.steps.2.run: expected gh release create \"$TAG\" --verify-tag --draft --title \"Stockline $TAG\" --notes-file dist/notes.md dist/stockline.pyz dist/SHA256SUMS, found python tools/package.py"
+  ],
+  "defects": [
+    {
+      "name": "every job can write",
+      "find": "  contents: read",
+      "replace": "  contents: write",
+      "errors": [
+        "permissions: expected {\"contents\": \"read\"}, found {\"contents\": \"write\"}"
+      ]
+    },
+    {
+      "name": "the release does not wait for the tests",
+      "find": "    needs: package\n",
+      "replace": "",
+      "errors": [
+        "jobs.release.needs: expected package, found (nothing)"
+      ]
+    },
+    {
+      "name": "the release is published before anyone looks at it",
+      "find": " --draft",
+      "replace": "",
+      "errors": [
+        "jobs.release.steps.2.run: expected gh release create \"$TAG\" --verify-tag --draft --title \"Stockline $TAG\" --notes-file dist/notes.md dist/stockline.pyz dist/SHA256SUMS, found gh release create \"$TAG\" --verify-tag --title \"Stockline $TAG\" --notes-file dist/notes.md dist/stockline.pyz dist/SHA256SUMS"
+      ]
+    },
+    {
+      "name": "gh creates a missing tag by itself",
+      "find": " --verify-tag",
+      "replace": "",
+      "errors": [
+        "jobs.release.steps.2.run: expected gh release create \"$TAG\" --verify-tag --draft --title \"Stockline $TAG\" --notes-file dist/notes.md dist/stockline.pyz dist/SHA256SUMS, found gh release create \"$TAG\" --draft --title \"Stockline $TAG\" --notes-file dist/notes.md dist/stockline.pyz dist/SHA256SUMS"
+      ]
+    },
+    {
+      "name": "a release job that cannot write",
+      "find": "    permissions:\n      contents: write\n",
+      "replace": "",
+      "errors": [
+        "jobs.release.permissions: expected {\"contents\": \"write\"}, found (nothing)"
+      ]
+    },
+    {
+      "name": "the tests are missing",
+      "find": "      - name: Run the tests\n        run: python -W error -m unittest discover -s tests\n",
+      "replace": "",
+      "errors": [
+        "missing command: python -W error -m unittest discover -s tests"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: The tag, the code and the changelog must agree
+        env:
+          TAG: ${{ github.ref_name }}
+        run: python tools/check_release.py "$TAG" --notes dist/notes.md
+      - name: Run the tests
+        run: python -W error -m unittest discover -s tests
+      - name: Build the package once
+        run: python tools/package.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: dist
+          if-no-files-found: error
+
+  release:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: dist
+      - name: Check the files that arrived
+        working-directory: dist
+        run: sha256sum --check SHA256SUMS
+      - name: Look at what already exists
+        id: state
+        run: |
+          DRAFT="$(gh release list --limit 100 --json tagName,isDraft --jq '.[] | select(.tagName == env.TAG) | .isDraft')"
+          echo "draft=$DRAFT" >> "$GITHUB_OUTPUT"
+      - name: Create the draft only if nothing exists
+        if: steps.state.outputs.draft == ''
+        run: gh release create "$TAG" --verify-tag --draft --title "Stockline $TAG" --notes-file dist/notes.md
+      - name: Put every file in the draft
+        if: steps.state.outputs.draft != 'false'
+        run: gh release upload "$TAG" dist/stockline.pyz dist/SHA256SUMS --clobber
+      - name: A published release must have the same files
+        if: steps.state.outputs.draft == 'false'
+        run: |
+          gh release download "$TAG" --pattern stockline.pyz --pattern SHA256SUMS --dir published
+          cmp published/SHA256SUMS dist/SHA256SUMS
+          cmp published/stockline.pyz dist/stockline.pyz

@@ -1,0 +1,95 @@
+{
+  "file": "package.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read",
+    "id-token": "write",
+    "attestations": "write"
+  },
+  "commands": [
+    "python tools/package.py"
+  ],
+  "values": {
+    "permissions.id-token": null,
+    "jobs.attest.permissions.id-token": "write",
+    "jobs.attest.permissions.attestations": "write",
+    "jobs.attest.needs": "smoke",
+    "jobs.attest.if": "github.ref == 'refs/heads/main'",
+    "jobs.attest.steps.1.with.subject-path": "dist/stockline.pyz"
+  },
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
+  "notRun": {
+    "smoke": "needs the artifact of the other job, which only a real run can carry"
+  },
+  "startErrors": [
+    "job attest, step 2: action without a full commit SHA: actions/attest@v4",
+    "job attest: permission not needed: contents: write",
+    "jobs.attest.permissions.attestations: expected write, found (nothing)",
+    "jobs.attest.needs: expected smoke, found package",
+    "jobs.attest.if: expected github.ref == 'refs/heads/main', found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "signed before the test",
+      "find": "    needs: smoke\n",
+      "replace": "    needs: package\n",
+      "errors": [
+        "jobs.attest.needs: expected smoke, found package"
+      ]
+    },
+    {
+      "name": "signed in pull requests",
+      "find": "    if: github.ref == 'refs/heads/main'\n",
+      "replace": "",
+      "errors": [
+        "jobs.attest.if: expected github.ref == 'refs/heads/main', found (nothing)"
+      ]
+    },
+    {
+      "name": "no permission to store",
+      "find": "      attestations: write\n",
+      "replace": "",
+      "errors": [
+        "jobs.attest.permissions.attestations: expected write, found (nothing)"
+      ]
+    },
+    {
+      "name": "no identity",
+      "find": "      id-token: write\n",
+      "replace": "",
+      "errors": [
+        "jobs.attest.permissions.id-token: expected write, found (nothing)"
+      ]
+    },
+    {
+      "name": "write access to the code",
+      "find": "      contents: read\n      id-token: write\n      attestations: write\n",
+      "replace": "      contents: write\n      id-token: write\n      attestations: write\n",
+      "errors": [
+        "job attest: permission not needed: contents: write"
+      ]
+    },
+    {
+      "name": "an action that can move",
+      "find": "@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2",
+      "replace": "@v4",
+      "errors": [
+        "job attest, step 2: action without a full commit SHA: actions/attest@v4"
+      ]
+    },
+    {
+      "name": "the list is signed and not the package",
+      "find": "subject-path: dist/stockline.pyz",
+      "replace": "subject-path: dist/SHA256SUMS",
+      "errors": [
+        "jobs.attest.steps.1.with.subject-path: expected dist/stockline.pyz, found dist/SHA256SUMS"
+      ]
+    }
+  ]
+}

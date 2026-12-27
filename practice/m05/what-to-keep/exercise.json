@@ -1,0 +1,71 @@
+{
+  "file": "package.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python tools/package.py"
+  ],
+  "values": {
+    "jobs.package.steps.3.with.path": "dist",
+    "jobs.package.steps.3.with.include-hidden-files": null,
+    "jobs.package.steps.3.with.if-no-files-found": "error",
+    "jobs.package.steps.3.with.retention-days": "7"
+  },
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
+  "startErrors": [
+    "jobs.package.steps.3.with.path: expected dist, found .",
+    "jobs.package.steps.3.with.include-hidden-files: expected (nothing), found true",
+    "jobs.package.steps.3.with.if-no-files-found: expected error, found (nothing)",
+    "jobs.package.steps.3.with.retention-days: expected 7, found 90"
+  ],
+  "defects": [
+    {
+      "name": "the whole folder",
+      "find": "path: dist",
+      "replace": "path: .",
+      "errors": [
+        "jobs.package.steps.3.with.path: expected dist, found ."
+      ]
+    },
+    {
+      "name": "hidden files too",
+      "find": "          path: dist\n",
+      "replace": "          path: dist\n          include-hidden-files: true\n",
+      "errors": [
+        "jobs.package.steps.3.with.include-hidden-files: expected (nothing), found true"
+      ]
+    },
+    {
+      "name": "an empty artifact is only a warning",
+      "find": "if-no-files-found: error",
+      "replace": "if-no-files-found: warn",
+      "errors": [
+        "jobs.package.steps.3.with.if-no-files-found: expected error, found warn"
+      ]
+    },
+    {
+      "name": "the longest retention",
+      "find": "retention-days: 7",
+      "replace": "retention-days: 90",
+      "errors": [
+        "jobs.package.steps.3.with.retention-days: expected 7, found 90"
+      ]
+    },
+    {
+      "name": "nothing was built",
+      "find": "run: python tools/package.py",
+      "replace": "run: python -m app.server --version",
+      "errors": [
+        "missing command: python tools/package.py"
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@ SPEC_DOCS = ("constitution", "specification", "implementation-plan",
              "acceptance-criteria", "audit", "overlap-map")
 LOCALES = (".pt-BR", ".es")
 # Modules whose lessons are all published; each one also has its answers in three languages.
-PUBLISHED_MODULES = (0, 1, 2, 3)
+PUBLISHED_MODULES = (0, 1, 2, 3, 4, 5, 6)
 ADR_SLUGS = (
     "independent-guide", "localization", "dependency-policy",
     "safe-execution", "stockline-project", "assessment-model",
@@ -44,7 +44,8 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   ".github/pull_request_template.md", ".github/workflows/quality.yml",
                   "scripts/pipeline_smoke.py", "scripts/validate_curriculum.py",
                   "scripts/workflow.py", "scripts/practice_contract.py", "scripts/external_checkers.py",
-                  "scripts/postgres_smoke.py", "stockline/requirements/postgres.txt", "stockline/requirements/dev.txt",
+                  "scripts/postgres_smoke.py", "scripts/image_smoke.py", "stockline/tools/package.py", "stockline/Dockerfile",
+                  "stockline/tools/check_release.py", "stockline/CHANGELOG.md", "stockline/requirements/postgres.txt", "stockline/requirements/dev.txt",
                   "practice/check.py",
                   "curriculum/manifest.json", "schemas/curriculum-manifest.schema.json",
                   "stockline/app/__init__.py", "stockline/app/stock.py", "stockline/app/server.py")

@@ -35,8 +35,20 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-03.02 · Toda saída mostrada foi observada no Linux ou em uma imitação local do GitHub Actions, e cada limite da conferência está escrito na aula
 - [x] AC-03.03 · O verificador aceita cada resposta e recusa o início e todo defeito plantado
 - [x] AC-03.04 · O Stockline 0.2.0 passa nos mesmos testes com SQLite, e os testes dele com PostgreSQL passam em um servidor real
-- [ ] AC-03.05 · actionlint e zizmor aceitam todo workflow correto, no Ubuntu e no Windows
-- [ ] AC-03.06 · Os comandos de cada resposta passam no Ubuntu, e no Windows quando o exercício pede
-- [ ] AC-03.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-03.08 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-03.09 · Squash autorizado e conferência da main depois do merge
+- [x] AC-03.05 · actionlint e zizmor aceitam todo workflow correto, no Ubuntu e no Windows
+- [x] AC-03.06 · Os comandos de cada resposta passam no Ubuntu, e no Windows quando o exercício pede
+- [x] AC-03.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-03.08 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-03.09 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 4
+
+- [x] AC-04.01 · Vinte e duas aulas do M04, M05 e M06 em três idiomas, com o mesmo código, respostas e navegação
+- [x] AC-04.02 · Toda saída mostrada foi observada no Linux ou em uma imitação local do GitHub Actions, e cada limite da conferência está escrito na aula
+- [x] AC-04.03 · O verificador aceita cada resposta, recusa o início e todo defeito plantado, e recusa texto de fora em comandos
+- [x] AC-04.04 · O pacote do Stockline tem o mesmo checksum nas aulas e nos testes, e a imagem dele fica saudável e responde de fora
+- [ ] AC-04.05 · actionlint e zizmor aceitam todo workflow correto, no Ubuntu e no Windows
+- [ ] AC-04.06 · Os comandos de cada resposta passam no Ubuntu, e no Windows quando o exercício pede
+- [ ] AC-04.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-04.08 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-04.09 · Squash autorizado e conferência da main depois do merge

@@ -29,3 +29,9 @@ Este precisa de Linux com Docker. Ele inicia um PostgreSQL descartável, executa
 ```bash
 python -m scripts.postgres_smoke
 ```
+
+Este também precisa de Linux com Docker. Ele constrói a imagem do Stockline, testa um container dela e remove os dois:
+
+```bash
+python -m scripts.image_smoke
+```

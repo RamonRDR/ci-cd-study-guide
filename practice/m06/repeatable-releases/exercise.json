@@ -1,0 +1,90 @@
+{
+  "file": "release.yml",
+  "triggers": [
+    "push"
+  ],
+  "commands": [
+    "python tools/check_release.py \"$TAG\" --notes dist/notes.md",
+    "python -W error -m unittest discover -s tests",
+    "python tools/package.py"
+  ],
+  "values": {
+    "permissions": {
+      "contents": "read"
+    },
+    "jobs.release.permissions": {
+      "contents": "write"
+    },
+    "concurrency.group": "release-${{ github.ref }}",
+    "concurrency.cancel-in-progress": "false",
+    "jobs.release.steps.3.if": "steps.state.outputs.draft == ''",
+    "jobs.release.steps.3.run": "gh release create \"$TAG\" --verify-tag --draft --title \"Stockline $TAG\" --notes-file dist/notes.md",
+    "jobs.release.steps.4.if": "steps.state.outputs.draft != 'false'",
+    "jobs.release.steps.4.run": "gh release upload \"$TAG\" dist/stockline.pyz dist/SHA256SUMS --clobber",
+    "jobs.release.steps.5.if": "steps.state.outputs.draft == 'false'"
+  },
+  "expressions": {
+    "github.ref_name": "v0.2.0"
+  },
+  "notRun": {
+    "release": "it needs the artifact of another job and the releases of GitHub"
+  },
+  "startErrors": [
+    "concurrency.group: expected release-${{ github.ref }}, found release",
+    "concurrency.cancel-in-progress: expected false, found true",
+    "jobs.release.steps.3.if: expected steps.state.outputs.draft == '', found (nothing)",
+    "jobs.release.steps.4.if: expected steps.state.outputs.draft != 'false', found (nothing)",
+    "jobs.release.steps.4.run: expected gh release upload \"$TAG\" dist/stockline.pyz dist/SHA256SUMS --clobber, found gh release upload \"$TAG\" dist/stockline.pyz dist/SHA256SUMS",
+    "jobs.release.steps.5.if: expected steps.state.outputs.draft == 'false', found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "a new run cancels a release that is halfway",
+      "find": "cancel-in-progress: false",
+      "replace": "cancel-in-progress: true",
+      "errors": [
+        "concurrency.cancel-in-progress: expected false, found true"
+      ]
+    },
+    {
+      "name": "one release waits for all the others",
+      "find": "group: release-${{ github.ref }}",
+      "replace": "group: release",
+      "errors": [
+        "concurrency.group: expected release-${{ github.ref }}, found release"
+      ]
+    },
+    {
+      "name": "the draft is created again",
+      "find": "        if: steps.state.outputs.draft == ''\n",
+      "replace": "",
+      "errors": [
+        "jobs.release.steps.3.if: expected steps.state.outputs.draft == '', found (nothing)"
+      ]
+    },
+    {
+      "name": "the upload stops at a file that already exists",
+      "find": " --clobber",
+      "replace": "",
+      "errors": [
+        "jobs.release.steps.4.run: expected gh release upload \"$TAG\" dist/stockline.pyz dist/SHA256SUMS --clobber, found gh release upload \"$TAG\" dist/stockline.pyz dist/SHA256SUMS"
+      ]
+    },
+    {
+      "name": "a published release is changed",
+      "find": "        if: steps.state.outputs.draft != 'false'\n",
+      "replace": "",
+      "errors": [
+        "jobs.release.steps.4.if: expected steps.state.outputs.draft != 'false', found (nothing)"
+      ]
+    },
+    {
+      "name": "a published release is never compared",
+      "find": "      - name: A published release must have the same files\n        if: steps.state.outputs.draft == 'false'\n        run: |\n          gh release download \"$TAG\" --pattern stockline.pyz --pattern SHA256SUMS --dir published\n          cmp published/SHA256SUMS dist/SHA256SUMS\n          cmp published/stockline.pyz dist/stockline.pyz\n",
+      "replace": "",
+      "errors": [
+        "jobs.release.steps.5.if: expected steps.state.outputs.draft == 'false', found (nothing)"
+      ]
+    }
+  ]
+}
