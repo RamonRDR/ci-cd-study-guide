@@ -14,7 +14,7 @@ JOB_KEYS = {"name", "permissions", "needs", "if", "runs-on", "snapshot", "enviro
 STEP_KEYS = {"id", "if", "name", "uses", "run", "working-directory", "shell", "with", "env", "continue-on-error",
              "timeout-minutes", "background", "wait", "wait-all", "cancel", "parallel"}
 # A job that calls a reusable workflow accepts only these keys, and a composite action has its own.
-CALL_KEYS = {"name", "uses", "with", "secrets", "strategy", "needs", "if", "concurrency", "permissions"}
+CALL_KEYS = {"name", "uses", "with", "secrets", "strategy", "needs", "if", "concurrency", "cache-mode", "permissions"}
 ACTION_KEYS = {"name", "author", "description", "inputs", "outputs", "runs", "branding"}
 ACTIONS = ("uses", "run", "wait", "wait-all", "cancel", "parallel")
 IMAGE = re.compile(r"[a-z0-9./_-]+:[A-Za-z0-9._-]+@sha256:[0-9a-f]{64}")

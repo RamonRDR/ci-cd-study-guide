@@ -65,7 +65,7 @@ class ReferenceTests(unittest.TestCase):
                         self.assertEqual(len(fences), 2, heading)
                         self.assertRegex(prose[0], r"(?s)^\w.+\.\n\n\*\*%s\*\*$" % syntax, heading)
                         self.assertEqual(prose[1], "**%s**" % example, heading)
-                        last = prose[2].split("\n\n")
+                        last = prose[2].split("\n\n---\n\n")[0].split("\n\n")
                         self.assertEqual(len(last), 2, heading)
                         self.assertTrue(last[0].startswith("**%s:** " % caution), heading)
                         links = re.fullmatch(r"\*\*%s:\*\* \[[^\]]+\]\((\.\./\.\./modules/m0\d/[a-z0-9-]+/README(?:\.pt-BR|\.es)?\.md)\)"
