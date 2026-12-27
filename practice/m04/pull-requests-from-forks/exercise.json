@@ -1,0 +1,76 @@
+{
+  "file": "tests.yml",
+  "triggers": [
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -W error -m unittest discover -s tests"
+  ],
+  "values": {
+    "on.pull_request_target": null,
+    "jobs.test.steps.0.with": {
+      "persist-credentials": "false"
+    },
+    "jobs.test.steps.2.env": null
+  },
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
+  "startErrors": [
+    "missing trigger: pull_request",
+    "permission not needed: contents: write",
+    "pull_request_target downloads the code of a pull request: job test, step 1",
+    "on.pull_request_target: expected (nothing), found {\"types\": [\"opened\", \"synchronize\"]}",
+    "jobs.test.steps.0.with: expected {\"persist-credentials\": \"false\"}, found {\"persist-credentials\": \"false\", \"ref\": \"${{ github.event.pull_request.head.sha }}\", \"allow-unsafe-pr-checkout\": \"true\"}",
+    "jobs.test.steps.2.env: expected (nothing), found {\"WAREHOUSE_KEY\": \"${{ secrets.WAREHOUSE_KEY }}\"}"
+  ],
+  "defects": [
+    {
+      "name": "trusted trigger added",
+      "find": "  pull_request:\n",
+      "replace": "  pull_request:\n  pull_request_target:\n",
+      "errors": [
+        "on.pull_request_target: expected (nothing), found "
+      ]
+    },
+    {
+      "name": "trusted run with the code of the pull request",
+      "find": "  pull_request:\n\npermissions:\n  contents: read\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n",
+      "replace": "  pull_request_target:\n\npermissions:\n  contents: read\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n          ref: refs/pull/${{ github.event.number }}/merge\n",
+      "errors": [
+        "missing trigger: pull_request",
+        "pull_request_target downloads the code of a pull request: job test, step 1",
+        "on.pull_request_target: expected (nothing), found ",
+        "jobs.test.steps.0.with: expected {\"persist-credentials\": \"false\"}, found {\"persist-credentials\": \"false\", \"ref\": \"refs/pull/${{ github.event.number }}/merge\"}"
+      ]
+    },
+    {
+      "name": "write token",
+      "find": "contents: read",
+      "replace": "contents: write",
+      "errors": [
+        "permission not needed: contents: write"
+      ]
+    },
+    {
+      "name": "refusal of checkout turned off",
+      "find": "          persist-credentials: false\n",
+      "replace": "          persist-credentials: false\n          allow-unsafe-pr-checkout: true\n",
+      "errors": [
+        "jobs.test.steps.0.with: expected {\"persist-credentials\": \"false\"}, found {\"persist-credentials\": \"false\", \"allow-unsafe-pr-checkout\": \"true\"}"
+      ]
+    },
+    {
+      "name": "secret for the tests",
+      "find": "      - name: Run the tests\n",
+      "replace": "      - name: Run the tests\n        env:\n          WAREHOUSE_KEY: ${{ secrets.WAREHOUSE_KEY }}\n",
+      "errors": [
+        "jobs.test.steps.2.env: expected (nothing), found {\"WAREHOUSE_KEY\": \"${{ secrets.WAREHOUSE_KEY }}\"}"
+      ]
+    }
+  ]
+}

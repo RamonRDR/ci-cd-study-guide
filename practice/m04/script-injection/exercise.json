@@ -1,0 +1,63 @@
+{
+  "file": "title.yml",
+  "triggers": [
+    "pull_request"
+  ],
+  "permissions": {},
+  "commands": [],
+  "values": {
+    "jobs.title.steps.0.env.BRANCH": "${{ github.head_ref }}",
+    "jobs.title.steps.0.run": "echo \"Branch - $BRANCH\"",
+    "jobs.title.steps.1.env.TITLE": "${{ github.event.pull_request.title }}",
+    "jobs.title.steps.1.run": "echo \"$TITLE\" | grep -E \"^(feat|fix|docs|refactor|test|ci):.\""
+  },
+  "expressions": {
+    "github.head_ref": "fix-$(echo branch)",
+    "github.event.pull_request.title": "fix: a title with \"quotes\"; echo and $(echo more)"
+  },
+  "startErrors": [
+    "permission not needed: contents: read",
+    "job title, step 1: text from outside inside the command: github.head_ref",
+    "job title, step 2: text from outside inside the command: github.event.pull_request.title",
+    "jobs.title.steps.0.env.BRANCH: expected ${{ github.head_ref }}, found (nothing)",
+    "jobs.title.steps.0.run: expected echo \"Branch - $BRANCH\", found echo \"Branch - ${{ github.head_ref }}\"",
+    "jobs.title.steps.1.env.TITLE: expected ${{ github.event.pull_request.title }}, found (nothing)",
+    "jobs.title.steps.1.run: expected echo \"$TITLE\" | grep -E \"^(feat|fix|docs|refactor|test|ci):.\", found echo \"${{ github.event.pull_request.title }}\" | grep -E \"^(feat|fix|docs|refactor|test|ci):.\""
+  ],
+  "defects": [
+    {
+      "name": "title inside the command",
+      "find": "run: echo \"$TITLE\"",
+      "replace": "run: echo \"${{ github.event.pull_request.title }}\"",
+      "errors": [
+        "job title, step 2: text from outside inside the command: github.event.pull_request.title",
+        "jobs.title.steps.1.run: expected echo \"$TITLE\" | grep -E \"^(feat|fix|docs|refactor|test|ci):.\", found echo \"${{ github.event.pull_request.title }}\" | grep -E \"^(feat|fix|docs|refactor|test|ci):.\""
+      ]
+    },
+    {
+      "name": "branch inside the command",
+      "find": "- $BRANCH\"",
+      "replace": "- ${{ github.head_ref }}\"",
+      "errors": [
+        "job title, step 1: text from outside inside the command: github.head_ref",
+        "jobs.title.steps.0.run: expected echo \"Branch - $BRANCH\", found echo \"Branch - ${{ github.head_ref }}\""
+      ]
+    },
+    {
+      "name": "variable without quotes",
+      "find": "echo \"$TITLE\"",
+      "replace": "echo $TITLE",
+      "errors": [
+        "jobs.title.steps.1.run: expected echo \"$TITLE\" | grep -E \"^(feat|fix|docs|refactor|test|ci):.\", found echo $TITLE | grep -E \"^(feat|fix|docs|refactor|test|ci):.\""
+      ]
+    },
+    {
+      "name": "env context instead of the shell variable",
+      "find": "echo \"$TITLE\"",
+      "replace": "echo \"${{ env.TITLE }}\"",
+      "errors": [
+        "jobs.title.steps.1.run: expected echo \"$TITLE\" | grep -E \"^(feat|fix|docs|refactor|test|ci):.\", found echo \"${{ env.TITLE }}\" | grep -E \"^(feat|fix|docs|refactor|test|ci):.\""
+      ]
+    }
+  ]
+}

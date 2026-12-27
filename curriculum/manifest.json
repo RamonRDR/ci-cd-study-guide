@@ -1162,7 +1162,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/what-a-pipeline-can-reach/README.md",
             "pt-BR": "modules/m04/what-a-pipeline-can-reach/README.pt-BR.md",
@@ -1195,7 +1195,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/token-permissions/README.md",
             "pt-BR": "modules/m04/token-permissions/README.pt-BR.md",
@@ -1228,7 +1228,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/secrets/README.md",
             "pt-BR": "modules/m04/secrets/README.pt-BR.md",
@@ -1261,7 +1261,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/script-injection/README.md",
             "pt-BR": "modules/m04/script-injection/README.pt-BR.md",
@@ -1294,7 +1294,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/pull-requests-from-forks/README.md",
             "pt-BR": "modules/m04/pull-requests-from-forks/README.pt-BR.md",
@@ -1327,7 +1327,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/pinning-actions/README.md",
             "pt-BR": "modules/m04/pinning-actions/README.pt-BR.md",
@@ -1360,7 +1360,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/updating-dependencies/README.md",
             "pt-BR": "modules/m04/updating-dependencies/README.pt-BR.md",
@@ -1393,7 +1393,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m04/short-lived-credentials/README.md",
             "pt-BR": "modules/m04/short-lived-credentials/README.pt-BR.md",

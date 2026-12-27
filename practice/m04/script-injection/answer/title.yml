@@ -1,0 +1,21 @@
+name: Pull request title
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+# This job does not need the code or the token.
+permissions: {}
+
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Show the branch
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: echo "Branch - $BRANCH"
+      - name: Check the title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: echo "$TITLE" | grep -E "^(feat|fix|docs|refactor|test|ci):."

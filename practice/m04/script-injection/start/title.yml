@@ -1,0 +1,18 @@
+# Bad example: this file has problems on purpose. Do not copy it.
+name: Pull request title
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Show the branch
+        run: echo "Branch - ${{ github.head_ref }}"
+      - name: Check the title
+        run: echo "${{ github.event.pull_request.title }}" | grep -E "^(feat|fix|docs|refactor|test|ci):."

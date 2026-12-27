@@ -1,0 +1,76 @@
+{
+  "file": "weekly.yml",
+  "triggers": [
+    "workflow_dispatch",
+    "schedule"
+  ],
+  "permissions": {
+    "contents": "read",
+    "issues": "write"
+  },
+  "commands": [
+    "python -W error -m unittest discover -s tests"
+  ],
+  "values": {
+    "permissions": {
+      "contents": "read"
+    },
+    "jobs.report.permissions": {
+      "issues": "write"
+    }
+  },
+  "notRun": {
+    "report": "it opens an issue on GitHub"
+  },
+  "startErrors": [
+    "permission not needed: contents: write",
+    "permission not needed: packages: write",
+    "permissions: expected {\"contents\": \"read\"}, found {\"contents\": \"write\", \"issues\": \"write\", \"packages\": \"write\"}",
+    "jobs.report.permissions: expected {\"issues\": \"write\"}, found {\"contents\": \"read\"}"
+  ],
+  "defects": [
+    {
+      "name": "the test job can change the code",
+      "find": "permissions:\n  contents: read\n",
+      "replace": "permissions:\n  contents: write\n",
+      "errors": [
+        "permission not needed: contents: write",
+        "permissions: expected {\"contents\": \"read\"}, found {\"contents\": \"write\"}"
+      ]
+    },
+    {
+      "name": "issues for every job",
+      "find": "  contents: read\n",
+      "replace": "  contents: read\n  issues: write\n",
+      "errors": [
+        "permissions: expected {\"contents\": \"read\"}, found {\"contents\": \"read\", \"issues\": \"write\"}"
+      ]
+    },
+    {
+      "name": "only read access to issues",
+      "find": "      issues: write\n",
+      "replace": "      issues: read\n",
+      "errors": [
+        "job report: permission not needed: issues: read",
+        "jobs.report.permissions: expected {\"issues\": \"write\"}, found {\"issues\": \"read\"}"
+      ]
+    },
+    {
+      "name": "no list in the job that writes",
+      "find": "    # This list replaces the general one: here, only issues.\n    permissions:\n      issues: write\n",
+      "replace": "",
+      "errors": [
+        "jobs.report.permissions: expected {\"issues\": \"write\"}, found (nothing)"
+      ]
+    },
+    {
+      "name": "every permission for one job",
+      "find": "    permissions:\n      issues: write\n",
+      "replace": "    permissions: write-all\n",
+      "errors": [
+        "job report: permission not needed: write-all",
+        "jobs.report.permissions: expected {\"issues\": \"write\"}, found write-all"
+      ]
+    }
+  ]
+}
