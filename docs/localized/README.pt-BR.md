@@ -4,11 +4,13 @@
 
 **Estude. Entenda. Pratique.**
 
-Um guia gratuito e independente de CI/CD com GitHub Actions, em inglês, português e espanhol. Está planejado como a etapa seguinte ao Docker na trilha Junior Python Backend.
+Um guia gratuito e independente de CI/CD com GitHub Actions para quem desenvolve backend, em inglês, português e espanhol. Você vai aprender a executar testes em cada mudança, proteger segredos e permissões, construir e publicar um artefato versionado, fazer o deploy com aprovação e voltar atrás quando algo dá errado. A prática usa o Stockline, uma API de estoque fictícia e pequena que também roda na sua própria máquina.
 
-**Estado:** reservado. O currículo ainda não foi definido, e nenhuma aula foi publicada.
+**Estado:** em desenvolvimento. A primeira versão do Stockline está pronta, e nenhuma aula foi publicada ainda.
 
 - [Roadmap](../roadmap.pt-BR.md)
+- [Especificação](../specs/project-foundation/specification.pt-BR.md)
+- [O que os outros guias já ensinam](../specs/project-foundation/overlap-map.pt-BR.md)
 - [Como contribuir](CONTRIBUTING.pt-BR.md)
 - [Licença MIT](../../LICENSE)
 

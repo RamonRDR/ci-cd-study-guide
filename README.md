@@ -4,11 +4,13 @@
 
 **Study. Understand. Practice.**
 
-A free, independent guide to CI/CD with GitHub Actions, in English, Portuguese and Spanish. It is planned as the step after Docker in the Junior Python Backend path.
+A free, independent guide to CI/CD with GitHub Actions for backend developers, in English, Portuguese and Spanish. You will learn to run tests on every change, protect secrets and permissions, build and publish a versioned artifact, deploy it with approval and go back when something is wrong. Practice uses Stockline, a small fictional stock API that also runs on your own machine.
 
-**Status:** reserved. The curriculum has not been defined, and no lesson has been published yet.
+**Status:** in development. The first version of Stockline is ready, and no lesson has been published yet.
 
 - [Roadmap](docs/roadmap.md)
+- [Specification](docs/specs/project-foundation/specification.md)
+- [What the other guides already teach](docs/specs/project-foundation/overlap-map.md)
 - [Contributing](CONTRIBUTING.md)
 - [MIT License](LICENSE)
 

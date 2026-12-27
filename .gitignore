@@ -230,3 +230,6 @@ __marimo__/
 *.local.log
 .DS_Store
 Thumbs.db
+
+# Local data of Stockline
+stockline.db*
