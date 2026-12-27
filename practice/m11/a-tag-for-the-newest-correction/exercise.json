@@ -23,7 +23,7 @@
     "jobs.tag.permissions": {
       "packages": "write"
     },
-    "jobs.tag.steps.1.run": "docker buildx imagetools create --tag \"$IMAGE:$SHORT\" \"$IMAGE:$GITHUB_SHA\""
+    "jobs.tag.steps.1.run": "docker buildx imagetools create --prefer-index=false --tag \"$IMAGE:$SHORT\" \"$IMAGE:$GITHUB_SHA\""
   },
   "expressions": {
     "github.event.release.tag_name": "v0.2.0"
@@ -40,7 +40,7 @@
     "concurrency.cancel-in-progress: expected false, found true",
     "jobs.tag.if: expected ${{ !github.event.release.prerelease }}, found github.event.release.prerelease == 'false'",
     "jobs.tag.permissions: expected {\"packages\": \"write\"}, found (nothing)",
-    "jobs.tag.steps.1.run: expected docker buildx imagetools create --tag \"$IMAGE:$SHORT\" \"$IMAGE:$GITHUB_SHA\", found echo \"$TOKEN\" | docker login ghcr.io --username \"$GITHUB_ACTOR\" --password-stdin"
+    "jobs.tag.steps.1.run: expected docker buildx imagetools create --prefer-index=false --tag \"$IMAGE:$SHORT\" \"$IMAGE:$GITHUB_SHA\", found echo \"$TOKEN\" | docker login ghcr.io --username \"$GITHUB_ACTOR\" --password-stdin"
   ],
   "defects": [
     {
@@ -78,10 +78,10 @@
     },
     {
       "name": "another image with the same name",
-      "find": "docker buildx imagetools create --tag \"$IMAGE:$SHORT\" \"$IMAGE:$GITHUB_SHA\"",
+      "find": "docker buildx imagetools create --prefer-index=false --tag \"$IMAGE:$SHORT\" \"$IMAGE:$GITHUB_SHA\"",
       "replace": "docker build --tag \"$IMAGE:$SHORT\" --push .",
       "errors": [
-        "jobs.tag.steps.1.run: expected docker buildx imagetools create --tag \"$IMAGE:$SHORT\" \"$IMAGE:$GITHUB_SHA\", found docker build --tag \"$IMAGE:$SHORT\" --push ."
+        "jobs.tag.steps.1.run: expected docker buildx imagetools create --prefer-index=false --tag \"$IMAGE:$SHORT\" \"$IMAGE:$GITHUB_SHA\", found docker build --tag \"$IMAGE:$SHORT\" --push ."
       ]
     },
     {

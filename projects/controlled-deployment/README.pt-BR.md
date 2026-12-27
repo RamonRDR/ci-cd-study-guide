@@ -23,7 +23,7 @@ Você recebe os dois workflows daquele fim de semana. O seu deployment deve recu
 
 ## Início
 
-Leia [deploy.yml](../../practice/m09/controlled-deployment/start/deploy.yml) e [rollback.yml](../../practice/m09/controlled-deployment/start/rollback.yml). Eles vão em `.github/workflows/` do seu repositório de prática, com estes mesmos nomes. Se as aulas do módulo 7 deixaram arquivos com outros nomes que também mudam a produção, desative-os na página Actions enquanto faz este projeto.
+Leia [deploy.yml](../../practice/m09/controlled-deployment/start/deploy.yml) e [rollback.yml](../../practice/m09/controlled-deployment/start/rollback.yml). O `rollback.yml` é vulnerável de propósito: quem escreve o motivo pode executar um comando no job. Corrija os dois arquivos aqui primeiro. Só depois eles vão em `.github/workflows/` do seu repositório de prática, com estes mesmos nomes. Se as aulas do módulo 7 deixaram arquivos com outros nomes que também mudam a produção, desative-os na página Actions enquanto faz este projeto.
 
 Os dois ambientes precisam de variáveis. `CURRENT_IMAGE` e `CURRENT_VERSION` vão em `staging` e `production`; `PREVIOUS_IMAGE` e `PREVIOUS_VERSION` só em `production`. Uma imagem é escrita como `ghcr.io/owner/repository@sha256:...`. Como no módulo 7, a máquina do job faz o papel do servidor, e desaparece no final.
 

@@ -23,7 +23,7 @@ Recibes los dos workflows de ese fin de semana. Tu despliegue debe rechazar un p
 
 ## Inicio
 
-Lee [deploy.yml](../../practice/m09/controlled-deployment/start/deploy.yml) y [rollback.yml](../../practice/m09/controlled-deployment/start/rollback.yml). Van en `.github/workflows/` de tu repositorio de práctica, con estos mismos nombres. Si las lecciones del módulo 7 dejaron archivos con otros nombres que también cambian producción, desactívalos en la página Actions mientras haces este proyecto.
+Lee [deploy.yml](../../practice/m09/controlled-deployment/start/deploy.yml) y [rollback.yml](../../practice/m09/controlled-deployment/start/rollback.yml). `rollback.yml` es vulnerable a propósito: quien escribe el motivo puede ejecutar un comando en el job. Corrige aquí los dos archivos primero. Solo después van en `.github/workflows/` de tu repositorio de práctica, con estos mismos nombres. Si las lecciones del módulo 7 dejaron archivos con otros nombres que también cambian producción, desactívalos en la página Actions mientras haces este proyecto.
 
 Los dos entornos necesitan variables. `CURRENT_IMAGE` y `CURRENT_VERSION` van en `staging` y `production`; `PREVIOUS_IMAGE` y `PREVIOUS_VERSION` solo en `production`. Una imagen se escribe como `ghcr.io/owner/repository@sha256:...`. Como en el módulo 7, la máquina del job hace de servidor, y desaparece al final.
 

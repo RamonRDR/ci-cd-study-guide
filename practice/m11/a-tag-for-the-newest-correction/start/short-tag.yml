@@ -1,4 +1,4 @@
-# This file has problems on purpose. Find and repair them.
+# Bad example: a vulnerable file. The name of a tag enters a command. Repair it before you copy it to a repository.
 name: Short tag
 on:
   release:

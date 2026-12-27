@@ -50,7 +50,7 @@ jobs:
           TOKEN: ${{ github.token }}
         run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
       - name: Give the short tag to the image of this commit
-        run: docker buildx imagetools create --tag "$IMAGE:$SHORT" "$IMAGE:$GITHUB_SHA"
+        run: docker buildx imagetools create --prefer-index=false --tag "$IMAGE:$SHORT" "$IMAGE:$GITHUB_SHA"
       - name: Both names must have one digest
         run: |
           commit="$(docker buildx imagetools inspect "$IMAGE:$GITHUB_SHA" --format '{{.Manifest.Digest}}')"

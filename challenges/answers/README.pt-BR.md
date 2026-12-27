@@ -589,7 +589,7 @@ jobs:
           TOKEN: ${{ github.token }}
         run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
       - name: Give the short tag to the image of this commit
-        run: docker buildx imagetools create --tag "$IMAGE:$SHORT" "$IMAGE:$GITHUB_SHA"
+        run: docker buildx imagetools create --prefer-index=false --tag "$IMAGE:$SHORT" "$IMAGE:$GITHUB_SHA"
       - name: Both names must have one digest
         run: |
           commit="$(docker buildx imagetools inspect "$IMAGE:$GITHUB_SHA" --format '{{.Manifest.Digest}}')"
@@ -600,7 +600,7 @@ jobs:
 
 O GitHub não envia `created` para um rascunho, e o pipeline deste projeto cria rascunhos, então o evento precisa ser `published`. A condição tinha o erro oposto ao dos outputs: aqui `prerelease` é um booleano de verdade, e comparado com o texto `'false'` nunca é igual. O nome de uma tag é texto de fora, então vai por `env`.
 
-O erro sério é o build. Um segundo build do mesmo commit pode ser outra imagem. `docker buildx imagetools create` dá um nome novo ao que já existe, e a última etapa compara os dois digests. Executamos esses comandos com um registry local, e os digests foram iguais.
+O erro sério é o build. Um segundo build do mesmo commit pode ser outra imagem. `docker buildx imagetools create` dá um nome novo ao que já existe. Para uma imagem de uma só plataforma, ele cria uma lista em volta dela, com outro digest, a não ser que você acrescente `--prefer-index=false`. A última etapa compara os dois digests. Em um registry local, eles só foram iguais com essa opção.
 
 O verificador não vê a ordem das releases: se a v0.2.1 for publicada depois da v0.2.2, a tag volta para trás. Ele também não vê quem publicou. Se um workflow publica com `GITHUB_TOKEN`, este evento não inicia nada.
 

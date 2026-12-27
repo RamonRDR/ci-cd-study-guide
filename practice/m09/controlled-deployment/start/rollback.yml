@@ -1,4 +1,4 @@
-# This file has problems on purpose. It was written for emergencies and never tried.
+# Bad example: a vulnerable file. The reason enters a command. Repair it before you copy it to a repository. It was written for emergencies and never tried.
 name: Rollback
 run-name: Roll back production
 on:

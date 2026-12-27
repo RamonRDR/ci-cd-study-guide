@@ -23,7 +23,7 @@ You receive the two workflows of that weekend. Your deployment must refuse a str
 
 ## Start
 
-Read [deploy.yml](../../practice/m09/controlled-deployment/start/deploy.yml) and [rollback.yml](../../practice/m09/controlled-deployment/start/rollback.yml). They go in `.github/workflows/` of your practice repository, with these same names. If the lessons of module 7 left files with other names that also change production, turn them off in the Actions page while you do this project.
+Read [deploy.yml](../../practice/m09/controlled-deployment/start/deploy.yml) and [rollback.yml](../../practice/m09/controlled-deployment/start/rollback.yml). `rollback.yml` is vulnerable on purpose: whoever writes the reason can run a command in the job. Repair the two files here first. Only then they go in `.github/workflows/` of your practice repository, with these same names. If the lessons of module 7 left files with other names that also change production, turn them off in the Actions page while you do this project.
 
 The two environments need variables. `CURRENT_IMAGE` and `CURRENT_VERSION` go in `staging` and `production`; `PREVIOUS_IMAGE` and `PREVIOUS_VERSION` only in `production`. An image is written as `ghcr.io/owner/repository@sha256:...`. As in module 7, the machine of the job plays the server, and it disappears at the end.
 

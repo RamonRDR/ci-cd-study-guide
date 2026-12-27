@@ -152,7 +152,7 @@ python practice/check.py m11/both-sides-of-a-call
 
 **Senior** · **Dificultad:** avanzada · 35 minutos
 
-Algunas personas siguen la etiqueta de imagen `0.2`, que debería ser siempre la corrección más nueva de esa versión. Cuando alguien publica el borrador de v0.2.1 en la página de releases, este workflow debería mover la etiqueta. Nunca se inició. Alguien del equipo lo probó con otro evento, y la imagen llamada `0.2` tenía un digest que nadie había probado.
+Algunas personas siguen la etiqueta de imagen `0.2`, que debería ser siempre la corrección más nueva de esa versión. Cuando alguien publica el borrador de v0.2.1 en la página de releases, este workflow debería mover la etiqueta. Nunca se inició. Alguien del equipo lo probó con otro evento, y la imagen llamada `0.2` tenía un digest que nadie había probado. El archivo también es vulnerable: no lo copies a un repositorio antes de corregirlo.
 
 Al final, el workflow se inicia cuando se publica una release. Cada imagen de `main` ya está en el registry con su commit como etiqueta, y `0.2` pasa a ser un nombre más de esa misma imagen, sin construir nada de nuevo. Una prerelease no la mueve. Solo el job `tag` puede escribir paquetes, no descarga el código, y su primer paso es el login. Un cambio que ya empezó no se cancela.
 
