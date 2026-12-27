@@ -33,7 +33,7 @@ def required_groups():
     for name in ROOT_DOCS:
         yield [name + ".md"] + ["docs/localized/" + name + s + ".md" for s in LOCALES]
     for base in ["docs/roadmap", "docs/adr/README", "docs/learning-hub/handoff",
-                 "docs/curriculum", "docs/assets/learning-hub/README"] + [
+                 "docs/curriculum", "docs/releases/v1.0.0", "docs/assets/learning-hub/README"] + [
         "modules/m%02d/answers/README" % n for n in PUBLISHED_MODULES] + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/specs/project-foundation/contracts/README"] + [

@@ -65,10 +65,10 @@
 
 <p align="center"><strong>Testing &amp; Execution</strong></p>
 <p align="center">
-  <a href="https://github.com/RamonRDR/ci-cd-study-guide/actions/runs/52178405184"><img alt="Repository tests 98 PASS" src="https://img.shields.io/badge/Repository%20tests-98%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/ci-cd-study-guide/actions/runs/52178405184"><img alt="Exercises 60 PASS" src="https://img.shields.io/badge/Exercises-60%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/ci-cd-study-guide/actions/runs/52178405184"><img alt="Pipeline checks 17 PASS" src="https://img.shields.io/badge/Pipeline%20checks-17%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/ci-cd-study-guide/actions/runs/52178405184"><img alt="Proved quizzes 13 PASS" src="https://img.shields.io/badge/Proved%20quizzes-13%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/ci-cd-study-guide/actions/runs/52181306529"><img alt="Repository tests 109 PASS" src="https://img.shields.io/badge/Repository%20tests-109%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/ci-cd-study-guide/actions/runs/52181306529"><img alt="Exercises 60 PASS" src="https://img.shields.io/badge/Exercises-60%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/ci-cd-study-guide/actions/runs/52181306529"><img alt="Pipeline checks 17 PASS" src="https://img.shields.io/badge/Pipeline%20checks-17%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/ci-cd-study-guide/actions/runs/52181306529"><img alt="Proved quizzes 13 PASS" src="https://img.shields.io/badge/Proved%20quizzes-13%20PASS-2E7D32" /></a>
 </p>
 
 <hr />
@@ -76,7 +76,7 @@
 <p align="center"><strong>Documentation &amp; Repository Integrity</strong></p>
 <p align="center">
   <a href="docs/curriculum.md"><img alt="Documentation EN · PT-BR · ES" src="https://img.shields.io/badge/Documentation-EN%20%C2%B7%20PT--BR%20%C2%B7%20ES-176B87" /></a>
-  <a href="https://github.com/RamonRDR/ci-cd-study-guide/actions/runs/52178405184"><img alt="Curriculum PASS" src="https://img.shields.io/badge/Curriculum-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/ci-cd-study-guide/actions/runs/52181306529"><img alt="Curriculum PASS" src="https://img.shields.io/badge/Curriculum-PASS-2E7D32" /></a>
   <a href="docs/learning-hub/handoff.md"><img alt="Integration contract schema 1" src="https://img.shields.io/badge/Integration%20contract-schema%201-176B87" /></a>
 </p>
 
@@ -89,14 +89,14 @@
   <a href="docs/specs/project-foundation/specification.md"><img alt="SDD Specifications" src="https://img.shields.io/badge/SDD-Specifications-9A4F1B" /></a>
 </p>
 
-<sub>Verified snapshot: <a href="https://github.com/RamonRDR/ci-cd-study-guide/actions/runs/52178405184">GitHub Actions run 52178405184</a>, main 0a7aa00, tree d21aa812, 2026-12-27 UTC. The numbers are from that run on Ubuntu, not live. On Windows, the checks with containers do not run. The groups are different: do not add them.</sub>
+<sub>Verified snapshot: <a href="https://github.com/RamonRDR/ci-cd-study-guide/actions/runs/52181306529">GitHub Actions run 52181306529</a>, main 7f51d62, tree 281e01ac, 2026-12-27 UTC. The numbers are from that run on Ubuntu, not live. On Windows, the checks with containers do not run. The groups are different: do not add them.</sub>
 <!-- technical-badges:end -->
 
 </div>
 
 A free, independent guide to CI/CD with GitHub Actions for backend developers, in English, Portuguese and Spanish. You learn to run tests on every change, protect secrets and permissions, build and publish a versioned artifact, deploy it with approval and go back when something is wrong. Practice uses Stockline, a small fictional stock API that also runs on your own machine.
 
-**Status:** in development. The 12 modules are published, and version 1.0.0 is not released yet.
+Version 1.0.0 · [Release notes](docs/releases/v1.0.0.md)
 
 ## How to study
 

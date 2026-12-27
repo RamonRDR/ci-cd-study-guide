@@ -1,9 +1,10 @@
-"""The header and the roadmap table of the three READMEs, and the full curriculum index.
+"""The header and the roadmap table of the three READMEs, the full curriculum index
+and the numbers of the release notes.
 
 They have one source: this file, curriculum/manifest.json and assessments/*.json.
 Uses only the standard library, offline.
 
-    python -m scripts.presentation          check the READMEs and the indexes
+    python -m scripts.presentation          check the READMEs, the indexes and the release notes
     python -m scripts.presentation --write  write the generated parts again
 """
 import json
@@ -33,13 +34,15 @@ CREATOR = (("LinkedIn", "https://www.linkedin.com/in/ramon-e-rodriguez/", "0A66C
            ("Portfolio", "https://ramonrodriguez.com.br/", "334155"),
            ("RDR Labs", "https://rdrlabs.com.br/", "0F766E"), ("GitHub", GITHUB, "24292F"))
 REPO = GITHUB + "/ci-cd-study-guide"
+VERSION = "1.0.0"
+NOTES = {locale: f"docs/releases/v{VERSION}{suffix}.md" for locale, suffix in SUFFIX.items()}
 ACTIONS = REPO + "/actions/workflows/quality.yml"
 # Evidence of the static counts: a successful run on main, read from its job logs.
-RUN = "52178405184"
+RUN = "52181306529"
 RUN_URL = f"{REPO}/actions/runs/{RUN}"
-MAIN, TREE = "0a7aa00", "d21aa812"
+MAIN, TREE = "7f51d62", "281e01ac"
 DAY = ("2026", "12", "27")
-REPOSITORY_TESTS, EXERCISES, PIPELINE_CHECKS, PROVED_QUIZZES = 98, 60, 17, 13
+REPOSITORY_TESTS, EXERCISES, PIPELINE_CHECKS, PROVED_QUIZZES = 109, 60, 17, 13
 BADGE_SIZE = 'width="207" height="34"'
 ACCENT, GREEN, BLUE, GRAY = "9A4F1B", "2E7D32", "176B87", "334155"
 LABELS = {
@@ -63,6 +66,10 @@ LABELS = {
         "index": ("Full curriculum",
                   "All the entries, in the order of study. The [README](%s) shows how to start."),
         "answers": "Answers of the module",
+        "version": "Version {} · [Release notes]({})",
+        "inventory": ("Inventory", "Count", "Modules", "Published entries", "Lessons", "Practical projects",
+                      "Reference categories", "Reference entries", "Quizzes", "Challenges",
+                      "Technical interview questions", "Mock interviews"),
     },
     "pt-BR": {
         "slogan": "Estude. Entenda. Pratique.",
@@ -84,6 +91,10 @@ LABELS = {
         "index": ("Currículo completo",
                   "Todas as entradas, na ordem de estudo. O [README](%s) mostra como começar."),
         "answers": "Respostas do módulo",
+        "version": "Versão {} · [Notas da versão]({})",
+        "inventory": ("Inventário", "Quantidade", "Módulos", "Entradas publicadas", "Aulas",
+                      "Projetos práticos", "Categorias de referência", "Registros de referência",
+                      "Quizzes", "Desafios", "Perguntas técnicas", "Simulados"),
     },
     "es": {
         "slogan": "Estudia. Comprende. Practica.",
@@ -105,6 +116,10 @@ LABELS = {
         "index": ("Currículo completo",
                   "Todas las entradas, en el orden de estudio. El [README](%s) muestra cómo empezar."),
         "answers": "Respuestas del módulo",
+        "version": "Versión {} · [Notas de la versión]({})",
+        "inventory": ("Inventario", "Cantidad", "Módulos", "Entradas publicadas", "Lecciones",
+                      "Proyectos prácticos", "Categorías de referencia", "Registros de referencia",
+                      "Quizzes", "Desafíos", "Preguntas técnicas", "Simulacros"),
     },
 }
 TARGET = re.compile(r"\]\(([^)\s]+)\)|(?:href|src)=\"([^\"]+)\"")
@@ -246,6 +261,20 @@ def index(root, locale):
     return "\n\n".join(parts) + "\n"
 
 
+def inventory(root, locale):
+    """The table of the release notes, counted from the manifest and the assessments."""
+    manifest = load(root, "curriculum/manifest.json")
+    kinds = [entry["type"] for module in manifest["modules"] for entry in module["entries"]]
+    counts = (len(manifest["modules"]), len(kinds),
+              *(kinds.count(kind) for kind in ("lesson", "project", "reference-category")),
+              manifest["inventory"]["referenceEntries"],
+              *(len(load(root, f"assessments/{name}.json"))
+                for name in ("quizzes", "challenges", "questions", "mocks")))
+    title, count, *labels = LABELS[locale]["inventory"]
+    return "\n".join((f"| {title} | {count} |", "| --- | ---: |",
+                      *(f"| {label} | {number} |" for label, number in zip(labels, counts))))
+
+
 def errors_of(root=ROOT):
     root, errors = Path(root), []
     for locale, name in READMES.items():
@@ -261,6 +290,10 @@ def errors_of(root=ROOT):
         page = root / INDEXES[locale]
         if not page.is_file() or page.read_text(encoding="utf-8") != index(root, locale):
             errors.append(f"{INDEXES[locale]}: differs from the manifest")
+        if text.count(LABELS[locale]["version"].format(VERSION, relative(locale, NOTES[locale]))) != 1:
+            errors.append(f"{name}: the version differs from scripts/presentation.py")
+        if (root / NOTES[locale]).read_text(encoding="utf-8").count(inventory(root, locale)) != 1:
+            errors.append(f"{NOTES[locale]}: the numbers differ from the manifest")
     return errors
 
 
@@ -285,8 +318,8 @@ def main(arguments=()):
     errors = errors_of()
     for error in errors:
         print(error, file=sys.stderr)
-    print(f"Presentation: {len(READMES)} README files and {len(INDEXES)} indexes; "
-          f"{len(errors)} errors.")
+    print(f"Presentation: {len(READMES)} README files and {len(INDEXES)} indexes, "
+          f"{len(NOTES)} release notes; {len(errors)} errors.")
     return int(bool(errors))
 
 

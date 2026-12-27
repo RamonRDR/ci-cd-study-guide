@@ -106,3 +106,16 @@ Conferido localmente em 27/12/2026 no Linux:
 - O README não tem link para o guia de Docker, porque a versão 1.0.0 dele ainda não foi publicada.
 
 Este registro não verifica: o README no próprio GitHub, como cada site mostra a imagem de prévia, que o mantenedor envia nas configurações do GitHub, e o Windows e o Codex Review, que pertencem ao PR.
+
+## Sprint 9
+
+O Sprint 8 foi encerrado em 27/12/2026: o mantenedor aprovou a arte e o README, e o PR 9 entrou por squash como `7f51d62`, com os quatro checks obrigatórios verdes na `main`.
+
+Conferido em 27/12/2026:
+
+- O README agora usa os números dessa execução na `main`: 109 testes do repositório, 60 exercícios, 13 quizzes provados e 17 conferências do pipeline.
+- Os números das notas da versão são comparados com o currículo e as avaliações, e um teste prova que um número errado é encontrado.
+- A descrição, o site, a licença MIT e os 20 tópicos do repositório correspondem ao conteúdo e não precisam mudar.
+- Este sprint muda só a apresentação, as notas, os registros e as verificações deles. Os caminhos congelados são iguais aos de `7f51d62`.
+
+Este registro faz parte da versão, então foi escrito antes da tag. A tag, a release e a imagem de prévia são conferidas depois da publicação, fora deste arquivo.
