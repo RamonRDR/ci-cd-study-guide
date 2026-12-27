@@ -64,3 +64,16 @@ Verificado localmente el 27/12/2026 en Linux:
 - Los 100 registros de la referencia tienen el mismo código en los tres idiomas. actionlint aceptó sus ejemplos YAML, dentro de workflows completos.
 
 No verificado: nada de estos módulos se inició en GitHub. Los entornos, las aprobaciones, la página Deployments, las nuevas ejecuciones, los grupos de concurrencia, los permisos, la facturación y las programaciones vienen de la documentación leída en diciembre de 2026. La forma nueva `$/` para actions y workflows locales se explica y no se usa, porque actionlint 1.7.12 y act 0.2.99 la rechazan. Los comandos de `gh` en la referencia se compararon con su manual.
+
+## Sprint 6
+
+El Sprint 5 se cerró el 27/12/2026: el PR 6 entró por squash como `ec677c2`, con los cuatro checks obligatorios en verde en `main`.
+
+Verificado localmente el 27/12/2026 en Linux:
+
+- El verificador acepta las 60 respuestas y rechaza los 60 inicios y los 386 defectos plantados. Los proyectos tienen 75 de ellos y los desafíos, 70.
+- Las respuestas de 13 quizzes se demostraron con comandos, y el CI lo repite en los dos sistemas. Las demás se revisaron con lectura, con la documentación o con una ejecución en act.
+- Las salidas mostradas en los proyectos vienen de ejecuciones de los inicios y de las soluciones con act 0.2.99. Cada solución dice qué se adaptó: copias en lugar de artefactos, un registry local y un programa en lugar de `gh`.
+- Los casos de las entrevistas son ficticios. Sus logs vienen de ejecuciones reales y se acortaron; los tiempos de la entrevista Mid-level son inventados, y el texto lo dice.
+
+No verificado: ninguno de estos workflows se inició en GitHub. Los entornos, las aprobaciones, el orden de una matriz, los permisos, el registry, `runner.temp` en Windows y Dependabot vienen de la documentación leída en diciembre de 2026. Dos versiones de Python y Windows del proyecto de la matriz no se vieron en verde. El verificador del proyecto de la imagen no nota dos defectos, y el enunciado lo dice. Ninguna otra persona hizo los proyectos de principio a fin, y ninguna persona externa revisó las respuestas modelo.

@@ -46,7 +46,7 @@ class CurriculumTests(unittest.TestCase):
         actual = [e for m in self.published["modules"] for e in m["entries"]]
         self.assertEqual([e["id"] for e in actual if e["status"] == "published"],
                          [e["id"] for e in actual if e["moduleId"] in PUBLISHED_MODULES or e["id"] in PUBLISHED_ENTRIES])
-        self.assertEqual(self.published["status"], "planned" if not PUBLISHED_MODULES else "in-progress")
+        self.assertEqual(self.published["status"], "published")
 
     def test_negative_fixtures(self):
         for fixture in self.fixtures:

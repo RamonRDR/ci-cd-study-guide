@@ -60,8 +60,20 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-05.03 · Toda saída mostrada foi observada no Linux ou em uma imitação local do GitHub Actions, e cada limite da conferência está escrito na aula
 - [x] AC-05.04 · O verificador aceita cada resposta e recusa o início e todo defeito plantado, também em actions compostas e chamadas a workflows reutilizáveis
 - [x] AC-05.05 · Deploy, versão ruim e rollback provados com o Compose
-- [ ] AC-05.06 · actionlint e zizmor aceitam todo workflow correto, no Ubuntu e no Windows
-- [ ] AC-05.07 · Os comandos de cada resposta passam no Ubuntu, e no Windows quando o exercício pede
-- [ ] AC-05.08 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-05.09 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-05.10 · Squash autorizado e conferência da main depois do merge
+- [x] AC-05.06 · actionlint e zizmor aceitam todo workflow correto, no Ubuntu e no Windows
+- [x] AC-05.07 · Os comandos de cada resposta passam no Ubuntu, e no Windows quando o exercício pede
+- [x] AC-05.08 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-05.09 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-05.10 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 6
+
+- [x] AC-06.01 · Oito projetos com soluções nos três idiomas: três Junior, três Mid-level e dois Senior
+- [x] AC-06.02 · 36 quizzes, 12 desafios, 24 perguntas e três entrevistas simuladas de 30, 45 e 60 minutos, cada um com a sua resposta
+- [x] AC-06.03 · O verificador aceita a resposta de cada projeto e desafio, e recusa o início e todo defeito plantado
+- [x] AC-06.04 · As páginas das avaliações são iguais aos dados, e 13 quizzes são provados com comandos
+- [x] AC-06.05 · Os testes falham quando falta uma contagem, um idioma, uma resposta ou um link para uma aula
+- [ ] AC-06.06 · actionlint e zizmor aceitam todo workflow correto, no Ubuntu e no Windows
+- [ ] AC-06.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-06.08 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-06.09 · Squash autorizado e conferência da main depois do merge

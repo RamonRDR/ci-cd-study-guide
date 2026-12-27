@@ -60,8 +60,20 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-05.03 · Every output shown observed on Linux or in a local imitation of GitHub Actions, and each limit of the verification written in the lesson
 - [x] AC-05.04 · The checker accepts each answer and rejects the start and every planted defect, also in composite actions and calls to reusable workflows
 - [x] AC-05.05 · Deployment, bad version and rollback proved with Compose
-- [ ] AC-05.06 · actionlint and zizmor accept every correct workflow, on Ubuntu and Windows
-- [ ] AC-05.07 · The commands of each answer pass on Ubuntu, and on Windows where the exercise says so
-- [ ] AC-05.08 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-05.09 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-05.10 · Authorized squash and check of main after the merge
+- [x] AC-05.06 · actionlint and zizmor accept every correct workflow, on Ubuntu and Windows
+- [x] AC-05.07 · The commands of each answer pass on Ubuntu, and on Windows where the exercise says so
+- [x] AC-05.08 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-05.09 · Codex Review and separate audit on the exact HEAD
+- [x] AC-05.10 · Authorized squash and check of main after the merge
+
+## Sprint 6
+
+- [x] AC-06.01 · Eight projects with solutions in three languages: three Junior, three Mid-level and two Senior
+- [x] AC-06.02 · 36 quizzes, 12 challenges, 24 questions and three mock interviews of 30, 45 and 60 minutes, each with its answer
+- [x] AC-06.03 · The checker accepts the answer of each project and challenge, and rejects the start and every planted defect
+- [x] AC-06.04 · The pages of the assessments are equal to their data, and 13 quizzes are proved with commands
+- [x] AC-06.05 · Tests fail when a count, a language, an answer or a link to a lesson is missing
+- [ ] AC-06.06 · actionlint and zizmor accept every correct workflow, on Ubuntu and Windows
+- [ ] AC-06.07 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-06.08 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-06.09 · Authorized squash and check of main after the merge

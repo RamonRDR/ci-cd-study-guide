@@ -60,8 +60,20 @@ Un elemento marcado tiene evidencia en el repositorio; los demás dependen de Gi
 - [x] AC-05.03 · Toda salida mostrada se observó en Linux o en una imitación local de GitHub Actions, y cada límite de la verificación está escrito en la lección
 - [x] AC-05.04 · El verificador acepta cada respuesta y rechaza el inicio y todo defecto plantado, también en actions compuestas y llamadas a workflows reutilizables
 - [x] AC-05.05 · Despliegue, versión mala y rollback probados con Compose
-- [ ] AC-05.06 · actionlint y zizmor aceptan todo workflow correcto, en Ubuntu y Windows
-- [ ] AC-05.07 · Los comandos de cada respuesta pasan en Ubuntu, y en Windows cuando el ejercicio lo pide
-- [ ] AC-05.08 · CI aprobado en Ubuntu y Windows, con logs leídos
-- [ ] AC-05.09 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-05.10 · Squash autorizado y verificación de main después del merge
+- [x] AC-05.06 · actionlint y zizmor aceptan todo workflow correcto, en Ubuntu y Windows
+- [x] AC-05.07 · Los comandos de cada respuesta pasan en Ubuntu, y en Windows cuando el ejercicio lo pide
+- [x] AC-05.08 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [x] AC-05.09 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-05.10 · Squash autorizado y verificación de main después del merge
+
+## Sprint 6
+
+- [x] AC-06.01 · Ocho proyectos con soluciones en los tres idiomas: tres Junior, tres Mid-level y dos Senior
+- [x] AC-06.02 · 36 quizzes, 12 desafíos, 24 preguntas y tres entrevistas simuladas de 30, 45 y 60 minutos, cada uno con su respuesta
+- [x] AC-06.03 · El verificador acepta la respuesta de cada proyecto y desafío, y rechaza el inicio y todo defecto plantado
+- [x] AC-06.04 · Las páginas de las evaluaciones son iguales a sus datos, y 13 quizzes se demuestran con comandos
+- [x] AC-06.05 · Las pruebas fallan cuando falta una cantidad, un idioma, una respuesta o un enlace a una lección
+- [ ] AC-06.06 · actionlint y zizmor aceptan todo workflow correcto, en Ubuntu y Windows
+- [ ] AC-06.07 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [ ] AC-06.08 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-06.09 · Squash autorizado y verificación de main después del merge

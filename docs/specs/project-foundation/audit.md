@@ -64,3 +64,16 @@ Checked locally on 2026-12-27 on Linux:
 - The 100 entries of the reference have the same code in the three languages. Their YAML examples were accepted by actionlint, inside complete workflows.
 
 Not verified: nothing of these modules was started on GitHub. Environments, approvals, the Deployments page, re-runs, concurrency groups, permissions, billing and schedules come from the documentation read in December 2026. The new form `$/` for local actions and workflows is explained and not used, because actionlint 1.7.12 and act 0.2.99 refuse it. The commands of `gh` in the reference were compared with its manual.
+
+## Sprint 6
+
+Sprint 5 closed on 2026-12-27: PR 6 squashed as `ec677c2`, with the four required checks green on `main`.
+
+Checked locally on 2026-12-27 on Linux:
+
+- The checker accepts the 60 answers and rejects the 60 starts and the 386 planted defects. The projects have 75 of them and the challenges 70.
+- The answers of 13 quizzes were proved with commands, and CI repeats this on both systems. The others were reviewed by reading, with the documentation or a run in act.
+- The outputs shown in the projects come from runs of the starts and the solutions with act 0.2.99. Each solution says what was adapted: copies in place of artifacts, a local registry and a program in place of `gh`.
+- The cases of the interviews are fictional. Their logs come from real runs and were shortened; the times of the Mid-level mock are invented, and its text says so.
+
+Not verified: none of these workflows was started on GitHub. Environments, approvals, the order of a matrix, permissions, the registry, `runner.temp` on Windows and Dependabot come from the documentation read in December 2026. Two Python versions and Windows of the matrix project were not seen green. The checker of the image project misses two defects, and its statement says so. Nobody else has followed the projects from start to end, and no external person reviewed the model answers.

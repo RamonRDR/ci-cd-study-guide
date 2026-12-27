@@ -36,8 +36,15 @@ This one also needs Linux with Docker. It builds the Stockline image, tests a co
 python -m scripts.image_smoke
 ```
 
-The last one also needs Linux with Docker and Compose. It deploys Stockline, deploys a version with a defect, rolls back and removes everything:
+This one also needs Linux with Docker and Compose. It deploys Stockline, deploys a version with a defect, rolls back and removes everything:
 
 ```bash
 python -m scripts.deployment_smoke
+```
+
+The pages of the quizzes, challenges and interviews come from the files of `assessments`. Edit those files, create the pages again, and prove the quizzes that have a check, which needs Bash:
+
+```bash
+python -m scripts.assessments --write
+python -m scripts.assessments --run
 ```
