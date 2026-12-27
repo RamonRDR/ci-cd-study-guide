@@ -92,7 +92,7 @@ release.yml of this lesson
 
 Con `--draft`, `gh release create` no busca un borrador anterior, así que la primera versión deja dos con el mismo nombre. Uno está incompleto, y una persona cansada puede publicar justo ese.
 
-Después de marcar el borrador como publicado, una tercera ejecución terminó en verde sin modificarlo. Con otro checksum en la página, terminó en rojo:
+Después de marcar el borrador como publicado, una tercera ejecución terminó en verde sin modificarlo. act no hace que dos ejecuciones se esperen, así que el grupo viene de la documentación. Con otro checksum en la página, la tercera ejecución terminó en rojo:
 
 ```text
 published.txt dist/SHA256SUMS differ: byte 1, line 1

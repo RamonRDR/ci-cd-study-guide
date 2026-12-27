@@ -29,3 +29,9 @@ Este necesita Linux con Docker. Inicia un PostgreSQL desechable, ejecuta las pru
 ```bash
 python -m scripts.postgres_smoke
 ```
+
+Este también necesita Linux con Docker. Construye la imagen de Stockline, prueba un contenedor y elimina ambos:
+
+```bash
+python -m scripts.image_smoke
+```

@@ -92,9 +92,9 @@ Nunca pases una contraseña con `--build-arg`: puede quedar en el historial de l
 
 ## Actividad guiada
 
-Parte uno. Alguien cambia `STOCKLINE_HOST=0.0.0.0` por `STOCKLINE_HOST=127.0.0.1` en el `Dockerfile`, porque "es más seguro". Sin ejecutar nada, di qué paso del ejemplo falla y qué pasos posteriores se ejecutan igualmente.
+Primera parte. Alguien cambia `STOCKLINE_HOST=0.0.0.0` por `STOCKLINE_HOST=127.0.0.1` en el `Dockerfile`, porque "es más seguro". Sin ejecutar nada, di qué paso del ejemplo falla y qué pasos posteriores se ejecutan igualmente.
 
-Parte dos. En la carpeta de la guía:
+Segunda parte. En la carpeta de la guía:
 
 ```bash
 python practice/check.py m05/building-the-image

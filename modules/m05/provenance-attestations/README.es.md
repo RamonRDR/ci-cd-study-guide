@@ -71,14 +71,14 @@ En un repositorio público, la atestación también va a un [registro público q
 
 ## Actividad guiada
 
-Parte uno. Alguien ejecuta la verificación del ejemplo, con `ana/stockline-practice`. Para cada archivo, di si se acepta y si eso basta para usarlo con confianza:
+Primera parte. Alguien ejecuta la verificación del ejemplo, con `ana/stockline-practice`. Para cada archivo, di si se acepta y si eso basta para usarlo con confianza:
 
 1. El paquete firmado en `main`, con un espacio añadido al final.
 2. El mismo paquete, sin cambios, descargado de otro sitio con el nombre `stock.pyz`.
 3. Un paquete con una línea de código más, firmado por el mismo workflow en un fork, `bia/stockline-practice`.
 4. Un paquete cuyo código deja que el inventario baje de cero. El cambio entró en `main` sin revisión.
 
-Parte dos. En la carpeta de la guía:
+Segunda parte. En la carpeta de la guía:
 
 ```bash
 python practice/check.py m05/provenance-attestations

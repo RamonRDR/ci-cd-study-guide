@@ -80,7 +80,7 @@ El permiso también está en el lugar equivocado. Con `contents: write` arriba, 
 
 ## Promover el mismo artefacto
 
-Parte uno. Todavía se ejecuta y dice la misma versión, pero es otro archivo:
+Primera parte. Todavía se ejecuta y dice la misma versión, pero es otro archivo:
 
 ```text
 stockline 0.2.0
@@ -90,7 +90,7 @@ sha256sum: WARNING: 1 computed checksum did NOT match
 
 Una versión es un nombre que el archivo dice sobre sí mismo. El checksum se calcula a partir del contenido. Para saber si dos entornos ejecutan lo mismo, compara el segundo. Ejecuta `python tools/package.py` otra vez para tener un paquete correcto.
 
-Parte dos. Producción no espera a staging: necesita solo `package`, así que empieza al mismo tiempo y puede terminar antes del fallo. Además descarga el código y construye su propio archivo. Lo que staging probó, bueno o malo, no dice nada sobre ese archivo.
+Segunda parte. Producción no espera a staging: necesita solo `package`, así que empieza al mismo tiempo y puede terminar antes del fallo. Además descarga el código y construye su propio archivo. Lo que staging probó, bueno o malo, no dice nada sobre ese archivo.
 
 Después de la reparación, producción necesita ambos jobs: `staging` por el orden, y `package` porque un job solo lee los outputs de los jobs de su propio `needs`. El archivo corregido está [aquí](../../../practice/m06/promoting-the-same-artifact/answer/promotion.yml).
 

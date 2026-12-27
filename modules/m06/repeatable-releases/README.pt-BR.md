@@ -92,7 +92,7 @@ release.yml of this lesson
 
 Com `--draft`, o `gh release create` não procura um rascunho anterior, então a primeira versão deixa dois com o mesmo nome. Um está incompleto, e uma pessoa cansada pode publicar justamente esse.
 
-Depois que o rascunho foi marcado como publicado, uma terceira execução terminou verde sem alterá-lo. Com outro checksum na página, ela terminou vermelha:
+Depois que o rascunho foi marcado como publicado, uma terceira execução terminou verde sem alterá-lo. O act não faz duas execuções esperarem uma pela outra, então o grupo vem da documentação. Com outro checksum na página, a terceira execução terminou vermelha:
 
 ```text
 published.txt dist/SHA256SUMS differ: byte 1, line 1

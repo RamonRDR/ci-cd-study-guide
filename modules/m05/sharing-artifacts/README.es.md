@@ -69,7 +69,7 @@ Este checksum detecta un accidente, no un ataque. La lista viaja en el mismo art
 
 ## Actividad guiada
 
-Parte uno. En `stockline-practice`, daña un poco el paquete: añade un espacio y un salto de línea al final. Antes de ejecutar las dos últimas líneas, predice la respuesta de cada una. En Bash:
+Primera parte. En `stockline-practice`, daña un poco el paquete: añade un espacio y un salto de línea al final. Antes de ejecutar las dos últimas líneas, predice la respuesta de cada una. En Bash:
 
 ```bash
 python tools/package.py
@@ -89,7 +89,7 @@ Add-Content stockline.pyz " "
 python stockline.pyz --version
 ```
 
-Parte dos. El archivo `practice/m05/sharing-artifacts/start/package.yml` también tiene dos jobs, y los dos siempre están en verde. En la carpeta de la guía:
+Segunda parte. El archivo `practice/m05/sharing-artifacts/start/package.yml` también tiene dos jobs, y los dos siempre están en verde. En la carpeta de la guía:
 
 ```bash
 python practice/check.py m05/sharing-artifacts

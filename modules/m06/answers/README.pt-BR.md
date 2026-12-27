@@ -21,7 +21,7 @@ O item 5 parece uma correção. A regra era estranha, mas estava escrita, e um c
 
 1. Ele lê `__version__` do código e põe um `v` na frente. Então compara o código com ele mesmo. A tag real nunca entra, e o workflow nem começa com uma tag: ele roda a cada mudança da `main`.
 2. Entre o código e o changelog. Se alguém aumenta o número e esquece as notas, ele fica vermelho. Isso é útil na `main`, mas não substitui a verificação da tag.
-3. Comece com `tags: ["v*"]`, tire `TAG` de `github.ref_name` e confira antes de montar qualquer coisa. Se a verificação vem depois, já existe um pacote com o número errado, e uma etapa seguinte pode publicá-lo por engano.
+3. Comece com `tags: ["v*"]`, tire `TAG` de `github.ref_name` e confira antes de construir qualquer coisa. Se a verificação vem depois, já existe um pacote com o número errado, e uma etapa seguinte pode publicá-lo por engano.
 
 Com o arquivo inicial, uma tag v0.3.0 no código 0.2.0 dá isto, em uma máquina Linux:
 
@@ -72,7 +72,7 @@ O programa confere se as notas existem, não se são boas. "Várias melhorias" t
 
 1. Recebem o programa com o erro. Sem `needs`, os dois jobs começam juntos, e a release não espera os testes. A execução fica vermelha depois que a página já está pública, porque não há `--draft`.
 2. Uma release chamada v0.3.0 cujo programa responde 0.2.0. O job `package` encontra o desacordo, e ninguém espera por ele.
-3. Não. O job `release` monta o dele. No Stockline os bytes seriam iguais, porque a montagem é reproduzível. Na maioria dos projetos ninguém pode prometer isso, e nada aqui compara os dois.
+3. Não. O job `release` constrói o dele. No Stockline os bytes seriam iguais, porque o build é reproduzível. Na maioria dos projetos ninguém pode prometer isso, e nada aqui compara os dois.
 
 A permissão também está no lugar errado. Com `contents: write` no topo, o job que executa os testes pode escrever no repositório, e também qualquer código que um teste chame. O arquivo inicial ainda usa `--generate-notes`, então ninguém lê o que fazer antes de atualizar. O arquivo corrigido está [aqui](../../../practice/m06/release-from-a-tag/answer/release.yml). O verificador só lê o texto: ele não prova que a release funciona nem que o workflow é seguro.
 
@@ -90,7 +90,7 @@ sha256sum: WARNING: 1 computed checksum did NOT match
 
 Uma versão é um nome que o arquivo diz sobre si mesmo. O checksum é calculado a partir do conteúdo. Para saber se dois ambientes rodam a mesma coisa, compare o segundo. Execute `python tools/package.py` de novo para ter um pacote bom.
 
-Parte dois. A produção não espera a homologação: ela precisa só de `package`, então começa ao mesmo tempo e pode terminar antes da falha. Ela também baixa o código e monta o próprio arquivo. O que a homologação experimentou, bom ou ruim, não diz nada sobre esse arquivo.
+Parte dois. A produção não espera a homologação: ela precisa só de `package`, então começa ao mesmo tempo e pode terminar antes da falha. Ela também baixa o código e constrói o próprio arquivo. O que a homologação experimentou, bom ou ruim, não diz nada sobre esse arquivo.
 
 Depois do conserto, a produção precisa dos dois jobs: `staging` pela ordem, e `package` porque um job só lê os outputs dos jobs do próprio `needs`. O arquivo corrigido está [aqui](../../../practice/m06/promoting-the-same-artifact/answer/promotion.yml).
 
@@ -102,7 +102,7 @@ Depois do conserto, a produção precisa dos dois jobs: `staging` pela ordem, e 
 2. Arquivo inicial: ele cria um segundo rascunho. Depois, o envio encontra um dos dois rascunhos pelo nome da tag, e você não escolhe qual. Se for o antigo, ele para, porque sem `--clobber` um arquivo que já existe é um erro. Corrigido: ele mantém o único rascunho e envia os dois arquivos de novo.
 3. Arquivo inicial: ele tenta criar e enviar de novo, para uma release que as pessoas já usam, e nunca compara nada. Corrigido: ele compara os checksums e não muda nada. Verde significa "a página já tem exatamente estes arquivos".
 
-A comparação do caso 3 funciona porque a montagem é reproduzível. Em um projeto em que cada montagem dá outros bytes, ela ficaria vermelha sem um problema real, e seria melhor parar com uma mensagem. O arquivo corrigido está [aqui](../../../practice/m06/repeatable-releases/answer/release.yml).
+A comparação do caso 3 funciona porque o build é reproduzível. Em um projeto em que cada build dá outros bytes, ela ficaria vermelha sem um problema real, e seria melhor parar com uma mensagem. O arquivo corrigido está [aqui](../../../practice/m06/repeatable-releases/answer/release.yml).
 
 [Voltar para a aula](../repeatable-releases/README.pt-BR.md)
 

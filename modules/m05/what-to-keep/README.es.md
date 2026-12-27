@@ -92,7 +92,7 @@ En un repositorio público, [cualquier persona con sesión en GitHub](https://do
 
 ## Actividad guiada
 
-Parte uno. Para cada elemento, elige output, caché, artefacto o ninguno, y di qué se pierde si desaparece:
+Primera parte. Para cada elemento, elige output, caché, artefacto o ninguno, y di qué se pierde si desaparece:
 
 1. El número de pruebas ejecutadas, que otro job muestra.
 2. Los paquetes que pip descargó.
@@ -100,7 +100,7 @@ Parte uno. Para cada elemento, elige output, caché, artefacto o ninguno, y di q
 4. La versión que los clientes todavía descargarán dentro de dos años.
 5. La contraseña de una base de datos, que el job siguiente necesita.
 
-Parte dos. Alguien quiso "guardar todo, por si acaso". En la carpeta de la guía:
+Segunda parte. Alguien quiso "guardar todo, por si acaso". En la carpeta de la guía:
 
 ```bash
 python practice/check.py m05/what-to-keep

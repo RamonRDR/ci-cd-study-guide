@@ -29,3 +29,9 @@ This one needs Linux with Docker. It starts a disposable PostgreSQL, runs the te
 ```bash
 python -m scripts.postgres_smoke
 ```
+
+This one also needs Linux with Docker. It builds the Stockline image, tests a container of it and removes both:
+
+```bash
+python -m scripts.image_smoke
+```

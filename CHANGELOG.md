@@ -8,3 +8,4 @@
 - Sprint 1: foundation documents, ten ADRs, the planned curriculum (12 modules, 96 entries) with its schema and validator, the overlap map and Stockline 0.1.0, which replaces the sample program.
 - Sprint 2: M00 with seven lessons and answers, three exercises, the checker for broken workflows, and actionlint and zizmor in CI with fixed versions and verified hashes.
 - Sprint 3: M01, M02 and M03 with 24 lessons and answers, 15 exercises, and Stockline 0.2.0, which accepts PostgreSQL and is tested against a disposable container in CI.
+- Sprint 4: M04, M05 and M06 with 22 lessons and answers, and 14 exercises. Stockline gains a packaging command, a container image tested in CI, a changelog and a release check. The checker refuses text from outside inside a command, and pull request code in a trusted event.

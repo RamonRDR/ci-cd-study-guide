@@ -6,7 +6,7 @@
 
 Um guia gratuito e independente de CI/CD com GitHub Actions para quem desenvolve backend, em inglês, português e espanhol. Você vai aprender a executar testes em cada mudança, proteger segredos e permissões, construir e publicar um artefato versionado, fazer o deploy com aprovação e voltar atrás quando algo dá errado. A prática usa o Stockline, uma API de estoque fictícia e pequena que também roda na sua própria máquina.
 
-**Estado:** em desenvolvimento. O Stockline funciona com SQLite e PostgreSQL, e os quatro primeiros módulos estão publicados: [Primeiros passos](../../modules/m00/why-automate/README.pt-BR.md), [Workflows](../../modules/m01/anatomy-of-a-workflow/README.pt-BR.md), [Dados e fluxo](../../modules/m02/variables-and-contexts/README.pt-BR.md) e [Testes e critérios de qualidade](../../modules/m03/tests-in-the-pipeline/README.pt-BR.md).
+**Estado:** em desenvolvimento. O Stockline funciona com SQLite e PostgreSQL, pode ser empacotado em um só arquivo ou em uma imagem de container, e os sete primeiros módulos estão publicados: [Primeiros passos](../../modules/m00/why-automate/README.pt-BR.md), [Workflows](../../modules/m01/anatomy-of-a-workflow/README.pt-BR.md), [Dados e fluxo](../../modules/m02/variables-and-contexts/README.pt-BR.md), [Testes e critérios de qualidade](../../modules/m03/tests-in-the-pipeline/README.pt-BR.md), [Segurança do pipeline](../../modules/m04/what-a-pipeline-can-reach/README.pt-BR.md), [Artefatos e imagens](../../modules/m05/what-to-keep/README.pt-BR.md) e [Versões e releases](../../modules/m06/choosing-a-version/README.pt-BR.md).
 
 - [Roadmap](../roadmap.pt-BR.md)
 - [Especificação](../specs/project-foundation/specification.pt-BR.md)

@@ -4,7 +4,7 @@
 
 ## Qué guardar de una ejecución
 
-Parte uno:
+Primera parte:
 
 1. Output. Es un texto corto, y lo recuperas ejecutando el job otra vez.
 2. Caché. Sin ella, pip descarga los paquetes otra vez, y el resultado es el mismo.
@@ -12,13 +12,13 @@ Parte uno:
 4. Ninguno. Un artefacto de un repositorio público dura como máximo 90 días. El lugar de ese archivo es una release o un registry.
 5. Ninguno. Los tres pueden ser leídos por otras personas o por el código de un pull request. Cada job recibe la contraseña de un secreto.
 
-Parte dos. La filtración viene de `path: .` con `include-hidden-files: true`: va todo el proyecto, con `.git` y cualquier archivo oculto que haya creado un paso. Los 90 días solo gastan espacio, aunque también dan más tiempo a una filtración. La falta de `if-no-files-found: error` es lo que oculta. Después de corregir `path` a `dist`, un build que escribe en otra carpeta dejaría la ejecución en verde, solo con un aviso. El archivo reparado está [aquí](../../../practice/m05/what-to-keep/answer/package.yml).
+Segunda parte. La filtración viene de `path: .` con `include-hidden-files: true`: va todo el proyecto, con `.git` y cualquier archivo oculto que haya creado un paso. Los 90 días solo gastan espacio, aunque también dan más tiempo a una filtración. La falta de `if-no-files-found: error` es lo que oculta. Después de corregir `path` a `dist`, un build que escribe en otra carpeta dejaría la ejecución en verde, solo con un aviso. El archivo reparado está [aquí](../../../practice/m05/what-to-keep/answer/package.yml).
 
 [Volver a la lección](../what-to-keep/README.es.md)
 
 ## Compartir artefactos entre jobs
 
-Parte uno. El checksum falla, con código de salida 1, y el programa dañado todavía funciona:
+Primera parte. El checksum falla, con código de salida 1, y el programa dañado todavía funciona:
 
 ```text
 stockline.pyz: FAILED
@@ -28,7 +28,7 @@ stockline 0.2.0
 
 Ejecutar el programa no demuestra que el archivo es el correcto. Por eso el job compara primero y ejecuta después. En PowerShell los dos números son diferentes; cuando son iguales, solo cambian las mayúsculas y minúsculas.
 
-Parte dos. El job `smoke` trae el código, construye un segundo paquete y prueba ese. Nunca toca el artefacto y, sin `needs`, ni siquiera lo espera. Por ejemplo, si el primer job empaquetó una carpeta incompleta, o si un paso anterior cambió un archivo antes del build, el archivo guardado está mal, y `smoke` construye uno bueno y dice éxito.
+Segunda parte. El job `smoke` trae el código, construye un segundo paquete y prueba ese. Nunca toca el artefacto y, sin `needs`, ni siquiera lo espera. Por ejemplo, si el primer job empaquetó una carpeta incompleta, o si un paso anterior cambió un archivo antes del build, el archivo guardado está mal, y `smoke` construye uno bueno y dice éxito.
 
 La reparación quita el checkout y el segundo build, y añade `needs`, la descarga y la comparación. El archivo reparado está [aquí](../../../practice/m05/sharing-artifacts/answer/package.yml).
 
@@ -58,7 +58,7 @@ El job en una sola máquina encuentra solo el primer error, y solo si los dos bu
 
 ## Construir la imagen
 
-Parte uno. "Ask for the version" falla. La salud pasa, porque su comando se ejecuta dentro del contenedor, donde `127.0.0.1` es el propio contenedor. Desde fuera, nadie puede entrar. Después, "Show the log of the container" y "Remove the container" se ejecutan igualmente. Este es el resultado con act, abreviado:
+Primera parte. "Ask for the version" falla. La salud pasa, porque su comando se ejecuta dentro del contenedor, donde `127.0.0.1` es el propio contenedor. Desde fuera, nadie puede entrar. Después, "Show the log of the container" y "Remove the container" se ejecutan igualmente. Este es el resultado con act, abreviado:
 
 ```text
 healthy
@@ -70,7 +70,7 @@ stockline
 
 El log da la causa: el programa escucha solo en `127.0.0.1`. Lo que protege al runner es el `127.0.0.1` de `--publish`, no el de dentro del contenedor.
 
-Parte dos. El archivo inicial quedó en verde con act, y estos son los días en los que no basta:
+Segunda parte. El archivo inicial quedó en verde con act, y estos son los días en los que no basta:
 
 - Sin los argumentos del build, los labels dicen `unknown`. El día en que preguntas qué commit está en producción, la imagen no responde.
 - Con `sleep 2`, un runner lento hace fallar una imagen buena. Y un contenedor que arranca, pero nunca está sano, sigue al paso siguiente.
@@ -113,14 +113,14 @@ Estos son los labels que muestran las dos preguntas, en el mismo orden, aquí co
 
 ## Atestaciones de procedencia
 
-Parte uno:
+Primera parte:
 
 1. Se rechaza. Su checksum es otro, y ninguna atestación habla de él.
 2. Se acepta, y es correcto. La verificación usa el contenido, no el nombre ni el sitio.
 3. Se rechaza. Tiene una firma válida, pero de otro repositorio. Por eso el comando necesita `--repo`: una firma sin la pregunta "¿de quién?" vale poco.
 4. Se acepta, y no basta. El origen es verdadero y el programa está mal. La revisión y las pruebas responden a esa parte.
 
-Parte dos. Sin `attestations: write`, el job no puede guardar el resultado y falla. Con `@v4`, tu repositorio rechaza la ejecución, porque exige el SHA completo desde el primer módulo; donde nadie lo exige, la etiqueta puede apuntar a otro código mañana, dentro del job que firma. Los otros pueden dejar una ejecución en verde:
+Segunda parte. Sin `attestations: write`, el job no puede guardar el resultado y falla. Con `@v4`, tu repositorio rechaza la ejecución, porque exige el SHA completo desde el primer módulo; donde nadie lo exige, la etiqueta puede apuntar a otro código mañana, dentro del job que firma. Los otros pueden dejar una ejecución en verde:
 
 - `needs: package` firma antes de que `smoke` ejecute el paquete, así que se puede firmar un archivo que ni arranca.
 - Sin `if`, el código de un pull request que nadie aprobó también recibe una firma de tu repositorio.

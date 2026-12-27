@@ -16,7 +16,7 @@ Uma release feita à mão depende do que está no notebook de uma pessoa: um arq
 
 O workflow tem dois jobs, porque eles precisam de permissões diferentes:
 
-- **`package`** executa o código do projeto: a verificação da versão, os testes e a montagem do pacote. Ele só pode ler.
+- **`package`** executa o código do projeto: a verificação da versão, os testes e a construção do pacote. Ele só pode ler.
 - **`release`** tem `contents: write`, necessário para criar uma release. Ele não baixa o código nem o executa. Recebe os arquivos prontos e publica esses mesmos arquivos.
 
 A release começa como rascunho (draft), que só quem tem acesso de escrita vê. Alguém lê a página e então publica.
@@ -146,7 +146,7 @@ Conserte o arquivo e compare com a [resposta](../answers/README.pt-BR.md#uma-rel
 
 ## Resumo
 
-Uma pessoa envia a tag. Um job confere, testa e monta com acesso de leitura. Outro recebe esses arquivos, com permissão de escrita, e deixa um rascunho para uma pessoa publicar.
+Uma pessoa envia a tag. Um job confere, testa e constrói com acesso de leitura. Outro recebe esses arquivos, com permissão de escrita, e deixa um rascunho para uma pessoa publicar.
 
 ## Navegação
 

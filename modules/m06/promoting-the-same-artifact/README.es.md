@@ -14,7 +14,7 @@ Llevar un único artefacto por los entornos sin volver a construirlo
 
 Una versión suele pasar por más de un entorno: un lugar para probarla, llamado staging, y después producción. Promover es tomar lo que se aprobó en uno y usarlo en el siguiente. Si cada entorno construye su propio paquete, staging aprueba un archivo y producción recibe otro.
 
-Dos construcciones del mismo commit pueden ser distintas: una biblioteca publicó una versión nueva entre ambas, la imagen base cambió, la herramienta de construcción se actualizó. Y el error solo aparece en producción, el lugar donde nadie probó ese archivo.
+Dos builds del mismo commit pueden ser distintos: una biblioteca publicó una versión nueva entre ambos, la imagen base cambió, la herramienta de build se actualizó. Y el error solo aparece en producción, el lugar donde nadie probó ese archivo.
 
 Así que separa lo que es igual de lo que cambia:
 
@@ -23,7 +23,7 @@ Así que separa lo que es igual de lo que cambia:
 | El archivo, conocido por su checksum | El puerto y la dirección de la base de datos |
 | La imagen, conocida por su digest | Las contraseñas |
 
-Lo que cambia entra desde afuera, por variables. Si necesitas abrir el paquete para cambiar una dirección, ya no es el mismo paquete.
+Lo que cambia entra desde fuera, por variables. Si necesitas abrir el paquete para cambiar una dirección, ya no es el mismo paquete.
 
 ## Ejemplos
 
@@ -133,7 +133,7 @@ Entre staging y producción solo cambiaron dos variables. `curl` también puede 
 
 ## Errores comunes
 
-Una rama por entorno, con un merge para promover: el merge crea otro commit y otra construcción. Un archivo `config.production` dentro del paquete: el paquete pasa a saber dónde está, y staging nunca prueba esa parte. Aprobar una candidata llamada 0.3.0-rc.1 y luego construir la 0.3.0: el número está dentro del archivo, así que el segundo es un archivo nuevo. Prueba la propia 0.3.0, mientras su release es un borrador.
+Una rama por entorno, con un merge para promover: el merge crea otro commit y otro build. Un archivo `config.production` dentro del paquete: el paquete pasa a saber dónde está, y staging nunca prueba esa parte. Aprobar una candidata llamada 0.3.0-rc.1 y luego construir la 0.3.0: el número está dentro del archivo, así que el segundo es un archivo nuevo. Prueba la propia 0.3.0, mientras su release es un borrador.
 
 ## Seguridad
 
@@ -141,7 +141,7 @@ Staging no debe tener las contraseñas ni los datos de producción, aunque el ar
 
 ## Actividad guiada
 
-Parte uno. En `stockline-practice`, construye el paquete, añádele un byte y pregunta su versión. Predice antes: ¿todavía se ejecuta, y qué versión dice?
+Primera parte. En `stockline-practice`, construye el paquete, añádele un byte y pregunta su versión. Predice antes: ¿todavía se ejecuta, y qué versión dice?
 
 ```bash
 python tools/package.py
@@ -164,7 +164,7 @@ En PowerShell, compara los dos valores a simple vista:
 Get-Content dist/SHA256SUMS
 ```
 
-Parte dos. `practice/m06/promoting-the-same-artifact/start/promotion.yml` se parece al ejemplo. En la carpeta de la guía:
+Segunda parte. `practice/m06/promoting-the-same-artifact/start/promotion.yml` se parece al ejemplo. En la carpeta de la guía:
 
 ```bash
 python practice/check.py m06/promoting-the-same-artifact

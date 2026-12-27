@@ -12,9 +12,9 @@ Levar um único artefato pelos ambientes sem construí-lo de novo
 
 ## Conceitos
 
-Uma versão costuma passar por mais de um ambiente: um lugar para experimentar, a homologação (staging), e depois a produção. Promover é pegar o que foi aprovado em um e usar no próximo. Se cada ambiente monta o próprio pacote, a homologação aprova um arquivo e a produção recebe outro.
+Uma versão costuma passar por mais de um ambiente: um lugar para experimentar, a homologação (staging), e depois a produção. Promover é pegar o que foi aprovado em um e usar no próximo. Se cada ambiente constrói o próprio pacote, a homologação aprova um arquivo e a produção recebe outro.
 
-Duas montagens do mesmo commit podem ser diferentes: uma biblioteca publicou uma versão nova entre elas, a imagem base mudou, a ferramenta de build foi atualizada. E o erro só aparece na produção, o lugar onde ninguém testou aquele arquivo.
+Dois builds do mesmo commit podem ser diferentes: uma biblioteca publicou uma versão nova entre eles, a imagem base mudou, a ferramenta de build foi atualizada. E o erro só aparece na produção, o lugar onde ninguém testou aquele arquivo.
 
 Então separe o que é igual do que muda:
 
@@ -27,7 +27,7 @@ O que muda entra por fora, por variáveis. Se você precisa abrir o pacote para 
 
 ## Exemplos
 
-Este workflow monta uma vez e usa o mesmo arquivo em dois jobs. Eles só representam os ambientes: cada um inicia o Stockline no próprio runner. O próximo módulo faz um deploy de verdade. Em uma branch nova, crie `.github/workflows/promotion.yml`:
+Este workflow constrói uma vez e usa o mesmo arquivo em dois jobs. Eles só representam os ambientes: cada um inicia o Stockline no próprio runner. O próximo módulo faz um deploy de verdade. Em uma branch nova, crie `.github/workflows/promotion.yml`:
 
 ```yaml
 name: Promotion
@@ -133,7 +133,7 @@ Entre a homologação e a produção, só duas variáveis mudaram. O `curl` tamb
 
 ## Erros comuns
 
-Uma branch por ambiente, com um merge para promover: o merge cria outro commit e outra montagem. Um arquivo `config.production` dentro do pacote: o pacote passa a saber onde está, e a homologação nunca testa essa parte. Aprovar uma candidata chamada 0.3.0-rc.1 e depois montar a 0.3.0: o número está dentro do arquivo, então o segundo é um arquivo novo. Teste a própria 0.3.0, enquanto a release dela é um rascunho.
+Uma branch por ambiente, com um merge para promover: o merge cria outro commit e outro build. Um arquivo `config.production` dentro do pacote: o pacote passa a saber onde está, e a homologação nunca testa essa parte. Aprovar uma candidata chamada 0.3.0-rc.1 e depois construir a 0.3.0: o número está dentro do arquivo, então o segundo é um arquivo novo. Teste a própria 0.3.0, enquanto a release dela é um rascunho.
 
 ## Segurança
 
@@ -141,7 +141,7 @@ A homologação não deve ter as senhas nem os dados da produção, embora o arq
 
 ## Atividade guiada
 
-Parte um. Em `stockline-practice`, monte o pacote, acrescente um byte a ele e pergunte a versão. Preveja antes: ele ainda roda, e que versão ele diz?
+Parte um. Em `stockline-practice`, construa o pacote, acrescente um byte a ele e pergunte a versão. Preveja antes: ele ainda roda, e que versão ele diz?
 
 ```bash
 python tools/package.py
@@ -185,7 +185,7 @@ Suponha que a homologação falhe. O que acontece com a produção? E qual arqui
 
 ## Resumo
 
-Monte uma vez, identifique o arquivo pelo checksum ou a imagem pelo digest e dê a cada ambiente só a configuração dele. Promover é escolher onde esse mesmo arquivo vai rodar em seguida.
+Construa uma vez, identifique o arquivo pelo checksum ou a imagem pelo digest e dê a cada ambiente só a configuração dele. Promover é escolher onde esse mesmo arquivo vai rodar em seguida.
 
 ## Navegação
 

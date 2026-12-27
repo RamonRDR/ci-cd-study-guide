@@ -92,7 +92,7 @@ release.yml of this lesson
 
 With `--draft`, `gh release create` does not look for an earlier draft, so the first version leaves two with the same name. One is incomplete, and a tired person can publish that one.
 
-After the draft was marked as published, a third run ended green without changing it. With another checksum on the page, it ended red:
+After the draft was marked as published, a third run ended green without changing it. act does not make two runs wait for each other, so the group comes from the documentation. With another checksum on the page, the third run ended red:
 
 ```text
 published.txt dist/SHA256SUMS differ: byte 1, line 1

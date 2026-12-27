@@ -35,8 +35,20 @@ Un elemento marcado tiene evidencia en el repositorio; los demás dependen de Gi
 - [x] AC-03.02 · Toda salida mostrada se observó en Linux o en una imitación local de GitHub Actions, y cada límite de la verificación está escrito en la lección
 - [x] AC-03.03 · El verificador acepta cada respuesta y rechaza el inicio y todo defecto plantado
 - [x] AC-03.04 · Stockline 0.2.0 pasa las mismas pruebas con SQLite, y sus pruebas con PostgreSQL pasan en un servidor real
-- [ ] AC-03.05 · actionlint y zizmor aceptan todo workflow correcto, en Ubuntu y Windows
-- [ ] AC-03.06 · Los comandos de cada respuesta pasan en Ubuntu, y en Windows cuando el ejercicio lo pide
-- [ ] AC-03.07 · CI aprobado en Ubuntu y Windows, con logs leídos
-- [ ] AC-03.08 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-03.09 · Squash autorizado y verificación de main después del merge
+- [x] AC-03.05 · actionlint y zizmor aceptan todo workflow correcto, en Ubuntu y Windows
+- [x] AC-03.06 · Los comandos de cada respuesta pasan en Ubuntu, y en Windows cuando el ejercicio lo pide
+- [x] AC-03.07 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [x] AC-03.08 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-03.09 · Squash autorizado y verificación de main después del merge
+
+## Sprint 4
+
+- [x] AC-04.01 · Veintidós lecciones de M04, M05 y M06 en tres idiomas, con el mismo código, respuestas y navegación
+- [x] AC-04.02 · Toda salida mostrada se observó en Linux o en una imitación local de GitHub Actions, y cada límite de la verificación está escrito en la lección
+- [x] AC-04.03 · El verificador acepta cada respuesta, rechaza el inicio y todo defecto plantado, y rechaza texto externo en comandos
+- [x] AC-04.04 · El paquete de Stockline tiene el mismo checksum en las lecciones y en las pruebas, y su imagen queda sana y responde desde fuera
+- [ ] AC-04.05 · actionlint y zizmor aceptan todo workflow correcto, en Ubuntu y Windows
+- [ ] AC-04.06 · Los comandos de cada respuesta pasan en Ubuntu, y en Windows cuando el ejercicio lo pide
+- [ ] AC-04.07 · CI aprobado en Ubuntu y Windows, con logs leídos
+- [ ] AC-04.08 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-04.09 · Squash autorizado y verificación de main después del merge
