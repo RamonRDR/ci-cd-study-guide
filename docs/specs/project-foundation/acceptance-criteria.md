@@ -47,8 +47,21 @@ A checked item has evidence in the repository; the others depend on GitHub.
 - [x] AC-04.02 · Every output shown observed on Linux or in a local imitation of GitHub Actions, and each limit of the verification written in the lesson
 - [x] AC-04.03 · The checker accepts each answer, rejects the start and every planted defect, and refuses outside text in commands
 - [x] AC-04.04 · The Stockline package has the same checksum in the lessons and in the tests, and its image is healthy and answers from outside
-- [ ] AC-04.05 · actionlint and zizmor accept every correct workflow, on Ubuntu and Windows
-- [ ] AC-04.06 · The commands of each answer pass on Ubuntu, and on Windows where the exercise says so
-- [ ] AC-04.07 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-04.08 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-04.09 · Authorized squash and check of main after the merge
+- [x] AC-04.05 · actionlint and zizmor accept every correct workflow, on Ubuntu and Windows
+- [x] AC-04.06 · The commands of each answer pass on Ubuntu, and on Windows where the exercise says so
+- [x] AC-04.07 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-04.08 · Codex Review and separate audit on the exact HEAD
+- [x] AC-04.09 · Authorized squash and check of main after the merge
+
+## Sprint 5
+
+- [x] AC-05.01 · Fifteen lessons of M07 and M08 in three languages, with the same code, answers and navigation
+- [x] AC-05.02 · The reference has 12 categories and 100 entries with the same fields and code in three languages, each with its lesson and its official page
+- [x] AC-05.03 · Every output shown observed on Linux or in a local imitation of GitHub Actions, and each limit of the verification written in the lesson
+- [x] AC-05.04 · The checker accepts each answer and rejects the start and every planted defect, also in composite actions and calls to reusable workflows
+- [x] AC-05.05 · Deployment, bad version and rollback proved with Compose
+- [ ] AC-05.06 · actionlint and zizmor accept every correct workflow, on Ubuntu and Windows
+- [ ] AC-05.07 · The commands of each answer pass on Ubuntu, and on Windows where the exercise says so
+- [ ] AC-05.08 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-05.09 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-05.10 · Authorized squash and check of main after the merge

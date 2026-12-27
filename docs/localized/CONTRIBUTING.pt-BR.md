@@ -35,3 +35,9 @@ Este também precisa de Linux com Docker. Ele constrói a imagem do Stockline, t
 ```bash
 python -m scripts.image_smoke
 ```
+
+O último também precisa de Linux com Docker e Compose. Ele faz o deploy do Stockline, faz o deploy de uma versão com defeito, volta atrás e remove tudo:
+
+```bash
+python -m scripts.deployment_smoke
+```

@@ -47,8 +47,21 @@ Um item marcado tem evidência no repositório; os outros dependem do GitHub.
 - [x] AC-04.02 · Toda saída mostrada foi observada no Linux ou em uma imitação local do GitHub Actions, e cada limite da conferência está escrito na aula
 - [x] AC-04.03 · O verificador aceita cada resposta, recusa o início e todo defeito plantado, e recusa texto de fora em comandos
 - [x] AC-04.04 · O pacote do Stockline tem o mesmo checksum nas aulas e nos testes, e a imagem dele fica saudável e responde de fora
-- [ ] AC-04.05 · actionlint e zizmor aceitam todo workflow correto, no Ubuntu e no Windows
-- [ ] AC-04.06 · Os comandos de cada resposta passam no Ubuntu, e no Windows quando o exercício pede
-- [ ] AC-04.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-04.08 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-04.09 · Squash autorizado e conferência da main depois do merge
+- [x] AC-04.05 · actionlint e zizmor aceitam todo workflow correto, no Ubuntu e no Windows
+- [x] AC-04.06 · Os comandos de cada resposta passam no Ubuntu, e no Windows quando o exercício pede
+- [x] AC-04.07 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-04.08 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-04.09 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 5
+
+- [x] AC-05.01 · Quinze aulas do M07 e M08 em três idiomas, com o mesmo código, respostas e navegação
+- [x] AC-05.02 · A referência tem 12 categorias e 100 registros com os mesmos campos e código em três idiomas, cada um com a sua aula e a sua página oficial
+- [x] AC-05.03 · Toda saída mostrada foi observada no Linux ou em uma imitação local do GitHub Actions, e cada limite da conferência está escrito na aula
+- [x] AC-05.04 · O verificador aceita cada resposta e recusa o início e todo defeito plantado, também em actions compostas e chamadas a workflows reutilizáveis
+- [x] AC-05.05 · Deploy, versão ruim e rollback provados com o Compose
+- [ ] AC-05.06 · actionlint e zizmor aceitam todo workflow correto, no Ubuntu e no Windows
+- [ ] AC-05.07 · Os comandos de cada resposta passam no Ubuntu, e no Windows quando o exercício pede
+- [ ] AC-05.08 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [ ] AC-05.09 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-05.10 · Squash autorizado e conferência da main depois do merge
