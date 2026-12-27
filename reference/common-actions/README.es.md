@@ -181,7 +181,9 @@ steps:
   - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     with:
       persist-credentials: false
-  - uses: ./.github/actions/setup-stockline
+  - uses: ./.github/actions/python-packages
+    with:
+      requirements: requirements/dev.txt
 ```
 
 **Cuidado:** La ruta se lee en la máquina del job, así que el checkout debe ir primero. En su `action.yml`, cada `run` necesita un `shell`. En diciembre de 2026, GitHub también tiene la forma `$/`, que no necesita checkout; esta guía usa `./`.

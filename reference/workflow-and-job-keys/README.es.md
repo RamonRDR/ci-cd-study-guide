@@ -346,7 +346,7 @@ JOB:
 test:
   permissions:
     contents: read
-  uses: ./.github/workflows/python-tests.yml
+  uses: ./.github/workflows/stockline-tests.yml
   with:
     python-version: "3.12"
 ```
