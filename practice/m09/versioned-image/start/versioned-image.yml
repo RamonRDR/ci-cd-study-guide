@@ -1,0 +1,119 @@
+# This file has problems on purpose. It publishes an image, and nobody can say where that image came from.
+name: Versioned image
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.source.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read the version
+        id: source
+        run: echo "version=$(python3 -c 'import app; print(app.__version__)')" >> "$GITHUB_OUTPUT"
+      - name: Build the only image of this run
+        env:
+          VERSION: ${{ steps.source.outputs.version }}
+        run: docker build --tag stockline:candidate --build-arg VERSION=0.2.0 .
+      - name: Start it and wait until it is healthy
+        run: |
+          docker run --detach --name stockline --publish 127.0.0.1:8090:8090 stockline:candidate
+          timeout 60 sh -c 'until docker inspect --format "{{.State.Health.Status}}" stockline | grep -x healthy; do sleep 1; done'
+      - name: Try one real operation
+        env:
+          VERSION: ${{ steps.source.outputs.version }}
+        run: curl -sS -f http://127.0.0.1:8090/health
+      - name: Show the log of the container
+        if: failure()
+        run: docker logs stockline
+      - name: Remove the container
+        if: always()
+        run: docker rm --force --volumes stockline
+      - name: Save the tested image
+        run: docker save --output image.tar stockline:candidate
+      - name: Keep the tested image
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: image
+          path: image.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: image
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      packages: write
+    outputs:
+      image: ${{ steps.push.outputs.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Log in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Choose a name that no other run can have
+        id: name
+        env:
+          VERSION: ${{ needs.image.outputs.version }}
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Build the image to publish
+        run: docker build --tag stockline:candidate --build-arg VERSION=0.2.0 .
+      - name: Publish it and keep its digest
+        id: push
+        env:
+          IMAGE: ${{ steps.name.outputs.image }}
+        run: |
+          docker tag stockline:candidate "$IMAGE"
+          docker push "$IMAGE"
+          echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
+
+  trace:
+    needs: [image, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      packages: write
+    env:
+      IMAGE: ${{ needs.publish.outputs.image }}
+      VERSION: ${{ needs.image.outputs.version }}
+    steps:
+      - name: Log in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Run what was published
+        run: |
+          docker run --detach --name stockline --publish 127.0.0.1:8090:8090 "$IMAGE"
+          timeout 60 sh -c 'until docker inspect --format "{{.State.Health.Status}}" stockline | grep -x healthy; do sleep 1; done'
+      - name: Go from the container back to the commit
+        run: |
+          image="$(docker inspect --format '{{.Config.Image}}' stockline)"
+          label="$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.version"}}' stockline)"
+          commit="$GITHUB_SHA"
+          answer="$(curl -sS -f http://127.0.0.1:8090/version)"
+          echo "| Question to the container | Answer |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Which image? | $image |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Which version, by the label? | $label |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Which version, by the program? | $answer |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Which commit? | $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$commit |" >> "$GITHUB_STEP_SUMMARY"
+          test "$answer" = "{\"version\": \"$VERSION\"}"
+          test "$label $commit" = "$VERSION $GITHUB_SHA"
+      - name: Remove the container
+        if: always()
+        run: docker rm --force --volumes stockline

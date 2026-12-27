@@ -1,0 +1,129 @@
+{
+  "file": "versioned-image.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "commands": [
+    "docker build --tag stockline:candidate --build-arg VERSION=\"$VERSION\" --build-arg REVISION=\"$GITHUB_SHA\" --label org.opencontainers.image.source=\"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY\" .",
+    "python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\""
+  ],
+  "values": {
+    "permissions": {
+      "contents": "read"
+    },
+    "jobs.image.permissions": null,
+    "jobs.image.outputs.version": "${{ steps.source.outputs.version }}",
+    "jobs.publish.if": "github.ref == 'refs/heads/main'",
+    "jobs.publish.permissions": {
+      "packages": "write"
+    },
+    "jobs.publish.outputs.image": "${{ steps.push.outputs.image }}",
+    "jobs.publish.steps.0.uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+    "jobs.publish.steps.2.run": "echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}:$VERSION-${GITHUB_SHA::12}-$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT\" >> \"$GITHUB_OUTPUT\"",
+    "jobs.publish.steps.3.run": "docker load --input image.tar",
+    "jobs.trace.permissions": {
+      "packages": "read"
+    },
+    "jobs.trace.env.IMAGE": "${{ needs.publish.outputs.image }}"
+  },
+  "expressions": {
+    "steps.source.outputs.version": "0.2.0",
+    "needs.image.outputs.version": "0.2.0"
+  },
+  "notRun": {
+    "image.3": "Needs Docker and the registry of GitHub; act ran it with a registry of the same machine.",
+    "image.4": "Needs Docker and the registry of GitHub; act ran it with a registry of the same machine.",
+    "image.5": "Needs Docker and the registry of GitHub; act ran it with a registry of the same machine.",
+    "image.6": "Needs Docker and the registry of GitHub; act ran it with a registry of the same machine.",
+    "image.7": "Needs Docker and the registry of GitHub; act ran it with a registry of the same machine.",
+    "image.8": "Needs Docker and the registry of GitHub; act ran it with a registry of the same machine.",
+    "publish.2": "Needs Docker and the registry of GitHub; act ran it with a registry of the same machine.",
+    "publish.3": "Needs the number of the commit and of the run.",
+    "publish.4": "Needs Docker and the registry of GitHub; act ran it with a registry of the same machine.",
+    "publish.5": "Needs Docker and the registry of GitHub; act ran it with a registry of the same machine.",
+    "trace": "Needs Docker and the registry of GitHub; act ran it with a registry of the same machine."
+  },
+  "startErrors": [
+    "missing command: docker build --tag stockline:candidate --build-arg VERSION=\"$VERSION\" --build-arg REVISION=\"$GITHUB_SHA\" --label org.opencontainers.image.source=\"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY\" .",
+    "missing command: python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\"",
+    "jobs.publish.steps.0.uses: expected actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333, found actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "jobs.publish.steps.2.run: expected echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}:$VERSION-${GITHUB_SHA::12}-$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT\" >> \"$GITHUB_OUTPUT\", found echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}:$VERSION\" >> \"$GITHUB_OUTPUT\"",
+    "jobs.publish.steps.3.run: expected docker load --input image.tar, found docker build --tag stockline:candidate --build-arg VERSION=0.2.0 .",
+    "jobs.trace.permissions: expected {\"packages\": \"read\"}, found {\"packages\": \"write\"}"
+  ],
+  "defects": [
+    {
+      "name": "the image does not know its commit",
+      "find": " --build-arg REVISION=\"$GITHUB_SHA\"",
+      "replace": "",
+      "errors": [
+        "missing command: docker build --tag stockline:candidate --build-arg VERSION=\"$VERSION\" --build-arg REVISION=\"$GITHUB_SHA\" --label org.opencontainers.image.source=\"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY\" ."
+      ]
+    },
+    {
+      "name": "the version is typed by hand",
+      "find": "VERSION=\"$VERSION\" --build-arg",
+      "replace": "VERSION=0.2.0 --build-arg",
+      "errors": [
+        "missing command: docker build --tag stockline:candidate --build-arg VERSION=\"$VERSION\" --build-arg REVISION=\"$GITHUB_SHA\" --label org.opencontainers.image.source=\"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY\" ."
+      ]
+    },
+    {
+      "name": "only the health is tested",
+      "find": "run: python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\"",
+      "replace": "run: curl -sS -f http://127.0.0.1:8090/health",
+      "errors": [
+        "missing command: python3 tools/check_deployment.py http://127.0.0.1:8090 \"$VERSION\""
+      ]
+    },
+    {
+      "name": "a pull request publishes",
+      "find": "    if: github.ref == 'refs/heads/main'\n",
+      "replace": "",
+      "errors": [
+        "jobs.publish.if: expected github.ref == 'refs/heads/main', found (nothing)"
+      ]
+    },
+    {
+      "name": "two runs can choose the same name",
+      "find": "-${GITHUB_SHA::12}-$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT",
+      "replace": "",
+      "errors": [
+        "jobs.publish.steps.2.run: expected echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}:$VERSION-${GITHUB_SHA::12}-$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT\" >> \"$GITHUB_OUTPUT\", found echo \"image=ghcr.io/${GITHUB_REPOSITORY,,}:$VERSION\" >> \"$GITHUB_OUTPUT\""
+      ]
+    },
+    {
+      "name": "another image is built to publish",
+      "find": "run: docker load --input image.tar",
+      "replace": "run: docker build --tag stockline:candidate .",
+      "errors": [
+        "jobs.publish.steps.3.run: expected docker load --input image.tar, found docker build --tag stockline:candidate ."
+      ]
+    },
+    {
+      "name": "the job that looks can also publish",
+      "find": "      packages: read\n",
+      "replace": "      packages: write\n",
+      "errors": [
+        "jobs.trace.permissions: expected {\"packages\": \"read\"}, found {\"packages\": \"write\"}"
+      ]
+    },
+    {
+      "name": "every job can publish",
+      "find": "permissions:\n  contents: read\n",
+      "replace": "permissions:\n  contents: read\n  packages: write\n",
+      "errors": [
+        "permissions: expected {\"contents\": \"read\"}, found {\"contents\": \"read\", \"packages\": \"write\"}"
+      ]
+    },
+    {
+      "name": "the check looks at the tag main",
+      "find": "IMAGE: ${{ needs.publish.outputs.image }}",
+      "replace": "IMAGE: ghcr.io/ana/stockline-practice:main",
+      "errors": [
+        "jobs.trace.env.IMAGE: expected ${{ needs.publish.outputs.image }}, found ghcr.io/ana/stockline-practice:main"
+      ]
+    }
+  ]
+}

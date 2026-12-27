@@ -1,0 +1,62 @@
+# VULNERABLE ON PURPOSE. This file is for reading only: never put it in a repository.
+name: Delivery
+on:
+  push:
+    branches: [main]
+  pull_request:
+  issue_comment:
+    types: [created]
+
+permissions: write-all
+
+env:
+  WAREHOUSE_KEY: ${{ secrets.WAREHOUSE_KEY }}
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the tools
+        run: python -m pip install ruff
+      - name: Look for errors
+        run: ruff check
+      - name: Run the tests
+        run: python -W error -m unittest discover -s tests
+
+  comment:
+    if: github.event_name == 'issue_comment'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Keep a record of the request
+        run: echo "Asked in a comment - ${{ github.event.comment.body }}" >> "$GITHUB_STEP_SUMMARY"
+
+  send:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Build the package
+        run: python tools/package.py
+      - name: Keep everything, just in case
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: .
+          include-hidden-files: true
+      - name: Tell the warehouse that a package is coming
+        uses: example-org/notify-warehouse@main
+        with:
+          key: ${{ secrets.WAREHOUSE_KEY }}
+      - name: Send it to the warehouse
+        run: curl -sS --upload-file dist/stockline.pyz "https://warehouse.example/packages/stockline.pyz?key=$WAREHOUSE_KEY"

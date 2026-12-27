@@ -1,0 +1,131 @@
+{
+  "file": "systems.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m unittest discover -s tests",
+    "python -c \"import os; from app.stock import Stock; print(Stock(os.environ['STOCKLINE_DB']).move('BOLT-M8', 10))\""
+  ],
+  "values": {
+    "on.pull_request.paths": null,
+    "jobs.tests.runs-on": "${{ matrix.os }}",
+    "jobs.tests.strategy.fail-fast": "false",
+    "jobs.tests.strategy.matrix.os": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "jobs.tests.strategy.matrix.python": [
+      "3.12",
+      "3.13",
+      "3.14"
+    ],
+    "jobs.tests.strategy.matrix.exclude": [
+      {
+        "os": "windows-latest",
+        "python": "3.14"
+      }
+    ],
+    "jobs.tests.steps.1.with.python-version": "${{ matrix.python }}",
+    "jobs.tests.steps.3.env.STOCKLINE_DB": "${{ runner.temp }}/systems.db",
+    "jobs.systems.needs": "tests",
+    "jobs.systems.if": "${{ always() }}",
+    "jobs.systems.steps.0.env.RESULT": "${{ needs.tests.result }}",
+    "jobs.systems.steps.0.run": "test \"$RESULT\" = \"success\"",
+    "jobs.windows.runs-on": null
+  },
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
+  "expressions": {
+    "runner.temp": "."
+  },
+  "notRun": {
+    "systems": "A line of Bash that judges the result of GitHub; act ran it."
+  },
+  "startErrors": [
+    "jobs.tests.runs-on: expected ${{ matrix.os }}, found (nothing)",
+    "jobs.tests.strategy.fail-fast: expected false, found (nothing)",
+    "jobs.tests.strategy.matrix.os: expected [\"ubuntu-latest\", \"windows-latest\"], found (nothing)",
+    "jobs.tests.strategy.matrix.python: expected [\"3.12\", \"3.13\", \"3.14\"], found (nothing)",
+    "jobs.tests.strategy.matrix.exclude: expected [{\"os\": \"windows-latest\", \"python\": \"3.14\"}], found (nothing)",
+    "jobs.tests.steps.1.with.python-version: expected ${{ matrix.python }}, found (nothing)",
+    "jobs.tests.steps.3.env.STOCKLINE_DB: expected ${{ runner.temp }}/systems.db, found (nothing)",
+    "jobs.systems.needs: expected tests, found (nothing)",
+    "jobs.systems.if: expected ${{ always() }}, found (nothing)",
+    "jobs.systems.steps.0.env.RESULT: expected ${{ needs.tests.result }}, found (nothing)",
+    "jobs.systems.steps.0.run: expected test \"$RESULT\" = \"success\", found (nothing)",
+    "jobs.windows.runs-on: expected (nothing), found windows-latest"
+  ],
+  "defects": [
+    {
+      "name": "the combination without a driver runs",
+      "find": "        exclude:\n          - os: windows-latest\n            python: \"3.14\"\n",
+      "replace": "",
+      "errors": [
+        "jobs.tests.strategy.matrix.exclude: expected [{\"os\": \"windows-latest\", \"python\": \"3.14\"}], found (nothing)"
+      ]
+    },
+    {
+      "name": "the exclusion names a version that is not in the list",
+      "find": "            python: \"3.14\"\n",
+      "replace": "            python: \"3.15\"\n",
+      "errors": [
+        "jobs.tests.strategy.matrix.exclude: expected [{\"os\": \"windows-latest\", \"python\": \"3.14\"}], found [{\"os\": \"windows-latest\", \"python\": \"3.15\"}]"
+      ]
+    },
+    {
+      "name": "a folder that only Linux has",
+      "find": "${{ runner.temp }}/systems.db",
+      "replace": "/tmp/systems.db",
+      "errors": [
+        "jobs.tests.steps.3.env.STOCKLINE_DB: expected ${{ runner.temp }}/systems.db, found /tmp/systems.db"
+      ]
+    },
+    {
+      "name": "the first failure hides the other systems",
+      "find": "fail-fast: false",
+      "replace": "fail-fast: true",
+      "errors": [
+        "jobs.tests.strategy.fail-fast: expected false, found true"
+      ]
+    },
+    {
+      "name": "the result is skipped after a failure",
+      "find": "    if: ${{ always() }}\n",
+      "replace": "",
+      "errors": [
+        "jobs.systems.if: expected ${{ always() }}, found (nothing)"
+      ]
+    },
+    {
+      "name": "a skipped matrix is accepted",
+      "find": "test \"$RESULT\" = \"success\"",
+      "replace": "test \"$RESULT\" != \"failure\"",
+      "errors": [
+        "jobs.systems.steps.0.run: expected test \"$RESULT\" = \"success\", found test \"$RESULT\" != \"failure\""
+      ]
+    },
+    {
+      "name": "Windows tests only a part",
+      "find": "discover -s tests\n",
+      "replace": "discover -s tests -p \"test_stock.py\"\n",
+      "errors": [
+        "missing command: python -m unittest discover -s tests"
+      ]
+    },
+    {
+      "name": "every combination has the same Python",
+      "find": "python-version: ${{ matrix.python }}",
+      "replace": "python-version: \"3.12\"",
+      "errors": [
+        "jobs.tests.steps.1.with.python-version: expected ${{ matrix.python }}, found 3.12"
+      ]
+    }
+  ]
+}

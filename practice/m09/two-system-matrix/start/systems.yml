@@ -1,0 +1,44 @@
+# This file has problems on purpose. The second job was copied from the first one, and they are no longer equal.
+name: Systems
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Run the tests
+        run: python -m unittest discover -s tests
+      - name: Record one delivery in a file
+        env:
+          STOCKLINE_DB: /tmp/systems.db
+        run: python -c "import os; from app.stock import Stock; print(Stock(os.environ['STOCKLINE_DB']).move('BOLT-M8', 10))"
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Run the tests
+        run: python -m unittest discover -s tests -p "test_stock.py"
+      - name: Record one delivery in a file
+        env:
+          STOCKLINE_DB: /tmp/systems.db
+        run: python -c "import os; from app.stock import Stock; print(Stock(os.environ['STOCKLINE_DB']).move('BOLT-M8', 10))"

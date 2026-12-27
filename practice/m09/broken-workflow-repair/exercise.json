@@ -1,0 +1,135 @@
+{
+  "file": "morning.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m unittest discover -s tests",
+    "echo \"version=$(python -c 'import app; print(app.__version__)')\" >> \"$GITHUB_OUTPUT\"",
+    "python -m app.server > server.log 2>&1 &",
+    "test \"$(curl -sS -f \"http://127.0.0.1:$STOCKLINE_PORT/stock\")\" = '{\"BOLT-M8\": 6}'",
+    "cat server.log",
+    "kill \"$(cat server.pid)\""
+  ],
+  "values": {
+    "on.push.branches": [
+      "main"
+    ],
+    "jobs.tests.outputs.version": "${{ steps.version.outputs.version }}",
+    "jobs.api.needs": "tests",
+    "jobs.api.env.STOCKLINE_PORT": "8097",
+    "jobs.api.steps.2.env": null,
+    "jobs.api.steps.4.env.VERSION": "${{ needs.tests.outputs.version }}",
+    "jobs.api.steps.6.if": "failure()",
+    "jobs.api.steps.7.if": "always()",
+    "jobs.report.needs": [
+      "tests",
+      "api"
+    ],
+    "jobs.report.if": "${{ always() }}",
+    "jobs.report.steps.1.run": "test \"$TESTS $API\" = \"success success\""
+  },
+  "expressions": {
+    "needs.tests.outputs.version": "0.2.0",
+    "needs.tests.result": "success",
+    "needs.api.result": "success"
+  },
+  "startErrors": [
+    "line 5: this list is not supported: [main"
+  ],
+  "defects": [
+    {
+      "name": "a list that never closes",
+      "find": "branches: [main]",
+      "replace": "branches: [main",
+      "errors": [
+        "line 4: this list is not supported: [main"
+      ]
+    },
+    {
+      "name": "a time limit with a letter",
+      "find": "timeout-minutes: 5\n    env:\n      STOCKLINE_PORT",
+      "replace": "timeout-minutes: 5m\n    env:\n      STOCKLINE_PORT",
+      "errors": [
+        "job api: timeout-minutes must be a whole number of minutes"
+      ]
+    },
+    {
+      "name": "a job that does not exist",
+      "find": "needs: [tests, api]",
+      "replace": "needs: [test, api]",
+      "errors": [
+        "job report: needs a job that does not exist: test",
+        "jobs.report.needs: expected [\"tests\", \"api\"], found [\"test\", \"api\"]"
+      ]
+    },
+    {
+      "name": "the failure of the tests stays inside echo",
+      "find": "run: python -m unittest discover -s tests",
+      "replace": "run: echo \"$(python -m unittest discover -s tests 2>&1)\"",
+      "errors": [
+        "missing command: python -m unittest discover -s tests"
+      ]
+    },
+    {
+      "name": "the version goes to the wrong file",
+      "find": ">> \"$GITHUB_OUTPUT\"",
+      "replace": ">> \"$GITHUB_ENV\"",
+      "errors": [
+        "missing command: echo \"version=$(python -c 'import app; print(app.__version__)')\" >> \"$GITHUB_OUTPUT\""
+      ]
+    },
+    {
+      "name": "one step changes the port",
+      "find": "      - name: Start the API\n",
+      "replace": "      - name: Start the API\n        env:\n          STOCKLINE_PORT: \"8090\"\n",
+      "errors": [
+        "jobs.api.steps.2.env: expected (nothing), found {\"STOCKLINE_PORT\": \"8090\"}"
+      ]
+    },
+    {
+      "name": "the wrong stock is only a message",
+      "find": "= '{\"BOLT-M8\": 6}'",
+      "replace": "= '{\"BOLT-M8\": 6}' || echo \"The stock is wrong\"",
+      "errors": [
+        "missing command: test \"$(curl -sS -f \"http://127.0.0.1:$STOCKLINE_PORT/stock\")\" = '{\"BOLT-M8\": 6}'"
+      ]
+    },
+    {
+      "name": "the log only when nobody needs it",
+      "find": "        if: failure()\n",
+      "replace": "",
+      "errors": [
+        "jobs.api.steps.6.if: expected failure(), found (nothing)"
+      ]
+    },
+    {
+      "name": "the API stays alive after a success",
+      "find": "        if: always()\n",
+      "replace": "        if: failure()\n",
+      "errors": [
+        "jobs.api.steps.7.if: expected always(), found failure()"
+      ]
+    },
+    {
+      "name": "no table when something fails",
+      "find": "    if: ${{ always() }}\n",
+      "replace": "",
+      "errors": [
+        "jobs.report.if: expected ${{ always() }}, found (nothing)"
+      ]
+    },
+    {
+      "name": "one success is enough",
+      "find": "test \"$TESTS $API\" = \"success success\"",
+      "replace": "test \"$TESTS\" = \"success\" || test \"$API\" = \"success\"",
+      "errors": [
+        "jobs.report.steps.1.run: expected test \"$TESTS $API\" = \"success success\", found test \"$TESTS\" = \"success\" || test \"$API\" = \"success\""
+      ]
+    }
+  ]
+}

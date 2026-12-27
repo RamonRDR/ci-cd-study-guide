@@ -1,0 +1,113 @@
+{
+  "file": "checks.yml",
+  "triggers": [
+    "pull_request",
+    "push",
+    "workflow_dispatch"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m app.server --version >> \"$GITHUB_STEP_SUMMARY\"",
+    "python -m unittest discover -s tests -v"
+  ],
+  "values": {
+    "on.push.branches": [
+      "main"
+    ],
+    "on.pull_request.paths": null,
+    "on.pull_request.types": null,
+    "jobs.checks.runs-on": "ubuntu-latest",
+    "jobs.checks.timeout-minutes": "5",
+    "jobs.checks.steps.0.with.persist-credentials": "false",
+    "jobs.checks.steps.1.with.python-version": "3.12"
+  },
+  "startErrors": [
+    "missing trigger: pull_request",
+    "missing trigger: workflow_dispatch",
+    "permissions are not declared",
+    "job checks: no timeout-minutes",
+    "missing command: python -m app.server --version >> \"$GITHUB_STEP_SUMMARY\"",
+    "missing command: python -m unittest discover -s tests -v",
+    "on.push.branches: expected [\"main\"], found (nothing)",
+    "jobs.checks.timeout-minutes: expected 5, found (nothing)",
+    "jobs.checks.steps.0.with.persist-credentials: expected false, found (nothing)",
+    "jobs.checks.steps.1.with.python-version: expected 3.12, found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "tests only after the merge",
+      "find": "  pull_request:\n",
+      "replace": "",
+      "errors": [
+        "missing trigger: pull_request"
+      ]
+    },
+    {
+      "name": "every branch starts a run",
+      "find": "  push:\n    branches: [main]\n",
+      "replace": "  push:\n",
+      "errors": [
+        "on.push.branches: expected [\"main\"], found (nothing)"
+      ]
+    },
+    {
+      "name": "a change of the documentation is not checked",
+      "find": "  pull_request:\n",
+      "replace": "  pull_request:\n    paths: [\"app/**\"]\n",
+      "errors": [
+        "on.pull_request.paths: expected (nothing), found [\"app/**\"]"
+      ]
+    },
+    {
+      "name": "no button",
+      "find": "  workflow_dispatch:\n",
+      "replace": "",
+      "errors": [
+        "missing trigger: workflow_dispatch"
+      ]
+    },
+    {
+      "name": "the robot can write in the code",
+      "find": "contents: read",
+      "replace": "contents: write",
+      "errors": [
+        "permission not needed: contents: write"
+      ]
+    },
+    {
+      "name": "ten minutes instead of five",
+      "find": "timeout-minutes: 5",
+      "replace": "timeout-minutes: 10",
+      "errors": [
+        "jobs.checks.timeout-minutes: expected 5, found 10"
+      ]
+    },
+    {
+      "name": "the version only in the log",
+      "find": " >> \"$GITHUB_STEP_SUMMARY\"",
+      "replace": "",
+      "errors": [
+        "missing command: python -m app.server --version >> \"$GITHUB_STEP_SUMMARY\""
+      ]
+    },
+    {
+      "name": "the result is allowed to be red",
+      "find": "discover -s tests -v",
+      "replace": "discover -s tests -v || true",
+      "errors": [
+        "job checks, step 4: the command ignores its own failure",
+        "missing command: python -m unittest discover -s tests -v"
+      ]
+    },
+    {
+      "name": "a program that can change without notice",
+      "find": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "replace": "actions/setup-python@v7",
+      "errors": [
+        "job checks, step 2: action without a full commit SHA: actions/setup-python@v7"
+      ]
+    }
+  ]
+}
