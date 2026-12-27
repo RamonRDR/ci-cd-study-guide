@@ -325,9 +325,19 @@ def action_errors(action, exercise):
     return errors + value_errors(action, exercise.get("values", {}))
 
 
+def data_errors(text, exercise):
+    """A configuration file that is not a workflow, such as dependabot.yml: only the exact values count."""
+    try:
+        return value_errors(load(text), exercise.get("values", {}))
+    except Unreadable as error:
+        return [str(error)]
+
+
 def workflow_errors(text, exercise=None):
     """List the problems of a workflow. An exercise adds triggers, commands, permissions and exact values."""
     exercise = exercise or {}
+    if exercise.get("kind") == "data":
+        return data_errors(text, exercise)
     try:
         workflow = load(text)
     except Unreadable as error:

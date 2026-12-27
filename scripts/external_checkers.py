@@ -16,6 +16,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from practice.check import exercise_files
+
 ROOT = Path(__file__).resolve().parents[1]
 ACTIONLINT = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_"
 ZIZMOR = "https://files.pythonhosted.org/packages/"
@@ -75,22 +77,25 @@ def check(actionlint, zizmor):
     lint = [actionlint, "-no-color", "-shellcheck=", "-pyflakes=",
             # An exercise is one file: the workflow or the action that it calls is in the lesson, not beside it.
             "-ignore", "could not read reusable workflow file", "-ignore", "neither action.yaml nor action.yml"]
+    exercises = {path.parent: json.loads(path.read_text(encoding="utf-8"))
+                 for path in sorted((ROOT / "practice").glob("*/*/exercise.json"))}
+    data = {folder / "answer" / name for folder, exercise in exercises.items()
+            for name, expected in exercise_files(exercise) if expected.get("kind") == "data"}
     correct = sorted((ROOT / ".github/workflows").glob("*.yml")) + sorted((ROOT / "practice").glob("*/*/answer/*.yml"))
     # actionlint reads workflows; zizmor also reads composite actions.
-    workflows = [path for path in correct if path.name != "action.yml"]
+    workflows = [path for path in correct if path.name != "action.yml" and path not in data]
     problems = []
     for name, command, files in (("actionlint", lint, workflows), ("zizmor", [zizmor, "--offline", "--no-progress"], correct)):
         code, output = call(command + files)
         print("%s: %d correct files, exit code %d" % (name, len(files), code))
         if code:
             problems.append(output)
-    for path in sorted((ROOT / "practice").glob("*/*/exercise.json")):
-        exercise = json.loads(path.read_text(encoding="utf-8"))
+    for folder, exercise in exercises.items():
         expected = exercise.get("actionlint", [])
         if expected:
-            code, output = call(lint + [path.parent / "start" / exercise["file"]])
+            code, output = call(lint + [folder / "start" / exercise["file"]])
             found = code == 1 and all(message in output for message in expected)
-            print("%s  actionlint finds the problems of %s" % ("ok" if found else "FAILED", path.parent.name))
+            print("%s  actionlint finds the problems of %s" % ("ok" if found else "FAILED", folder.name))
             if not found:
                 problems.append(output)
     return problems
