@@ -72,12 +72,16 @@ def call(command):
 
 def check(actionlint, zizmor):
     # Without shellcheck and pyflakes, the result does not depend on what the machine has installed.
-    lint = [actionlint, "-no-color", "-shellcheck=", "-pyflakes="]
+    lint = [actionlint, "-no-color", "-shellcheck=", "-pyflakes=",
+            # An exercise is one file: the workflow or the action that it calls is in the lesson, not beside it.
+            "-ignore", "could not read reusable workflow file", "-ignore", "neither action.yaml nor action.yml"]
     correct = sorted((ROOT / ".github/workflows").glob("*.yml")) + sorted((ROOT / "practice").glob("*/*/answer/*.yml"))
+    # actionlint reads workflows; zizmor also reads composite actions.
+    workflows = [path for path in correct if path.name != "action.yml"]
     problems = []
-    for name, command in (("actionlint", lint + correct), ("zizmor", [zizmor, "--offline", "--no-progress"] + correct)):
-        code, output = call(command)
-        print("%s: %d correct files, exit code %d" % (name, len(correct), code))
+    for name, command, files in (("actionlint", lint, workflows), ("zizmor", [zizmor, "--offline", "--no-progress"], correct)):
+        code, output = call(command + files)
+        print("%s: %d correct files, exit code %d" % (name, len(files), code))
         if code:
             problems.append(output)
     for path in sorted((ROOT / "practice").glob("*/*/exercise.json")):

@@ -70,7 +70,11 @@ def run_errors(name):
     default = "pwsh" if os.name == "nt" else "bash"
     skipped = exercise.get("notRun", {})
     workflow = load((PRACTICE / name / "answer" / exercise["file"]).read_text(encoding="utf-8"))
-    for job_name, job in workflow["jobs"].items():
+    # The steps of a composite action run like those of a job, which exercise.json calls "action".
+    jobs = {"action": workflow["runs"]} if "runs" in workflow else workflow["jobs"]
+    for job_name, job in jobs.items():
+        if "steps" not in job:
+            continue
         with tempfile.TemporaryDirectory() as folder:
             copy = shutil.copytree(ROOT / "stockline", Path(folder) / "stockline",
                                    ignore=shutil.ignore_patterns("__pycache__", "*.db"))
