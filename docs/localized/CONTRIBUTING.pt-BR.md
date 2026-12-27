@@ -12,6 +12,7 @@ Você precisa do Python 3.12 e do Git. Estas usam só a biblioteca padrão:
 
 ```bash
 python scripts/validate.py
+python -m scripts.validate_curriculum
 python -m unittest discover -s tests -v
 python -m scripts.pipeline_smoke
 ```

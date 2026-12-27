@@ -5,3 +5,4 @@
 ## Unreleased
 
 - Basic documents, a reproducible sample package and CI on Ubuntu and Windows.
+- Sprint 1: foundation documents, ten ADRs, the planned curriculum (12 modules, 96 entries) with its schema and validator, the overlap map and Stockline 0.1.0, which replaces the sample program.
