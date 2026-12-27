@@ -1,0 +1,75 @@
+{
+  "file": "shells.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m unittest discover -s tests 2>&1 | tee result.txt",
+    "python -m unittest discover -s tests",
+    "python -m app.server --version"
+  ],
+  "values": {
+    "defaults.run.shell": "bash",
+    "jobs.linux.steps.2.shell": null,
+    "jobs.windows.steps.2.shell": null
+  },
+  "startErrors": [
+    "defaults.run.shell: expected bash, found (nothing)",
+    "jobs.windows.steps.2.shell: expected (nothing), found cmd"
+  ],
+  "defects": [
+    {
+      "name": "no shell chosen",
+      "find": "defaults:\n  run:\n    shell: bash\n\n",
+      "replace": "",
+      "errors": [
+        "defaults.run.shell: expected bash, found (nothing)"
+      ]
+    },
+    {
+      "name": "sh has no pipefail here",
+      "find": "shell: bash",
+      "replace": "shell: sh",
+      "errors": [
+        "defaults.run.shell: expected bash, found sh"
+      ]
+    },
+    {
+      "name": "PowerShell for every step",
+      "find": "shell: bash",
+      "replace": "shell: pwsh",
+      "errors": [
+        "defaults.run.shell: expected bash, found pwsh"
+      ]
+    },
+    {
+      "name": "one step returns to PowerShell",
+      "find": "show the version\n",
+      "replace": "show the version\n        shell: pwsh\n",
+      "errors": [
+        "jobs.windows.steps.2.shell: expected (nothing), found pwsh"
+      ]
+    },
+    {
+      "name": "bash without pipefail",
+      "find": "keep the text\n",
+      "replace": "keep the text\n        shell: bash -e {0}\n",
+      "errors": [
+        "jobs.linux.steps.2.shell: expected (nothing), found bash -e {0}"
+      ]
+    },
+    {
+      "name": "failure ignored after the pipe",
+      "find": "| tee result.txt",
+      "replace": "| tee result.txt || true",
+      "errors": [
+        "job linux, step 3: the command ignores its own failure",
+        "missing command: python -m unittest discover -s tests 2>&1 | tee result.txt"
+      ]
+    }
+  ]
+}

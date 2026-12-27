@@ -1,0 +1,117 @@
+{
+  "file": "checks.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m unittest discover -s tests 2>&1 | tee result.txt"
+  ],
+  "values": {
+    "on.push.branches": [
+      "main"
+    ],
+    "jobs.test.runs-on": "ubuntu-latest",
+    "jobs.test.steps.1.with.python-version": "3.12",
+    "jobs.test.steps.2.shell": "bash",
+    "jobs.test.steps.3.run": "tail -n 3 result.txt >> \"$GITHUB_STEP_SUMMARY\""
+  },
+  "startErrors": [
+    "missing trigger: pull_request",
+    "permission not needed: write-all",
+    "job test: no timeout-minutes",
+    "job test, step 1: action without a full commit SHA: actions/checkout@main",
+    "job report: no timeout-minutes",
+    "on.push.branches: expected [\"main\"], found (nothing)",
+    "jobs.test.runs-on: expected ubuntu-latest, found ubuntu-22.04",
+    "jobs.test.steps.1.with.python-version: expected 3.12, found 3.x",
+    "jobs.test.steps.2.shell: expected bash, found (nothing)",
+    "jobs.test.steps.3.run: expected tail -n 3 result.txt >> \"$GITHUB_STEP_SUMMARY\", found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "no check on the pull request",
+      "find": "  pull_request:\n",
+      "replace": "",
+      "errors": [
+        "missing trigger: pull_request"
+      ]
+    },
+    {
+      "name": "every branch",
+      "find": "    branches: [main]\n",
+      "replace": "",
+      "errors": [
+        "on.push.branches: expected [\"main\"], found (nothing)"
+      ]
+    },
+    {
+      "name": "more permission than needed",
+      "find": "contents: read",
+      "replace": "contents: write",
+      "errors": [
+        "permission not needed: contents: write"
+      ]
+    },
+    {
+      "name": "no time limit",
+      "find": "    timeout-minutes: 5\n",
+      "replace": "",
+      "errors": [
+        "job test: no timeout-minutes"
+      ]
+    },
+    {
+      "name": "action by branch",
+      "find": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1",
+      "replace": "actions/checkout@main",
+      "errors": [
+        "job test, step 1: action without a full commit SHA: actions/checkout@main"
+      ]
+    },
+    {
+      "name": "any Python 3",
+      "find": "\"3.12\"",
+      "replace": "3.x",
+      "errors": [
+        "jobs.test.steps.1.with.python-version: expected 3.12, found 3.x"
+      ]
+    },
+    {
+      "name": "image near its end",
+      "find": "ubuntu-latest",
+      "replace": "ubuntu-22.04",
+      "errors": [
+        "jobs.test.runs-on: expected ubuntu-latest, found ubuntu-22.04"
+      ]
+    },
+    {
+      "name": "failure lost in the pipe",
+      "find": "        shell: bash\n",
+      "replace": "",
+      "errors": [
+        "jobs.test.steps.2.shell: expected bash, found (nothing)"
+      ]
+    },
+    {
+      "name": "result in another job",
+      "find": "      - name: Publish the result\n",
+      "replace": "  report:\n    needs: test\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - name: Publish the result\n",
+      "errors": [
+        "jobs.test.steps.3.run: expected tail -n 3 result.txt >> \"$GITHUB_STEP_SUMMARY\", found (nothing)"
+      ]
+    },
+    {
+      "name": "tests that never fail",
+      "find": "| tee result.txt",
+      "replace": "| tee result.txt || true",
+      "errors": [
+        "job test, step 3: the command ignores its own failure",
+        "missing command: python -m unittest discover -s tests 2>&1 | tee result.txt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "file": "tests.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m unittest discover -s tests"
+  ],
+  "values": {
+    "on.push.branches": [
+      "main"
+    ],
+    "on.push.paths": [
+      "app/**",
+      "tests/**",
+      ".github/workflows/tests.yml"
+    ],
+    "on.pull_request.branches": [
+      "main"
+    ],
+    "on.pull_request.types": null,
+    "on.pull_request.paths": null
+  },
+  "systems": [
+    "Linux",
+    "Windows"
+  ],
+  "startErrors": [
+    "on.push.branches: expected [\"main\"], found [\"master\"]",
+    "on.push.paths: expected [\"app/**\", \"tests/**\", \".github/workflows/tests.yml\"], found [\"app/**\"]",
+    "on.pull_request.types: expected (nothing), found [\"opened\"]"
+  ],
+  "defects": [
+    {
+      "name": "branch that does not exist",
+      "find": "  push:\n    branches: [main]",
+      "replace": "  push:\n    branches: [master]",
+      "errors": [
+        "on.push.branches: expected [\"main\"], found [\"master\"]"
+      ]
+    },
+    {
+      "name": "branches excluded instead of chosen",
+      "find": "  push:\n    branches: [main]",
+      "replace": "  push:\n    branches-ignore: [main]",
+      "errors": [
+        "on.push.branches: expected [\"main\"], found (nothing)"
+      ]
+    },
+    {
+      "name": "only the first folder level",
+      "find": "\"app/**\"",
+      "replace": "\"app/*\"",
+      "errors": [
+        "on.push.paths: expected [\"app/**\", \"tests/**\", \".github/workflows/tests.yml\"], found [\"app/*\", \"tests/**\", \".github/workflows/tests.yml\"]"
+      ]
+    },
+    {
+      "name": "the workflow file is not watched",
+      "find": "      - \".github/workflows/tests.yml\"\n",
+      "replace": "",
+      "errors": [
+        "on.push.paths: expected [\"app/**\", \"tests/**\", \".github/workflows/tests.yml\"], found [\"app/**\", \"tests/**\"]"
+      ]
+    },
+    {
+      "name": "a new commit does not start a run",
+      "find": "  pull_request:\n",
+      "replace": "  pull_request:\n    types: [opened, reopened]\n",
+      "errors": [
+        "on.pull_request.types: expected (nothing), found [\"opened\", \"reopened\"]"
+      ]
+    },
+    {
+      "name": "pull requests filtered by path",
+      "find": "  pull_request:\n",
+      "replace": "  pull_request:\n    paths: [\"app/**\"]\n",
+      "errors": [
+        "on.pull_request.paths: expected (nothing), found [\"app/**\"]"
+      ]
+    },
+    {
+      "name": "no pull_request",
+      "find": "  pull_request:\n    branches: [main]\n",
+      "replace": "",
+      "errors": [
+        "missing trigger: pull_request",
+        "on.pull_request.branches: expected [\"main\"], found (nothing)"
+      ]
+    }
+  ]
+}
