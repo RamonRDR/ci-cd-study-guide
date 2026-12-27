@@ -16,7 +16,16 @@ from pathlib import Path
 from practice.check import PRACTICE, ROOT, file_errors, read_exercise
 from scripts.workflow import load, workflow_errors
 
-SHELLS = {"bash": ["bash", "--noprofile", "--norc", "-e", "-o", "pipefail", "-c"],
+
+
+def bash():
+    """The Bash of a runner. On Windows, plain "bash" would start the one of WSL, so take the one of Git."""
+    git = shutil.which("git") if os.name == "nt" else None
+    found = [folder / "bin" / "bash.exe" for folder in Path(git).parents] if git else []
+    return next((str(path) for path in found if path.is_file()), "bash")
+
+
+SHELLS = {"bash": [bash(), "--noprofile", "--norc", "-e", "-o", "pipefail", "-c"],
           "pwsh": ["pwsh", "-NoProfile", "-Command"]}
 
 
