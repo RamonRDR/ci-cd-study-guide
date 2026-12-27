@@ -6,3 +6,4 @@
 
 - Documentos básicos, um pacote de exemplo reproduzível e CI no Ubuntu e no Windows.
 - Sprint 1: documentos de fundação, dez ADRs, o currículo planejado (12 módulos, 96 entradas) com o schema e o validador, o mapa de sobreposição e o Stockline 0.1.0, que substitui o programa de exemplo.
+- Sprint 2: M00 com sete aulas e respostas, três exercícios, o verificador de workflows com defeitos, e actionlint e zizmor no CI com versões fixas e hashes conferidos.

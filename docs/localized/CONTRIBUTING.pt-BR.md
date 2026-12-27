@@ -15,4 +15,11 @@ python scripts/validate.py
 python -m scripts.validate_curriculum
 python -m unittest discover -s tests -v
 python -m scripts.pipeline_smoke
+python -m scripts.practice_contract --run
+```
+
+Este baixa o actionlint e o zizmor, e precisa de Linux ou Windows x86-64:
+
+```bash
+python -m scripts.external_checkers
 ```

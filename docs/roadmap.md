@@ -6,8 +6,8 @@ Each sprint is one PR with its own review and squash authorization.
 
 | Sprint | Delivery | Status |
 |---:|---|---|
-| 1 | Foundation, CI, planned curriculum, Stockline 0.1.0 and overlap map | In progress |
-| 2 | M00 and the checker for broken workflows | Planned |
+| 1 | Foundation, CI, planned curriculum, Stockline 0.1.0 and overlap map | Done |
+| 2 | M00 and the checker for broken workflows | In progress |
 | 3 | M01, M02 and M03 | Planned |
 | 4 | M04, M05 and M06 | Planned |
 | 5 | M07, M08 and M10 | Planned |

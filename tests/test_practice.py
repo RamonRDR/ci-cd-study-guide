@@ -1,0 +1,154 @@
+import hashlib
+import io
+import tarfile
+import tempfile
+import unittest
+import zipfile
+from contextlib import redirect_stdout
+from pathlib import Path
+
+from practice.check import PRACTICE, ROOT, main, read_exercise
+from scripts.external_checkers import DOWNLOADS, extract
+from scripts.practice_contract import contract_errors, names
+from scripts.workflow import Unreadable, load, workflow_errors
+
+GOOD = (PRACTICE / "m00/first-workflow/answer/tests.yml").read_text(encoding="utf-8")
+
+
+class ReaderTests(unittest.TestCase):
+    def test_structures(self):
+        text = """on: [push, pull_request]   # two triggers
+env: {}
+jobs:
+  a:
+    needs:
+    - x
+    - y
+    if: "a # b"
+    runs-on: ["x", 'y', z]
+    steps:
+      - run: |
+          one   # part of the text
+
+            two
+        name: First
+      -
+        run: |-
+          other
+          text
+      - plain
+"""
+        self.assertEqual(load(text), {
+            "on": ["push", "pull_request"], "env": {},
+            "jobs": {"a": {"needs": ["x", "y"], "if": "a # b", "runs-on": ["x", "y", "z"], "steps": [
+                {"run": "one   # part of the text\n\n  two", "name": "First"}, {"run": "other\ntext"}, "plain"]}}})
+
+    def test_unreadable(self):
+        for text, line in (("", 1), ("# only a comment\n", 1), ("  on: push\n", 1), ("- a\n", 1), ("on: push\n\tjobs: x\n", 2),
+                           ("on: push\n   jobs: x\n", 2), ("a: 1\na: 2\n", 2), ("a:\n  - x\n  b: 1\n", 3),
+                           ("a: 'x\n", 1), ("a: {b: 1}\n", 1), ("a: &x y\n", 1), ("a: [b, [c]]\n", 1), ("a: b: c\n", 1), ("a: ['b, c']\n", 1),
+                           ("a: >\n  b\n\n  c\n", 1), ("a: |2\n  b\n", 1), ("just text\n", 1)):
+            with self.subTest(text=text), self.assertRaisesRegex(Unreadable, "^line %d: " % line):
+                load(text)
+
+
+class RuleTests(unittest.TestCase):
+    def test_general_rules_accept_named_permissions(self):
+        self.assertEqual(workflow_errors(GOOD), [])
+        self.assertEqual(workflow_errors(GOOD.replace("contents: read", "packages: write")), [])
+        self.assertEqual(workflow_errors(GOOD.replace("permissions:\n  contents: read", "permissions: read-all")),
+                         ["permission not needed: read-all"])
+
+    def test_permissions_of_a_job(self):
+        text = GOOD.replace("    timeout-minutes: 5\n", "    timeout-minutes: 5\n    permissions:\n      issues: write\n")
+        self.assertEqual(workflow_errors(text), [])
+        self.assertEqual(workflow_errors(text, {"permissions": {"contents": "read"}}),
+                         ["job test: permission not needed: issues: write"])
+
+    def test_malformed_parts_are_reported(self):
+        for old, new, expected in (
+                ("on:\n  push:\n    branches: [main]\n  pull_request:\n", "", "no trigger: on"),
+                ("timeout-minutes: 5", "timeout-minutes: soon", "job test: timeout-minutes must be a whole number of minutes"),
+                ("run: python", "uses: ./local\n        run: python", "job test, step 3: use exactly one of uses and run")):
+            with self.subTest(new=new):
+                self.assertIn(old, GOOD)
+                self.assertEqual(workflow_errors(GOOD.replace(old, new)), [expected])
+        head = GOOD.split("jobs:")[0]
+        for jobs, expected in (("", "no jobs"), ("jobs:\n", "no jobs"), ("jobs:\n  a: text\n", "job a: a job must be a mapping")):
+            with self.subTest(jobs=jobs):
+                self.assertEqual(workflow_errors(head + jobs), [expected])
+        self.assertIn("job a: no steps", workflow_errors(head + "jobs:\n  a:\n    steps: text\n"))
+        self.assertIn("job a, step 1: a step must be a mapping",
+                      workflow_errors(head + "jobs:\n  a:\n    steps:\n      - text\n", {"commands": ["x"]}))
+
+    def test_checkout_must_be_in_the_same_job(self):
+        text = GOOD + "  other:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - run: make\n"
+        self.assertEqual(workflow_errors(text, {"commands": ["make"]}),
+                         ["job other, step 1: the code is not on the runner yet"])
+
+    def test_exercises(self):
+        self.assertTrue(names())
+        for name in names():
+            with self.subTest(name=name):
+                self.assertEqual(contract_errors(name), [])
+
+
+class CommandTests(unittest.TestCase):
+    def run_main(self, *arguments):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            failed = main(list(arguments))
+        return failed, output.getvalue()
+
+    def test_unknown_exercises_are_refused(self):
+        for name in ("m00/unknown", "../stockline", "m00", "m00/first-workflow/"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                read_exercise(name)
+
+    def test_start_is_reported_as_broken(self):
+        failed, output = self.run_main("m00/first-workflow")
+        self.assertTrue(failed)
+        self.assertIn("Result: 3 problem(s).", output)
+
+    def test_other_files(self):
+        answer = str(PRACTICE / "m00/first-workflow/answer/tests.yml")
+        self.assertFalse(self.run_main("m00/first-workflow", "--file", answer)[0])
+        self.assertFalse(self.run_main("--file", str(ROOT / ".github/workflows/quality.yml"))[0])
+        failed, output = self.run_main("--file", "no-such-file.yml")
+        self.assertTrue(failed)
+        self.assertIn("Result: 1 problem(s).", output)
+
+
+class ExternalCheckerTests(unittest.TestCase):
+    def archives(self):
+        packed = io.BytesIO()
+        with zipfile.ZipFile(packed, "w") as archive:
+            archive.writestr("a/LICENSE", b"text")
+            archive.writestr("a/tool.exe", b"program")
+        yield packed.getvalue(), "tool.exe"
+        packed = io.BytesIO()
+        with tarfile.open(fileobj=packed, mode="w:gz") as archive:
+            info = tarfile.TarInfo("tool")
+            info.size = 7
+            archive.addfile(info, io.BytesIO(b"program"))
+        yield packed.getvalue(), "tool"
+
+    def test_only_the_expected_archive_is_extracted(self):
+        for data, name in self.archives():
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as folder:
+                with self.assertRaisesRegex(ValueError, "expected SHA-256"):
+                    extract("tool", data, "0" * 64, folder)
+                self.assertEqual(list(Path(folder).iterdir()), [])
+                path = extract("tool", data, hashlib.sha256(data).hexdigest(), folder)
+                self.assertEqual((path.name, path.read_bytes()), (name, b"program"))
+
+    def test_every_download_is_https_with_a_version_and_a_hash(self):
+        for tools in DOWNLOADS.values():
+            self.assertEqual(set(tools), {"actionlint", "zizmor"})
+            for address, sha256 in tools.values():
+                self.assertRegex(address, r"^https://.*[0-9]+\.[0-9]+\.[0-9]+")
+                self.assertRegex(sha256, r"^[0-9a-f]{64}$")
+
+
+if __name__ == "__main__":
+    unittest.main()

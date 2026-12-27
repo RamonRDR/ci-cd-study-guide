@@ -1,0 +1,60 @@
+{
+  "file": "tests.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m unittest discover -s tests"
+  ],
+  "startErrors": [
+    "job test: continue-on-error hides a failure",
+    "job test, step 3: the command ignores its own failure",
+    "missing command: python -m unittest discover -s tests"
+  ],
+  "defects": [
+    {
+      "name": "job allowed to fail",
+      "find": "    timeout-minutes: 5\n",
+      "replace": "    timeout-minutes: 5\n    continue-on-error: true\n",
+      "errors": [
+        "job test: continue-on-error hides a failure"
+      ]
+    },
+    {
+      "name": "step allowed to fail",
+      "find": "      - name: Run the tests\n",
+      "replace": "      - name: Run the tests\n        continue-on-error: true\n",
+      "errors": [
+        "job test, step 3: continue-on-error hides a failure"
+      ]
+    },
+    {
+      "name": "failure ignored after the command",
+      "find": "python -m unittest discover -s tests",
+      "replace": "|\n          python -m unittest discover -s tests\n          python --version || true",
+      "errors": [
+        "job test, step 3: the command ignores its own failure"
+      ]
+    },
+    {
+      "name": "command replaced by a message",
+      "find": "python -m unittest discover -s tests",
+      "replace": "echo \"All tests passed\"",
+      "errors": [
+        "missing command: python -m unittest discover -s tests"
+      ]
+    },
+    {
+      "name": "no check on the pull request",
+      "find": "  pull_request:\n",
+      "replace": "",
+      "errors": [
+        "missing trigger: pull_request"
+      ]
+    }
+  ]
+}

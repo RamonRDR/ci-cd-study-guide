@@ -61,3 +61,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Package, run and verify Stockline
         run: python -m scripts.pipeline_smoke
+      - name: Exercises, planted defects and the commands of each answer
+        run: python -m scripts.practice_contract --run
+      - name: External workflow checkers (fixed versions, verified hashes)
+        run: python -m scripts.external_checkers

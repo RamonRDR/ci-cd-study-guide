@@ -1,0 +1,85 @@
+{
+  "file": "tests.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m unittest discover -s tests",
+    "python -m app.server --version"
+  ],
+  "startErrors": [
+    "job test: unknown key: timeout-minute",
+    "job test: no timeout-minutes",
+    "job version: needs a job that does not exist: tests",
+    "missing command: python -m unittest discover -s tests"
+  ],
+  "actionlint": [
+    "unexpected key \"timeout-minute\" for \"job\" section",
+    "job \"version\" needs job \"tests\" which does not exist"
+  ],
+  "defects": [
+    {
+      "name": "misspelled job key",
+      "find": "needs: test",
+      "replace": "need: test",
+      "errors": [
+        "job version: unknown key: need"
+      ]
+    },
+    {
+      "name": "missing job",
+      "find": "needs: test",
+      "replace": "needs: [test, build]",
+      "errors": [
+        "job version: needs a job that does not exist: build"
+      ]
+    },
+    {
+      "name": "misspelled step key",
+      "find": "        run: python -m app.server --version",
+      "replace": "        runs: python -m app.server --version",
+      "errors": [
+        "job version, step 3: unknown key: runs",
+        "job version, step 3: use exactly one of uses and run",
+        "missing command: python -m app.server --version"
+      ]
+    },
+    {
+      "name": "misspelled permission section",
+      "find": "permissions:",
+      "replace": "permission:",
+      "errors": [
+        "unknown key: permission",
+        "permissions are not declared"
+      ]
+    },
+    {
+      "name": "wrong folder",
+      "find": "-s tests",
+      "replace": "-s test",
+      "errors": [
+        "missing command: python -m unittest discover -s tests"
+      ]
+    },
+    {
+      "name": "wrong indentation",
+      "find": "  version:\n",
+      "replace": "   version:\n",
+      "errors": [
+        "line 24: unexpected indentation"
+      ]
+    },
+    {
+      "name": "repeated key",
+      "find": "  pull_request:\n",
+      "replace": "  push:\n",
+      "errors": [
+        "line 5: repeated key: push"
+      ]
+    }
+  ]
+}

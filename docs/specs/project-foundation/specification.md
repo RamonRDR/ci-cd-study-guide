@@ -41,7 +41,7 @@ These are study goals, not a promise of a job or certification.
 | M10 | CI/CD Reference | 12 |
 | M11 | Practice & Technical Interviews | 8 |
 
-Total: 96 planned entries (68 lessons, 8 projects, 12 reference categories, 8 assessment chapters). None is published yet.
+Total: 96 planned entries (68 lessons, 8 projects, 12 reference categories, 8 assessment chapters). The [manifest](../../../curriculum/manifest.json) says which ones are published.
 
 ## Projects
 

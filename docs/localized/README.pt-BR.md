@@ -6,7 +6,7 @@
 
 Um guia gratuito e independente de CI/CD com GitHub Actions para quem desenvolve backend, em inglês, português e espanhol. Você vai aprender a executar testes em cada mudança, proteger segredos e permissões, construir e publicar um artefato versionado, fazer o deploy com aprovação e voltar atrás quando algo dá errado. A prática usa o Stockline, uma API de estoque fictícia e pequena que também roda na sua própria máquina.
 
-**Estado:** em desenvolvimento. A primeira versão do Stockline está pronta, e nenhuma aula foi publicada ainda.
+**Estado:** em desenvolvimento. A primeira versão do Stockline está pronta, e o primeiro módulo, [Primeiros passos](../../modules/m00/why-automate/README.pt-BR.md), está publicado.
 
 - [Roadmap](../roadmap.pt-BR.md)
 - [Especificação](../specs/project-foundation/specification.pt-BR.md)
