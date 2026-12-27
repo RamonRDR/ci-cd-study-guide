@@ -41,7 +41,7 @@ Son metas de estudio, sin promesa de empleo ni certificación.
 | M10 | Referencia de CI/CD | 12 |
 | M11 | Práctica y entrevistas técnicas | 8 |
 
-Total: 96 entradas planificadas (68 lecciones, 8 proyectos, 12 categorías de referencia, 8 capítulos de evaluación). Ninguna se ha publicado todavía.
+Total: 96 entradas planificadas (68 lecciones, 8 proyectos, 12 categorías de referencia, 8 capítulos de evaluación). El [manifiesto](../../../curriculum/manifest.json) indica cuáles están publicadas.
 
 ## Proyectos
 

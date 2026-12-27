@@ -1,0 +1,108 @@
+{
+  "file": "tests.yml",
+  "triggers": [
+    "push",
+    "pull_request"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python -m unittest discover -s tests"
+  ],
+  "startErrors": [
+    "missing trigger: pull_request",
+    "permissions are not declared",
+    "job test, step 2: the code is not on the runner yet"
+  ],
+  "defects": [
+    {
+      "name": "no pull_request",
+      "find": "  pull_request:\n",
+      "replace": "",
+      "errors": [
+        "missing trigger: pull_request"
+      ]
+    },
+    {
+      "name": "no permissions",
+      "find": "permissions:\n  contents: read\n",
+      "replace": "",
+      "errors": [
+        "permissions are not declared"
+      ]
+    },
+    {
+      "name": "every permission",
+      "find": "permissions:\n  contents: read\n",
+      "replace": "permissions: write-all\n",
+      "errors": [
+        "permission not needed: write-all"
+      ]
+    },
+    {
+      "name": "write permission",
+      "find": "contents: read",
+      "replace": "contents: write",
+      "errors": [
+        "permission not needed: contents: write"
+      ]
+    },
+    {
+      "name": "no checkout",
+      "find": "      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n",
+      "replace": "",
+      "errors": [
+        "job test, step 2: the code is not on the runner yet"
+      ]
+    },
+    {
+      "name": "checkout by tag",
+      "find": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1",
+      "replace": "actions/checkout@v7",
+      "errors": [
+        "job test, step 1: action without a full commit SHA: actions/checkout@v7"
+      ]
+    },
+    {
+      "name": "action by branch",
+      "find": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "replace": "actions/setup-python@main",
+      "errors": [
+        "job test, step 2: action without a full commit SHA: actions/setup-python@main"
+      ]
+    },
+    {
+      "name": "no time limit",
+      "find": "    timeout-minutes: 5\n",
+      "replace": "",
+      "errors": [
+        "job test: no timeout-minutes"
+      ]
+    },
+    {
+      "name": "no runner",
+      "find": "    runs-on: ubuntu-latest\n",
+      "replace": "",
+      "errors": [
+        "job test: no runs-on"
+      ]
+    },
+    {
+      "name": "other command",
+      "find": "python -m unittest discover -s tests",
+      "replace": "python -m app.server --version",
+      "errors": [
+        "missing command: python -m unittest discover -s tests"
+      ]
+    },
+    {
+      "name": "tab instead of spaces",
+      "find": "    runs-on:",
+      "replace": "\truns-on:",
+      "errors": [
+        "line 13: indent with spaces, not tabs"
+      ]
+    }
+  ]
+}

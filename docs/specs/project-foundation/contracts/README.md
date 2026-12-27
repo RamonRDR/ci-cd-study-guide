@@ -21,6 +21,10 @@ Twelve categories with 100 entries in total. The fields of each entry are define
 
 [Stockline](../../../../stockline/app/server.py) 0.1.0 listens on port 8090 and offers `GET /health`, `GET /version`, `GET /stock` and `POST /movements`. A movement has a `sku` and a nonzero `change`; the quantity of a `sku` is the sum of its movements. Invalid movements return 422, a withdrawal larger than the stock 409, unknown paths 404 and bodies above 4096 bytes 413. `STOCKLINE_HOST`, `STOCKLINE_PORT` and `STOCKLINE_DB` configure the process, and `--version` prints the version and exits. The version has one source: `app/__init__.py`. Later sprints extend this contract by version.
 
+## Practice
+
+Each exercise is a folder `practice/mNN/lesson-slug` with `start`, `answer` and `exercise.json`: the triggers, commands and permissions that the workflow needs, the problems expected in the start and the planted defects, each with the exact problems it must cause. [`practice/check.py`](../../../../practice/check.py) reads the learner's file and never runs it. [`scripts/practice_contract.py`](../../../../scripts/practice_contract.py) proves the checker in CI and runs the commands of each answer on a copy of Stockline. [`scripts/external_checkers.py`](../../../../scripts/external_checkers.py) adds actionlint 1.7.12 and zizmor 1.33.1.
+
 ## Learning Hub
 
 The consumer, the lock and the negative cases arrive in Sprint 7.
