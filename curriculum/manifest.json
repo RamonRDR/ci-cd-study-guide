@@ -1685,7 +1685,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/choosing-a-version/README.md",
             "pt-BR": "modules/m06/choosing-a-version/README.pt-BR.md",
@@ -1718,7 +1718,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/one-source-of-version/README.md",
             "pt-BR": "modules/m06/one-source-of-version/README.pt-BR.md",
@@ -1751,7 +1751,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/changelog-and-notes/README.md",
             "pt-BR": "modules/m06/changelog-and-notes/README.pt-BR.md",
@@ -1784,7 +1784,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/release-from-a-tag/README.md",
             "pt-BR": "modules/m06/release-from-a-tag/README.pt-BR.md",
@@ -1817,7 +1817,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/promoting-the-same-artifact/README.md",
             "pt-BR": "modules/m06/promoting-the-same-artifact/README.pt-BR.md",
@@ -1850,7 +1850,7 @@
           ],
           "difficulty": "advanced",
           "recommendedSeniority": "senior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/repeatable-releases/README.md",
             "pt-BR": "modules/m06/repeatable-releases/README.pt-BR.md",
@@ -1883,7 +1883,7 @@
           ],
           "difficulty": "intermediate",
           "recommendedSeniority": "mid-level",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m06/correcting-a-release/README.md",
             "pt-BR": "modules/m06/correcting-a-release/README.pt-BR.md",

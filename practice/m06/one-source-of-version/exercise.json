@@ -1,0 +1,72 @@
+{
+  "file": "release-check.yml",
+  "triggers": [
+    "push"
+  ],
+  "permissions": {
+    "contents": "read"
+  },
+  "commands": [
+    "python tools/check_release.py \"$TAG\"",
+    "python tools/package.py"
+  ],
+  "values": {
+    "on.push.tags": [
+      "v*"
+    ],
+    "on.push.branches": null,
+    "jobs.check.steps.2.env.TAG": "${{ github.ref_name }}"
+  },
+  "expressions": {
+    "github.ref_name": "v0.2.0"
+  },
+  "startErrors": [
+    "on.push.tags: expected [\"v*\"], found (nothing)",
+    "on.push.branches: expected (nothing), found [\"main\"]",
+    "jobs.check.steps.2.env.TAG: expected ${{ github.ref_name }}, found (nothing)"
+  ],
+  "defects": [
+    {
+      "name": "the check starts on main, where there is no tag",
+      "find": "tags: [\"v*\"]",
+      "replace": "branches: [main]",
+      "errors": [
+        "on.push.tags: expected [\"v*\"], found (nothing)",
+        "on.push.branches: expected (nothing), found [\"main\"]"
+      ]
+    },
+    {
+      "name": "fixed tag",
+      "find": "TAG: ${{ github.ref_name }}",
+      "replace": "TAG: v0.2.0",
+      "errors": [
+        "jobs.check.steps.2.env.TAG: expected ${{ github.ref_name }}, found v0.2.0"
+      ]
+    },
+    {
+      "name": "the full reference is not the tag",
+      "find": "github.ref_name",
+      "replace": "github.ref",
+      "errors": [
+        "jobs.check.steps.2.env.TAG: expected ${{ github.ref_name }}, found ${{ github.ref }}"
+      ]
+    },
+    {
+      "name": "the package is built before the check",
+      "find": "      - name: The tag, the code and the changelog must agree\n        env:\n          TAG: ${{ github.ref_name }}\n        run: python tools/check_release.py \"$TAG\"\n      - name: Build the package once\n        run: python tools/package.py\n",
+      "replace": "      - name: Build the package once\n        run: python tools/package.py\n      - name: The tag, the code and the changelog must agree\n        env:\n          TAG: ${{ github.ref_name }}\n        run: python tools/check_release.py \"$TAG\"\n",
+      "errors": [
+        "jobs.check.steps.2.env.TAG: expected ${{ github.ref_name }}, found (nothing)"
+      ]
+    },
+    {
+      "name": "the tag goes straight into the command",
+      "find": "\"$TAG\"",
+      "replace": "\"${{ github.ref_name }}\"",
+      "errors": [
+        "job check, step 3: text from outside inside the command: github.ref_name",
+        "missing command: python tools/check_release.py \"$TAG\""
+      ]
+    }
+  ]
+}
